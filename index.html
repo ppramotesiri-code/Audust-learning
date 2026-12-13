@@ -85,6 +85,8 @@ h2.grp{font-size:20px;margin:22px 0 10px;padding:4px 14px;background:#2b2160;col
 .era{display:inline-block;background:#e9f1ff;border-radius:10px;padding:0 10px;margin:0 6px 6px 0;font-size:15px}
 .date{display:block;font-weight:bold;color:#e2553f}
 .story{margin-top:8px;background:#fff3d6;border-radius:12px;padding:8px 10px;font-size:16px}
+.wbank{display:block;margin-top:10px;font-size:15px;line-height:1.4;font-weight:normal;color:#5a4f8f;border:2px dashed #b9b0e0;border-radius:12px;padding:6px}
+.wbank i{font-style:normal;display:inline-block;background:#f2efff;border-radius:8px;padding:1px 7px;margin:2px}
 .drow{padding:6px 0;border-bottom:1px dashed #c9c2e8}
 .drow small{display:block;color:#5a4f8f;font-size:15px}
 .dd{display:inline-block;min-width:118px;font-weight:bold;color:#e2553f}
@@ -285,6 +287,7 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
   <button class="mode" data-hm="local">1. บุคคลสำคัญในท้องถิ่น<small>ท้าวสุรนารี (ย่าโม), สุนทรภู่ และผลงานของสุนทรภู่</small></button>
   <button class="mode" data-hm="nat">2. บุคคลสำคัญของชาติ<small>พ่อขุนรามฯ, พระนเรศวร, พระเจ้าตากสิน, รัชกาลที่ 1, 5, 9</small></button>
   <button class="mode" data-hm="day">3. วันสำคัญที่ควรจำ<small>วันไหนเป็นวันของใคร และทำไมวันนั้นจึงสำคัญ</small></button>
+  <button class="mode" data-hm="sheet">4. ฝึกทำใบงาน<small>คำถามแบบใบงานที่โรงเรียน เลือกคำจากคลังคำ</small></button>
   <div class="row"><button class="small" data-hm="sum">สรุปบทเรียน</button></div>
   <p class="note">สำหรับคุณพ่อคุณแม่: เนื้อหามาจากโปสเตอร์ "สรุปวิชาประวัติศาสตร์ไทย ป.2" ทุกข้อสุ่มใหม่ทุกรอบ มีหลายแบบ (ใครทำสิ่งนี้, ถูกหรือผิด, ฉันคือใคร, เติมคำ, จับคู่, เรื่องเล่า) รอบละ 20 ข้อ กดปุ่ม "ฟังเสียง" ให้อ่านคำถามเป็นภาษาไทยได้ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
 </div>
@@ -729,14 +732,14 @@ APP.enHome=function(){show('home');};
 (function(){
 /* ===== ประวัติศาสตร์ไทย: บุคคลสำคัญของไทย ===== */
 var P=[
- {id:'mo',era:'รัตนโกสินทร์',story:'เมื่อข้าศึกจากเวียงจันทน์ยกทัพมาตีเมืองโคราช คุณหญิงโมวางแผนอย่างฉลาด พาชาวบ้านทั้งผู้หญิงและผู้ชายลุกขึ้นสู้จนชนะ รัชกาลที่ 3 จึงตั้งให้ท่านเป็น ท้าวสุรนารี วันนี้มีอนุสาวรีย์ย่าโมอยู่กลางเมืองโคราช',g:'local',name:'ท้าวสุรนารี',full:'ท้าวสุรนารี (คุณหญิงโม)',icon:'💪',
+ {id:'mo',era:'รัตนโกสินทร์',story:'เมื่อข้าศึกจากเวียงจันทน์ยกทัพมาตีเมืองโคราช คุณหญิงโมวางแผนอย่างฉลาด พาชาวบ้านทั้งผู้หญิงและผู้ชายลุกขึ้นสู้จนชนะ รัชกาลที่ 3 จึงตั้งให้ท่านเป็น ท้าวสุรนารี วันนี้มีอนุสาวรีย์ย่าโมอยู่หน้าประตูชุมพล เมืองโคราช',g:'local',name:'ท้าวสุรนารี',full:'ท้าวสุรนารี (คุณหญิงโม)',icon:'💪',
   deeds:['เป็นวีรสตรีของเมืองนครราชสีมา','ช่วยชาวเมืองต่อสู้กับข้าศึก','ชาวโคราชเรียกท่านว่า "ย่าโม"'],
   extra:['มีความกล้าหาญและฉลาด'],tip:'วีรสตรี ย่าโม',
-  clues:['ฉันเป็นวีรสตรีของเมืองนครราชสีมา','ชาวโคราชเรียกฉันว่า ย่าโม','ฉันช่วยชาวเมืองต่อสู้กับข้าศึก','ฉันมีอีกชื่อว่า คุณหญิงโม']},
+  clues:['อนุสาวรีย์ของฉันอยู่หน้าประตูชุมพล','ฉันเป็นวีรสตรีของเมืองนครราชสีมา','ชาวโคราชเรียกฉันว่า ย่าโม','ฉันช่วยชาวเมืองต่อสู้กับข้าศึก','ฉันมีอีกชื่อว่า คุณหญิงโม']},
  {id:'su',era:'รัตนโกสินทร์',date2:'26 มิถุนายน วันสุนทรภู่',story:'สุนทรภู่ชอบแต่งกลอนตั้งแต่เด็ก เวลาเดินทางไปที่ไหนก็แต่งกลอนเล่าเรื่องการเดินทาง เรียกว่า นิราศ เรื่องที่ดังที่สุดคือ พระอภัยมณี มีนางเงือก ผีเสื้อสมุทร และพระอภัยมณีเป่าปี่ วันที่ 26 มิถุนายน ซึ่งเป็นวันเกิดของท่าน คือวันสุนทรภู่',g:'local',name:'สุนทรภู่',full:'พระสุนทรโวหาร (สุนทรภู่)',icon:'✒️',
   deeds:['เป็นกวีเอกของไทย','แต่งกลอนได้เก่งมาก','แต่งนิทานเรื่องพระอภัยมณี','ได้รับยกย่องจาก UNESCO ให้เป็นกวีเอกของโลก'],
   extra:[],tip:'กวี แต่งกลอน',
-  clues:['ฉันเป็นกวีเอกของไทย','ฉันแต่งกลอนได้เก่งมาก','ฉันแต่งเรื่องพระอภัยมณี','UNESCO ยกย่องให้ฉันเป็นกวีเอกของโลก']},
+  clues:['ฉันเป็นบุคคลสำคัญของจังหวัดระยอง','ฉันเป็นกวีเอกของไทย','ฉันแต่งกลอนได้เก่งมาก','ฉันแต่งเรื่องพระอภัยมณี','UNESCO ยกย่องให้ฉันเป็นกวีเอกของโลก']},
  {id:'ram',era:'สุโขทัย',story:'พ่อขุนรามคำแหงคิดตัวอักษรไทยขึ้นมา แล้วจารึกเรื่องราวไว้บนแผ่นหิน เรียกว่า ศิลาจารึก มีคำว่า ในน้ำมีปลา ในนามีข้าว ท่านยังแขวนกระดิ่งไว้หน้าประตูวัง ใครเดือดร้อนก็มาสั่นกระดิ่งได้ ท่านจะออกมาช่วย',why:'เพื่อระลึกถึงพ่อขุนรามคำแหง ผู้ให้กำเนิดอักษรไทย',g:'nat',name:'พ่อขุนรามคำแหง',full:'พ่อขุนรามคำแหงมหาราช',icon:'ก',
   deeds:['ปกครองกรุงสุโขทัย','ทรงประดิษฐ์อักษรไทย'],extra:['เป็นผู้ให้กำเนิดอักษรไทย'],tip:'ประดิษฐ์อักษรไทย',
   date:'17 มกราคม',m:1,d:17,day:'วันพ่อขุนรามคำแหงมหาราช',
@@ -783,6 +786,7 @@ var FILLS=[
  ['วันที่ 18 มกราคม เป็นวันกองทัพ','ไทย',['เรือ','อากาศ'],'day'],
  ['วันที่ 26 มิถุนายน เป็นวัน','สุนทรภู่',['ย่าโม','จักรี'],'local'],
  ['ท้าวสุรนารี มีอนุสาวรีย์อยู่ที่เมือง','โคราช',['เชียงใหม่','ภูเก็ต'],'local'],
+ ['อนุสาวรีย์ย่าโม ตั้งอยู่หน้าประตู','ชุมพล',['ชัยชนะ','เมืองแกลง'],'local'],
  ['ในเรื่องพระอภัยมณี พระอภัยมณีเก่งเรื่องเป่า','ปี่',['ขลุ่ย','แตร'],'local'],
  ['ศิลาจารึกเขียนว่า ในน้ำมี ... ในนามีข้าว','ปลา',['กุ้ง','เรือ'],'nat'],
  ['พ่อขุนรามคำแหง แขวน ... ไว้หน้าประตูวัง ให้คนเดือดร้อนมาสั่น','กระดิ่ง',['ธง','โคม'],'nat'],
@@ -798,7 +802,8 @@ var QB=[
  ['ข้าศึกที่มาตีเมืองโคราช มาจากที่ไหน?','เวียงจันทน์',['ญี่ปุ่น','อังกฤษ'],'local'],
  ['ใครตั้งคุณหญิงโมให้เป็น ท้าวสุรนารี?','รัชกาลที่ 3',['รัชกาลที่ 9','พ่อขุนรามคำแหง'],'local'],
  ['ท้าวสุรนารี มีนิสัยเด่นอย่างไร?','กล้าหาญและฉลาด',['ขี้อายและขี้กลัว','ชอบนอนทั้งวัน'],'local'],
- ['อนุสาวรีย์ย่าโม อยู่ที่ไหน?','กลางเมืองโคราช',['วงเวียนใหญ่','เมืองสุโขทัย'],'local'],
+ ['อนุสาวรีย์ย่าโม อยู่ที่ไหน?','หน้าประตูชุมพล เมืองโคราช',['วงเวียนใหญ่','เมืองสุโขทัย'],'local'],
+ ['สุนทรภู่ เป็นบุคคลสำคัญของจังหวัดไหน?','ระยอง',['นครราชสีมา','เชียงใหม่'],'local'],
  ['สุนทรภู่ มีชื่อในราชการว่าอะไร?','พระสุนทรโวหาร',['พระอภัยมณี','พระปิยมหาราช'],'local'],
  ['สุนทรภู่ เก่งเรื่องอะไร?','แต่งกลอน',['ชกมวย','ขี่ช้างออกรบ'],'local'],
  ['องค์กรไหนยกย่องสุนทรภู่ ให้เป็นกวีเอกของโลก?','UNESCO',['FIFA','NASA'],'local'],
@@ -861,6 +866,26 @@ var TFB=[
  ['วันปิยมหาราช ตรงกับ 28 ธันวาคม',0,'วันปิยมหาราช ตรงกับ 23 ตุลาคม','day'],
  ['28 ธันวาคม เป็นวันสมเด็จพระเจ้าตากสินมหาราช',1,'28 ธันวาคม คือวันสมเด็จพระเจ้าตากสินมหาราช','day']
 ];
+var SHEET=[
+ ['บุคคลสำคัญจังหวัดระยองคือใคร','สุนทรภู่'],
+ ['อนุสาวรีย์ของย่าโมอยู่ที่ใด','ประตูชุมพล'],
+ ['บุคคลสำคัญจังหวัดนครราชสีมาคือใคร','ท้าวสุรนารี'],
+ ['วันกองทัพไทยมีความสัมพันธ์กับใคร','พระนเรศวร'],
+ ['องค์การยูเนสโกประกาศเกียรติคุณให้สุนทรภู่เป็น','กวีเอกของโลก'],
+ ['หลักศิลาจารึกเป็นหลักฐานในเรื่องใด','ประดิษฐ์อักษรไทย'],
+ ['พระจุลจอมเกล้า (รัชกาลที่ 5) มีพระราชกรณียกิจคือ','ประกาศเลิกทาส'],
+ ['ผลงานที่สร้างชื่อเสียงให้กับสุนทรภู่คือเรื่องใด','พระอภัยมณี'],
+ ['ผู้ที่ก่อตั้งราชวงศ์จักรีคือใคร','รัชกาลที่ 1'],
+ ['ใครเป็นผู้แต่งตั้งให้คุณหญิงโมเป็น "ท้าวสุรนารี"','รัชกาลที่ 3']
+];
+var SBANK=['รัชกาลที่ 1','รัชกาลที่ 3','รัชกาลที่ 5','รัชกาลที่ 9','กวีเอกของโลก','ประตูชุมพล','ประดิษฐ์อักษรไทย','ประกาศเลิกทาส','ท้าวสุรนารี','สุนทรภู่','พระอภัยมณี','พระนเรศวร'];
+function sameKind(a,b){var r=/^รัชกาล/;var ppl=['ท้าวสุรนารี','สุนทรภู่','พระนเรศวร'];
+  if(r.test(a))return r.test(b)||has(ppl,b);if(has(ppl,a))return has(ppl,b)||r.test(b);return !r.test(b)&&!has(ppl,b);}
+function gSheet(){var q=rnd(SHEET),o=[],c=shuffle(SBANK),i;
+  for(i=0;i<c.length&&o.length<2;i++){if(c[i]!==q[1]&&sameKind(q[1],c[i]))o.push(c[i]);}
+  var bh='<span class="wbank">';for(i=0;i<SBANK.length;i++)bh+='<i>'+esc(SBANK[i])+'</i>';bh+='</span>';
+  return {key:'sh'+q[0],ask:'ใบงาน: เลือกคำจากคลังคำมาตอบ',html:esc(q[0])+' <span class="gap">____</span>'+bh,sent:true,say:q[0],opts:[q[1]].concat(o),ans:q[1],long:true,
+    ok:esc(q[0])+' → <b>'+esc(q[1])+'</b>',okSay:q[0]+' '+q[1],hint:'ลองดูคำในคลังคำอีกครั้งนะ'};}
 function inGrp(l,grp){var o=[],i;for(i=0;i<l.length;i++)if(!grp||l[i][3]===grp)o.push(l[i]);return o;}
 function gBank(grp){var b=rnd(inGrp(QB,grp));
   return {key:'qb'+b[0],ask:'เลือกคำตอบที่ถูก',html:esc(b[0]),sent:true,say:b[0],opts:[b[1]].concat(b[2]),ans:b[1],long:true,ok:esc(b[1]),okSay:b[1],hint:'ลองคิดอีกนิดนะ ดูในสรุปบทเรียนก็ได้'};}
@@ -962,10 +987,11 @@ function gStory(pool){var p=rnd(pool),o=others(p,P,2),st=hideNames(p.story);
 function L(){return local();}
 function lk(f,a){return function(){return f(a);};}
 var TOPICS={
- local:[bk('local'),bk('local'),bk('local'),bk('local'),tb('local'),tb('local'),lk(gStory,L()),lk(gDeedWho,L()),lk(gWhoAmI,L()),lk(gTF,L()),lk(gWhoDeed,L()),lk(gFill,'local'),lk(gFill,'local'),gWorkType,gWorkType,gWorkPick,gLesson],
- nat:[bk('nat'),bk('nat'),bk('nat'),bk('nat'),bk('nat'),tb('nat'),tb('nat'),lk(gDeedWho,nat()),lk(gDeedWho,nat()),lk(gWhoDeed,nat()),lk(gTF,nat()),lk(gTF,nat()),lk(gWhoAmI,nat()),lk(gWhoAmI,nat()),lk(gFill,'nat'),lk(gFill,'nat'),lk(gFill,'nat'),function(){return gMatch('deed',nat());},gEra,gEra,gEraOrder,lk(gStory,nat())],
+ local:[gSheet,gSheet,bk('local'),bk('local'),bk('local'),bk('local'),tb('local'),tb('local'),lk(gStory,L()),lk(gDeedWho,L()),lk(gWhoAmI,L()),lk(gTF,L()),lk(gWhoDeed,L()),lk(gFill,'local'),lk(gFill,'local'),gWorkType,gWorkType,gWorkPick,gLesson],
+ nat:[gSheet,bk('nat'),bk('nat'),bk('nat'),bk('nat'),bk('nat'),tb('nat'),tb('nat'),lk(gDeedWho,nat()),lk(gDeedWho,nat()),lk(gWhoDeed,nat()),lk(gTF,nat()),lk(gTF,nat()),lk(gWhoAmI,nat()),lk(gWhoAmI,nat()),lk(gFill,'nat'),lk(gFill,'nat'),lk(gFill,'nat'),function(){return gMatch('deed',nat());},gEra,gEra,gEraOrder,lk(gStory,nat())],
  day:[bk('day'),bk('day'),bk('day'),tb('day'),tb('day'),gWhy,gWhy,gDateWho,gDateWho,gDayDate,gDayDate,gDateDay,lk(gFill,'day'),function(){return gMatch('date',nat());}]
 };
+TOPICS.sheet=[gSheet,gSheet,gSheet,gSheet,bk(),tb()];
 TOPICS.mix=[].concat(TOPICS.local,TOPICS.nat,TOPICS.day,[function(){return gMatch('deed',P);}]);
 function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
   while(out.length<20&&n<600){var f=rnd(g);q=f();n++;
