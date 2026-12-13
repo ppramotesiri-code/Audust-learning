@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียนของออกัส</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+body{margin:0;background:#ffd84d;color:#2b2160;font-family:"Thonburi","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+.main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:32px;line-height:1.1;margin:4px 0 8px}
+p{margin:0 0 10px}
+button{font-family:inherit;font-size:17px;color:#2b2160;cursor:pointer;border:3px solid #2b2160;border-radius:22px;background:#fffdf5;min-height:56px;padding:10px 16px;-webkit-box-shadow:0 5px 0 #2b2160;box-shadow:0 5px 0 #2b2160;display:block;width:100%;margin:0 0 14px;-webkit-appearance:none;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+button.small{display:inline-block;width:auto;min-height:44px;padding:6px 14px;font-size:16px;margin:0}
+.pupbox{width:130px;margin:0 auto 6px}
+.pupbox svg{width:100%;height:auto;display:block}
+.mode{text-align:left;font-size:19px;font-weight:bold;padding:12px 16px}
+.mode small{display:block;font-weight:normal;font-size:15px;color:#5a4f8f}
+.mode.new{background:#e9f1ff}
+.tag{display:inline-block;background:#ff6f91;color:#fff;font-size:13px;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.top{overflow:hidden;margin-bottom:12px}
+.top .small{float:left}
+.score{float:right;font-weight:bold;line-height:44px}
+.bar{height:16px;border:3px solid #2b2160;border-radius:10px;background:#fffdf5;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:#ff6f91;width:0}
+.card{background:#fffdf5;border:3px solid #2b2160;border-radius:26px;padding:18px;-webkit-box-shadow:0 6px 0 #2b2160;box-shadow:0 6px 0 #2b2160;text-align:center;margin-bottom:16px}
+.ask{font-size:16px;color:#5a4f8f}
+.word{font-size:54px;font-weight:bold;line-height:1.15;margin:4px 0;color:#4a8cff;word-wrap:break-word}
+.word.sent{font-size:25px;line-height:1.35;color:#2b2160;margin:8px 0}
+.word .gap{color:#ff6f91;white-space:nowrap}
+.word .cue{display:block;font-size:17px;color:#5a4f8f;font-weight:normal;margin-top:6px}
+.choice{font-size:26px;font-weight:bold;min-height:68px}
+.choice.long{font-size:20px}
+.two{overflow:hidden}
+.two button{float:left;width:48%;font-size:18px;line-height:1.3;padding:12px 6px}
+.two button+button{float:right}
+.two b{display:block;font-size:22px}
+button.right{background:#1f9d55;color:#fff}
+button.wrong{background:#e2553f;color:#fff}
+.fb{overflow:hidden;margin:6px 0 10px}
+.fb .pupbox{float:left;width:80px;margin:0 10px 0 0}
+.msg{overflow:hidden;background:#fffdf5;border:3px solid #2b2160;border-radius:18px;padding:10px 14px}
+.msg b{font-size:20px}
+.next{background:#ff6f91;color:#fff;font-size:22px;font-weight:bold}
+.stars{font-size:56px;color:#ffb800;letter-spacing:6px;line-height:1.2}
+.rule{background:#fffdf5;border:3px solid #2b2160;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.ex{display:block;font-size:19px;font-weight:bold;color:#4a8cff}
+.ex em{font-style:normal;color:#ff6f91}
+h2{font-size:22px;margin:16px 0 6px}
+.note{font-size:14px;color:#5a4f8f;margin-top:16px}
+.hidden{display:none}
+.mode.big{background:#ff6f91;color:#fff;font-size:28px;text-align:center;padding:18px}
+.mode.big small{color:#fff;font-size:16px}
+.sub{margin:18px 0 8px;font-weight:bold}
+.row{margin-top:18px}.row .small{margin:0 8px 8px 0}
+.built{min-height:64px;border:3px dashed #2b2160;border-radius:18px;background:#fffdf5;padding:10px;font-size:26px;font-weight:bold;text-align:center;margin-bottom:14px;word-wrap:break-word;color:#4a8cff}
+.tile{display:inline-block;width:auto;min-width:52px;margin:0 8px 10px 0;font-size:24px;font-weight:bold;padding:8px 14px}
+.tile.undo{background:#e9f1ff;font-size:17px}
+#en-choices.tiles{text-align:center}
+h2.grp{font-size:20px;margin:22px 0 10px;padding:4px 14px;background:#2b2160;color:#ffd84d;border-radius:14px;display:inline-block}
+
+.subj{text-align:left;font-size:26px;font-weight:bold;padding:16px 18px;min-height:96px}
+.subj .em{float:left;font-size:44px;line-height:60px;margin-right:14px}
+.subj .tx{display:block;overflow:hidden}
+.subj small{display:block;font-weight:normal;font-size:16px;color:#5a4f8f}
+.subj.en{background:#e9f1ff}.subj.hi{background:#ffe2c4}
+.soon{border:3px dashed #2b2160;border-radius:22px;padding:14px;text-align:center;color:#5a4f8f;opacity:.8}
+.word.th{font-size:34px;line-height:1.3;color:#2b2160}
+.word.th.sent{font-size:22px;line-height:1.5}
+.word .clue{display:block;color:#4a8cff;margin:4px 0}
+.word .cue{display:block;font-size:19px;color:#5a4f8f;font-weight:normal;margin-top:6px}
+.ic{display:inline-block;min-width:48px;height:48px;line-height:48px;border-radius:24px;background:#ffd84d;border:3px solid #2b2160;font-size:26px;margin:0 8px 6px 0;text-align:center;vertical-align:middle;font-weight:bold}
+.choice.th{font-size:22px}.choice.th.long{font-size:18px;line-height:1.35}
+.match{overflow:hidden}
+.mcol{float:left;width:48%}.mcol+.mcol{float:right}
+.mbtn{font-size:16px;line-height:1.3;min-height:74px;padding:8px 6px}
+.mbtn.sel{background:#ffd84d}
+.mbtn[disabled]{opacity:.85}
+.pcard ul{margin:6px 0 6px;padding-left:22px}
+.pn{font-size:19px}
+.era{display:inline-block;background:#e9f1ff;border-radius:10px;padding:0 10px;margin:0 6px 6px 0;font-size:15px}
+.date{display:block;font-weight:bold;color:#e2553f}
+.story{margin-top:8px;background:#fff3d6;border-radius:12px;padding:8px 10px;font-size:16px}
+.drow{padding:6px 0;border-bottom:1px dashed #c9c2e8}
+.drow small{display:block;color:#5a4f8f;font-size:15px}
+.dd{display:inline-block;min-width:118px;font-weight:bold;color:#e2553f}
+</style>
+</head>
+<body>
+<div class="main">
+
+<div id="app-home">
+  <div class="pupbox" id="app-pup"></div>
+  <h1>ห้องเรียนของออกัส</h1>
+  <p>สวัสดี ออกัส! วันนี้อยากเรียนวิชาอะไรดี เลือกได้เลย</p>
+  <button class="subj en" data-subj="subj-en"><span class="em">🔤</span><span class="tx">ภาษาอังกฤษ<small>Past Simple: กริยาช่อง 2, did, was / were</small></span></button>
+  <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
+  <div class="soon">วิชาอื่น ๆ จะมาเพิ่มเร็ว ๆ นี้</div>
+</div>
+
+<div id="subj-en" class="hidden">
+
+
+<div id="en-home">
+  <div class="top"><button class="small" id="en-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="en-pupHome"></div>
+  <h1>Past Simple ของออกัส</h1>
+  <p>ออกัส มาฝึกกับน้องหมาโบโบ้กันนะ! เลือกเกมด้านล่างได้เลย</p>
+  <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มแบบฝึกทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mode="verb">1. คำกริยาช่อง 2<small>เลือกคำ, แยกกลุ่ม, สะกดคำเอง</small></button>
+  <button class="mode" data-mode="time">2. คำบอกเวลา<small>yesterday, today, tomorrow แปลว่าอะไร เป็นอดีตหรืออนาคต</small></button>
+  <button class="mode" data-mode="sent">3. ประโยค<small>เติมคำ, เรียงประโยค, จับผิด</small></button>
+  <button class="mode" data-mode="did">4. Did / didn't<small>ประโยคคำถาม และคำตอบสั้น</small></button>
+  <button class="mode" data-mode="was">5. was / were<small>I was, you were, ประโยคปฏิเสธ และคำถาม</small></button>
+  <div class="row"><button class="small" data-mode="rules">ทบทวนกฎ</button> <button class="small" data-mode="plan">แผนสอน (คุณพ่อ)</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ข้อส่วนใหญ่สร้างใหม่ทุกรอบจากคำในใบงาน จึงไม่ซ้ำเดิม คำที่ออกัสเคยผิด (join, come, cry, study และคำบอกเวลา) จะออกบ่อยกว่าคำอื่น ถ้าตอบผิด ข้อนั้นจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="en-game" class="hidden">
+  <div class="top"><button class="small" id="en-home1">หน้าแรก</button><span class="score" id="en-score">0 ดาว</span></div>
+  <div class="bar"><i id="en-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="en-ask"></div>
+    <div class="word" id="en-word"></div>
+    <button class="small" id="en-say">ฟังเสียง</button>
+  </div>
+  <div class="built hidden" id="en-built"></div>
+  <div id="en-choices"></div>
+  <div class="fb hidden" id="en-fb"><div class="pupbox" id="en-pupGame"></div><div class="msg" id="en-msg"></div></div>
+  <button class="next hidden" id="en-next">ข้อต่อไป</button>
+</div>
+
+<div id="en-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="en-pupEnd"></div>
+    <h1 id="en-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="en-stars"></div>
+    <p id="en-endText"></p>
+  </div>
+  <button class="next" id="en-again">เล่นอีกรอบ</button>
+  <button id="en-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="en-plan" class="hidden">
+  <div class="top"><button class="small" id="en-home4">หน้าแรก</button></div>
+  <h1>แผนสอนวันนี้</h1>
+  <p>ใช้เวลาประมาณ 1 ชั่วโมง แบ่งเป็นช่วงสั้นๆ สอนสัก 10 นาที แล้วพักเล่นเกม ถ้าออกัสเริ่มเหนื่อย หยุดไว้แล้วค่อยต่อพรุ่งนี้ได้เลย</p>
+  <div class="rule"><b>1. เริ่ม: Past tense คืออะไร (5 นาที)</b><br>เปิดหน้า 8 รูปที่เขียนว่า "It already happened" แล้วบอกว่า "ช่อง 2 ใช้เล่าเรื่องที่เกิดขึ้นไปแล้ว" ถามออกัสว่าเมื่อวานทำอะไรบ้าง ตอบเป็นไทยก่อน แล้วพ่อพูดเป็นอังกฤษให้ฟัง เช่น I played. I ate rice.</div>
+  <div class="rule"><b>2. หน้า 3: เติม -ed และคำเปลี่ยนรูป (10 นาที)</b><br>สอนกฎ 4 ข้อ (กดดูได้ที่ "ทบทวนกฎ") แล้วให้ออกัสเขียนคำที่ผิดใหม่อีกที: joined, came, cried, studied<span class="ex">พักเล่น: ข้อ 1 คำกริยาช่อง 2</span></div>
+  <div class="rule"><b>3. หน้า 4 บน: คำบอกเวลา (10 นาที)</b><br>ท่องด้วยกัน: yesterday = เมื่อวานนี้, last = ที่แล้ว, ago = ผ่านมาแล้ว ชี้ปฏิทินประกอบ เช่น "last week อยู่ตรงนี้ สัปดาห์ที่แล้ว"<span class="ex">พักเล่น: ข้อ 2 คำบอกเวลา</span></div>
+  <div class="rule"><b>4. หน้า 4 ล่าง และหน้า 6: เติมคำในประโยค (10 นาที)</b><br>สอนเคล็ดลับ: เห็นคำบอกเวลา (yesterday, last..., ...ago) ให้ใช้กริยาช่อง 2 ให้ออกัสวงคำบอกเวลาในแต่ละข้อก่อนตอบ<span class="ex">พักเล่น: ข้อ 3 ประโยค</span></div>
+  <div class="rule"><b>5. หน้า 5: did / didn't (10 นาที)</b><br>จำ 2 อย่าง: มี did แล้ว กริยากลับเป็นช่อง 1 และตอบสั้นว่า Yes, ... did. / No, ... didn't. โดยเปลี่ยนชื่อคนเป็น he / she / they ลองถามกันเล่นๆ เช่น "Did you eat breakfast?"<span class="ex">พักเล่น: ข้อ 4 Did / didn't</span></div>
+  <div class="rule"><b>5.5 was / were (10 นาที)</b><br>I, he, she และคนเดียว ใช้ was ส่วน you, we, they และหลายคน ใช้ were ลองพูดด้วยกัน เช่น "I was happy yesterday." "We were at home."<span class="ex">พักเล่น: ข้อ 5 was / were</span></div>
+  <div class="rule"><b>6. หน้า 7-8: ตารางคำกริยา (10 นาที)</b><br>วันนี้ไม่ต้องจำทั้งหมด ให้อ่านออกเสียงตามทีละแถว แล้วชี้ว่ามี 3 กลุ่ม: เปลี่ยนรูป, เหมือนเดิม (cut, put, hit) และเติม -ed<span class="ex">ปิดท้าย: ปุ่ม "เล่นเลย!" สุ่มทุกเรื่อง</span></div>
+  <p class="note">ถ้าออกัสตอบผิด ให้ชมที่พยายามก่อน แล้วค่อยบอกคำที่ถูก เกมจะถามข้อที่ผิดซ้ำให้เองท้ายรอบ</p>
+</div>
+
+<div id="en-rules" class="hidden">
+  <div class="top"><button class="small" id="en-home3">หน้าแรก</button></div>
+  <h1>ทบทวนกฎ</h1>
+  <p>แตะที่ตัวอักษรสีฟ้า เพื่อฟังเสียงภาษาอังกฤษ</p>
+  <h2>คำบอกเวลา</h2>
+  <div class="rule" id="en-timeList"></div>
+  <h2>คำปกติ (Regular)</h2>
+  <div class="rule">1. ส่วนใหญ่ เติม <b>-ed</b> ได้เลย<span class="ex">walk → walk<em>ed</em> · cook → cook<em>ed</em> · join → join<em>ed</em></span></div>
+  <div class="rule">2. ลงท้ายด้วย <b>e</b> อยู่แล้ว เติมแค่ <b>-d</b><span class="ex">live → live<em>d</em> · smile → smile<em>d</em></span></div>
+  <div class="rule">3. ลงท้าย <b>พยัญชนะ + y</b> เปลี่ยน y เป็น i แล้วเติม -ed<span class="ex">cry → cr<em>ied</em> · study → stud<em>ied</em></span></div>
+  <div class="rule">แต่ถ้าหน้า y เป็นสระ a e o u เติม -ed เลย<span class="ex">play → play<em>ed</em> · stay → stay<em>ed</em></span></div>
+  <div class="rule">4. คำสั้นที่ลงท้าย สระ + พยัญชนะตัวเดียว เพิ่มตัวท้ายอีกตัว<span class="ex">stop → stop<em>ped</em> · hug → hug<em>ged</em></span></div>
+  <h2>คำเปลี่ยนรูป (Irregular) ต้องจำ</h2>
+  <div class="rule"><span class="ex" id="en-irrList"></span></div>
+  <h2>ตารางคำกริยาทั้งหมด (หน้า 7-8)</h2>
+  <div class="rule"><b>เปลี่ยนรูป</b><span class="ex" id="en-tIrr"></span></div>
+  <div class="rule"><b>เหมือนเดิม</b><span class="ex" id="en-tSame"></span></div>
+  <div class="rule"><b>เติม -ed</b><span class="ex" id="en-tReg"></span></div>
+  <h2>was / were (ช่อง 2 ของ is, am, are)</h2>
+  <div class="rule">I, he, she, it และคนเดียว ใช้ <b>was</b><span class="ex">I <em>was</em> happy. · She <em>was</em> at home. · August <em>was</em> tired.</span></div>
+  <div class="rule">you, we, they และหลายคน ใช้ <b>were</b><span class="ex">You <em>were</em> late. · We <em>were</em> at school. · Mom and Dad <em>were</em> hungry.</span></div>
+  <div class="rule">ปฏิเสธ: เติม not หลัง was / were (ไม่ต้องใช้ didn't)<span class="ex">I <em>wasn't</em> sick. · They <em>weren't</em> at home.</span></div>
+  <div class="rule">คำถาม: ย้าย was / were ไปไว้หน้าประโยค<span class="ex"><em>Was</em> she happy? · <em>Were</em> you at school?</span>ตอบ: <span class="ex">Yes, she was. / No, I wasn't.</span></div>
+  <div class="rule">จำง่ายๆ: ถ้ามี was / were แล้ว <b>ไม่ใช้ did</b></div>
+  <h2>ประโยคปฏิเสธ และคำถาม</h2>
+  <div class="rule">บอกเล่า: ใช้กริยาช่อง 2<span class="ex">She <em>ate</em> noodles yesterday.</span></div>
+  <div class="rule">ปฏิเสธ: did not (didn't) + กริยาช่อง 1<span class="ex">She <em>didn't eat</em> noodles yesterday.</span></div>
+  <div class="rule">คำถาม: Did + คน + กริยาช่อง 1<span class="ex"><em>Did</em> she <em>eat</em> noodles yesterday?</span>ตอบ: <span class="ex">Yes, she did. / No, she didn't.</span></div>
+  <div class="rule">จำง่ายๆ: มี <b>did</b> แล้ว กริยากลับเป็น<b>ช่อง 1</b> เสมอ<br>ตอบใช้ he / she / it / I / we / they แทนชื่อคน</div>
+</div>
+
+
+</div>
+
+<div id="subj-hi" class="hidden">
+
+<div id="hi-home">
+  <div class="top"><button class="small" id="hi-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="hi-pupHome"></div>
+  <h1>บุคคลสำคัญของไทย</h1>
+  <p>ออกัส มาเรียนประวัติศาสตร์กับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-hm="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-hm="local">1. บุคคลสำคัญในท้องถิ่น<small>ท้าวสุรนารี (ย่าโม), สุนทรภู่ และผลงานของสุนทรภู่</small></button>
+  <button class="mode" data-hm="nat">2. บุคคลสำคัญของชาติ<small>พ่อขุนรามฯ, พระนเรศวร, พระเจ้าตากสิน, รัชกาลที่ 1, 5, 9</small></button>
+  <button class="mode" data-hm="day">3. วันสำคัญที่ควรจำ<small>วันไหนเป็นวันของใคร เรียงวันจากต้นปีถึงท้ายปี</small></button>
+  <div class="row"><button class="small" data-hm="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: เนื้อหามาจากโปสเตอร์ "สรุปวิชาประวัติศาสตร์ไทย ป.2" ทุกข้อสุ่มใหม่ทุกรอบ มีหลายแบบ (ใครทำสิ่งนี้, ถูกหรือผิด, ฉันคือใคร, เติมคำ, จับคู่, เรียงวัน) กดปุ่ม "ฟังเสียง" ให้อ่านคำถามเป็นภาษาไทยได้ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="hi-game" class="hidden">
+  <div class="top"><button class="small" id="hi-home1">หน้าแรก</button><span class="score" id="hi-score">0 ดาว</span></div>
+  <div class="bar"><i id="hi-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="hi-ask"></div>
+    <div class="word th" id="hi-word"></div>
+    <button class="small" id="hi-say">ฟังเสียง</button>
+  </div>
+  <div class="built hidden" id="hi-built"></div>
+  <div id="hi-choices"></div>
+  <div class="fb hidden" id="hi-fb"><div class="pupbox" id="hi-pupGame"></div><div class="msg" id="hi-msg"></div></div>
+  <button class="next hidden" id="hi-next">ข้อต่อไป</button>
+</div>
+
+<div id="hi-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="hi-pupEnd"></div>
+    <h1 id="hi-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="hi-stars"></div>
+    <p id="hi-endText"></p>
+  </div>
+  <button class="next" id="hi-again">เล่นอีกรอบ</button>
+  <button id="hi-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="hi-sum" class="hidden">
+  <div class="top"><button class="small" id="hi-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงอ่าน</p>
+  <div id="hi-sumBody"></div>
+</div>
+
+</div>
+
+</div>
+<script>
+var APP={};
+function PUP(mood){
+  var eyes=mood==='happy'?'<path d="M66 80 q10 -12 20 0 M114 80 q10 -12 20 0" stroke="#2b2160" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   :'<circle cx="76" cy="80" r="9" fill="#2b2160"/><circle cx="124" cy="80" r="9" fill="#2b2160"/><circle cx="79" cy="77" r="3" fill="#fff"/><circle cx="127" cy="77" r="3" fill="#fff"/>';
+  var mouth=mood==='sad'?'<path d="M84 112 q16 -10 32 0" stroke="#2b2160" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M128 92 q-5 10 0 14 q5 -4 0 -14z" fill="#4a8cff"/>'
+   :'<path d="M80 104 q20 26 40 0 z" fill="#2b2160"/>';
+  return '<svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">'+
+  '<path d="M40 60 q-30 10 -24 60 q6 20 22 10 q8 -30 14 -55z" fill="#8a5a3c" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M160 60 q30 10 24 60 q-6 20 -22 10 q-8 -30 -14 -55z" fill="#8a5a3c" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M100 26 c48 0 66 36 62 78 c-4 44 -30 66 -62 66 c-32 0 -58 -22 -62 -66 c-4 -42 14 -78 62 -78z" fill="#fff6e6" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M118 52 q26 -6 34 24 q-14 14 -30 4 q-12 -12 -4 -28z" fill="#e8b98a"/>'+eyes+
+  '<ellipse cx="100" cy="96" rx="12" ry="8" fill="#2b2160"/>'+mouth+
+  '<circle cx="58" cy="104" r="9" fill="#ff6f91" opacity=".45"/><circle cx="142" cy="104" r="9" fill="#ff6f91" opacity=".45"/>'+
+  '<path d="M74 156 h52" stroke="#ff6f91" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="166" r="8" fill="#ffd84d" stroke="#2b2160" stroke-width="3"/></svg>';
+}
+
+(function(){
+  var S=['app-home','subj-en','subj-hi'],BG={'app-home':'#ffd84d','subj-en':'#ffd84d','subj-hi':'#ffc98f'};
+  APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
+    document.body.style.background=BG[id];
+    if(id==='subj-en'&&APP.enHome)APP.enHome();
+    if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
+    window.scrollTo(0,0);};
+  document.getElementById('app-pup').innerHTML=PUP('happy');
+  document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
+    if(t&&t.tagName==='BUTTON'){var s=t.getAttribute('data-subj');if(s)APP.go(s);}},false);
+})();
+</script>
+<script>
+
+(function(){
+var IRR=[
+ ['bring','brought',['bringed','brang'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['catch','caught',['catched','cought'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['leave','left',['leaved','lefted'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['go','went',['goed','wented'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['come','came',['comed','camed'],'come เปลี่ยน o เป็น a กลายเป็น came ไม่ต้องเติม -ed'],
+ ['buy','bought',['buyed','brought'],'buy → bought (ระวัง! brought มาจาก bring)'],
+ ['do','did',['doed','dided'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['eat','ate',['eated','eatted'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['read','read',['readed','red'],'read ช่อง 2 สะกดเหมือนเดิม แต่อ่านว่า "เร้ด"'],
+ ['sleep','slept',['sleeped','sleept'],'คำนี้เปลี่ยนรูป ต้องจำ'],
+ ['teach','taught',['teached','tought'],'teach → taught ต้องจำ'],
+ ['ride','rode',['rided','rod'],'ride → rode ต้องจำ'],
+ ['hear','heard',['heared','herd'],'hear → heard แค่เติม d'],
+ ['is','was',['were','is'],'is / am → was ส่วน are → were']
+];
+var REG=[
+ ['live','lived',['liveed','livd'],'ลงท้ายด้วย e อยู่แล้ว เติมแค่ -d'],
+ ['walk','walked',['walkd','walkted'],'คำปกติ เติม -ed ได้เลย'],
+ ['join','joined',['jined','joinned'],'join สะกด j-o-i-n อย่าลืมตัว o แล้วเติม -ed'],
+ ['play','played',['plaied','playd'],'หน้า y เป็นสระ a เติม -ed ได้เลย ไม่ต้องเปลี่ยน y'],
+ ['cry','cried',['cryed','cryied'],'r + y เปลี่ยน y เป็น i แล้วเติม -ed → cried'],
+ ['stay','stayed',['staied','stayd'],'หน้า y เป็นสระ a เติม -ed ได้เลย ไม่ต้องเปลี่ยน y'],
+ ['smile','smiled',['smileed','smild'],'ลงท้ายด้วย e อยู่แล้ว เติมแค่ -d'],
+ ['study','studied',['studyed','studed'],'d + y เปลี่ยน y เป็น i แล้วเติม -ed → studied'],
+ ['want','wanted',['wantd','wantted'],'คำปกติ เติม -ed ได้เลย'],
+ ['stop','stopped',['stoped','stopd'],'stop เพิ่ม p อีกตัว แล้วเติม -ed → stopped'],
+ ['cook','cooked',['cookd','cookked'],'คำปกติ เติม -ed ได้เลย'],
+ ['hug','hugged',['huged','hugd'],'hug เพิ่ม g อีกตัว แล้วเติม -ed → hugged']
+];
+var FOCUS=['join','come','cry','study'];
+var SORT=[['read','i'],['found','i'],['saw','i'],['swam','i'],['got','i'],['ran','i'],['understood','i'],['told','i'],['came','i'],['went','i'],['ate','i'],['bought','i'],['took','i'],['drank','i'],['grew','i'],['rode','i'],['taught','i'],['heard','i'],
+ ['tried','r'],['watched','r'],['closed','r'],['enjoyed','r'],['jumped','r'],['cried','r'],['played','r'],['joined','r'],['studied','r'],['stopped','r'],['lived','r'],['smiled','r'],['cooked','r'],['hugged','r'],['washed','r'],['opened','r']];
+var SORTFOCUS=['cried','studied','joined','came'];
+/* time words: [english, thai, focus] */
+var TIME=[
+ ['today','วันนี้',1,'n'],['tomorrow','พรุ่งนี้',1,'f'],['tonight','คืนนี้',0,'f'],['now','ตอนนี้',0,'n'],['every day','ทุกวัน',0,'n'],['next week','สัปดาห์หน้า',0,'f'],['next month','เดือนหน้า',0,'f'],['next year','ปีหน้า',0,'f'],
+ ['yesterday','เมื่อวานนี้',1],['last week','สัปดาห์ที่แล้ว',1],['last month','เดือนที่แล้ว',1],['last year','ปีที่แล้ว',1],
+ ['ago','ที่แล้ว (ผ่านมาแล้ว)',1],['5 years ago','5 ปีที่แล้ว',1],['last night','เมื่อคืนนี้',0],['an hour ago','1 ชั่วโมงที่แล้ว',0],
+ ['a few minutes ago','ไม่กี่นาทีที่แล้ว',0],['last Sunday','วันอาทิตย์ที่แล้ว',0],['last weekend','สุดสัปดาห์ที่แล้ว',0],['a year ago','1 ปีที่แล้ว',0]
+];
+var NOTPAST={'today':['เมื่อวานนี้','พรุ่งนี้'],'tomorrow':['เมื่อวานนี้','วันนี้'],'tonight':['เมื่อคืนนี้','พรุ่งนี้'],'now':['เมื่อกี้นี้','พรุ่งนี้'],'every day':['เมื่อวานนี้','วันเดียว'],'next week':['สัปดาห์ที่แล้ว','สัปดาห์นี้'],'next month':['เดือนที่แล้ว','เดือนนี้'],'next year':['ปีที่แล้ว','ปีนี้'],'yesterday':['พรุ่งนี้','วันนี้'],'last week':['สัปดาห์หน้า','สัปดาห์นี้'],'last month':['เดือนหน้า','เดือนนี้'],'last year':['ปีหน้า','ปีนี้'],
+ 'ago':['ข้างหน้า (ยังไม่ถึง)','ตอนนี้'],'5 years ago':['อีก 5 ปีข้างหน้า','5 ปีนี้'],'last night':['คืนนี้','พรุ่งนี้เช้า'],'an hour ago':['อีก 1 ชั่วโมง','ตอนนี้'],
+ 'a few minutes ago':['อีกไม่กี่นาที','ตอนนี้'],'last Sunday':['วันอาทิตย์หน้า','วันอาทิตย์นี้'],'last weekend':['สุดสัปดาห์หน้า','สุดสัปดาห์นี้'],'a year ago':['อีก 1 ปี','ปีนี้']};
+var TIMEHINT='last = ที่แล้ว / ago = ผ่านมาแล้ว / next = หน้า (ยังไม่ถึง)';
+/* sentences: [before, after, answer, wrong1, wrong2, cue, hint] */
+var SENT=[
+ ['Cindy','soccer at school yesterday.','played','plays','playd','(play)','yesterday = เมื่อวานนี้ เป็นอดีต ใช้ช่อง 2: play → played'],
+ ['Her uncle died when she','young.','was','is','were','(is)','is / am → was'],
+ ['The teacher','me how to swim.','taught','teaches','teached','(teach)','teach → taught ต้องจำ'],
+ ['Jack','homework last night.','did','does','doed','(do)','last night = เมื่อคืนนี้ ใช้ช่อง 2: do → did'],
+ ['We','bikes in the park an hour ago.','rode','rides','rided','(ride)','ride → rode ต้องจำ'],
+ ['I','pizza and banana a few minutes ago.','ate','eat','eated','(eat)','eat → ate ต้องจำ'],
+ ['The children','to the bookstore last week.','went','go','goed','(go)','go → went ต้องจำ'],
+ ['My father','with his dog last Sunday.','walked','walks','walkt','(walk)','walk → walked เติม -ed'],
+ ['They','spaghetti for their mother.','cooked','cooks','cookd','(cook)','cook → cooked เติม -ed'],
+ ['My sister and I','something outside last night.','heard','hear','heared','(hear)','hear → heard'],
+ ['She','a photo with her family a year ago.','took','smiled','ran','(ถ่ายรูป)','take a photo = ถ่ายรูป → took a photo'],
+ ['I','all lessons in Math yesterday.','understood','ate','told','(เข้าใจ)','understand = เข้าใจ → understood'],
+ ['June','hot chocolate last night.','drank','watched','slept','(ดื่ม)','drink = ดื่ม → drank'],
+ ['We','soccer with Room 2 last week.','played','washed','was','(เล่น)','play soccer = เล่นฟุตบอล → played'],
+ ['My grandma','roses in the garden last year.','grew','flew','cooked','(ปลูก)','grow = ปลูก → grew'],
+ ['She','a doll in her bedroom last night.','hugged','drove','understood','(กอด)','hug = กอด → hugged'],
+ ['They','bicycles in the park last weekend.','rode','were','swam','(ขี่)','ride = ขี่ → rode']
+];
+/* did: [question, cue, answer, wrong1, wrong2, hint] */
+var DID=[
+ ['Did Amanda watch TV last night?','ใช่','Yes, she did.','Yes, he did.','Yes, she didn\'t.','Amanda เป็นผู้หญิง ใช้ she / ตอบ ใช่ = Yes, ... did.'],
+ ['Did you drink coffee yesterday?','ไม่ใช่','No, I didn\'t.','No, you didn\'t.','No, I did.','ถามว่า you (เธอ) ตอบว่า I (ฉัน) / ไม่ใช่ = No, ... didn\'t.'],
+ ['Did they go to the zoo last month?','ใช่','Yes, they did.','Yes, they do.','Yes, they went.','they ตอบ they / ถามด้วย Did ตอบด้วย did'],
+ ['Did she do homework in the living room yesterday?','ไม่ใช่','No, she didn\'t.','No, he didn\'t.','No, she doesn\'t.','she ตอบ she / ไม่ใช่ = No, she didn\'t.'],
+ ['Did he play football last week?','ใช่','Yes, he did.','Yes, she did.','Yes, he played.','he ตอบ he / ใช่ = Yes, he did.'],
+ ['Did Tom eat noodles yesterday?','ไม่ใช่','No, he didn\'t.','No, she didn\'t.','No, Tom did.','Tom เป็นผู้ชาย ใช้ he'],
+ ['Did your mom cook dinner last night?','ใช่','Yes, she did.','Yes, he did.','Yes, she cook.','แม่เป็นผู้หญิง ใช้ she'],
+ ['Did Ben and Mia ride bikes last Sunday?','ไม่ใช่','No, they didn\'t.','No, he didn\'t.','No, they did.','2 คน ใช้ they'],
+ ['She ate noodles yesterday.','ทำเป็นประโยคปฏิเสธ','She didn\'t eat noodles yesterday.','She didn\'t ate noodles yesterday.','She not eat noodles yesterday.','หลัง didn\'t ใช้กริยาช่อง 1: ate → eat'],
+ ['He played football last week.','ทำเป็นประโยคปฏิเสธ','He didn\'t play football last week.','He didn\'t played football last week.','He not played football last week.','หลัง didn\'t ใช้กริยาช่อง 1: played → play'],
+ ['They went to the zoo last month.','ทำเป็นคำถาม','Did they go to the zoo last month?','Did they went to the zoo last month?','They did go to the zoo last month?','Did + คน + กริยาช่อง 1: went → go'],
+ ['June drank hot chocolate last night.','ทำเป็นคำถาม','Did June drink hot chocolate last night?','Did June drank hot chocolate last night?','Does June drink hot chocolate last night?','Did + คน + กริยาช่อง 1: drank → drink']
+];
+var ALLIRR='blow blew,bring brought,build built,buy bought,catch caught,come came,dive dove,do did,draw drew,drink drank,drive drove,eat ate,feel felt,find found,fly flew,forgive forgave,get got,give gave,go went,grow grew,have had,hear heard,hide hid,keep kept,learn learnt,make made,pay paid,ride rode,run ran,sell sold,send sent,shoot shot,sing sang,speak spoke,sleep slept,spend spent,stand stood,steal stole,swim swam,take took,teach taught,think thought,throw threw,understand understood,wake woke,wear wore,write wrote'.split(',');
+var ALLSAME='bet cut hit hurt let put read set shut wet'.split(' ');
+var ALLREG='ask asked,cook cooked,carry carried,cry cried,die died,enjoy enjoyed,help helped,jump jumped,kick kicked,live lived,look looked,open opened,play played,reach reached,smile smiled,study studied,talk talked,visit visited,want wanted,walk walked,watch watched,work worked'.split(',');
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!'];
+
+function $(id){return document.getElementById('en-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+function pup(mood){
+  var eyes=mood==='happy'?'<path d="M66 80 q10 -12 20 0 M114 80 q10 -12 20 0" stroke="#2b2160" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   :'<circle cx="76" cy="80" r="9" fill="#2b2160"/><circle cx="124" cy="80" r="9" fill="#2b2160"/><circle cx="79" cy="77" r="3" fill="#fff"/><circle cx="127" cy="77" r="3" fill="#fff"/>';
+  var mouth=mood==='sad'?'<path d="M84 112 q16 -10 32 0" stroke="#2b2160" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M128 92 q-5 10 0 14 q5 -4 0 -14z" fill="#4a8cff"/>'
+   :'<path d="M80 104 q20 26 40 0 z" fill="#2b2160"/>';
+  return '<svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">'+
+  '<path d="M40 60 q-30 10 -24 60 q6 20 22 10 q8 -30 14 -55z" fill="#8a5a3c" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M160 60 q30 10 24 60 q-6 20 -22 10 q-8 -30 -14 -55z" fill="#8a5a3c" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M100 26 c48 0 66 36 62 78 c-4 44 -30 66 -62 66 c-32 0 -58 -22 -62 -66 c-4 -42 14 -78 62 -78z" fill="#fff6e6" stroke="#2b2160" stroke-width="4"/>'+
+  '<path d="M118 52 q26 -6 34 24 q-14 14 -30 4 q-12 -12 -4 -28z" fill="#e8b98a"/>'+eyes+
+  '<ellipse cx="100" cy="96" rx="12" ry="8" fill="#2b2160"/>'+mouth+
+  '<circle cx="58" cy="104" r="9" fill="#ff6f91" opacity=".45"/><circle cx="142" cy="104" r="9" fill="#ff6f91" opacity=".45"/>'+
+  '<path d="M74 156 h52" stroke="#ff6f91" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="166" r="8" fill="#ffd84d" stroke="#2b2160" stroke-width="3"/></svg>';
+}
+var VOICE=null;
+function pickVoice(){try{var vs=window.speechSynthesis.getVoices()||[],i,j,pref=['Samantha','Alex','Ava','Allison','Susan','Karen','Daniel','Serena','Moira','Google US English','Microsoft Aria','Microsoft Zira'];
+  for(j=0;j<pref.length;j++){for(i=0;i<vs.length;i++){if(vs[i].name.indexOf(pref[j])===0&&/^en/i.test(vs[i].lang))return vs[i];}}
+  for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en[-_]GB/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{VOICE=pickVoice();if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){VOICE=pickVoice();};}catch(e){}
+function speak(t){try{if(!VOICE)VOICE=pickVoice();var u=new SpeechSynthesisUtterance(t);u.lang=VOICE?VOICE.lang:'en-US';if(VOICE)u.voice=VOICE;u.rate=0.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+function enOnly(t){return t.replace(/[\u0E00-\u0E7F()=]+/g,' ').replace(/\s+/g,' ').replace(/^[\s·]+|[\s·]+$/g,'');}
+
+/* question object: {key, ask, html, sent, say, opts, ans, hint, ok, two} */
+function qPick(v){return {key:v[0],ask:'ช่อง 2 ของคำนี้คืออะไร?',html:esc(v[0]),say:v[0],opts:[v[1]].concat(v[2]),ans:v[1],hint:v[3],ok:esc(v[0])+' → '+esc(v[1])};}
+function qSort(s){return {key:s[0],ask:'คำช่อง 2 นี้อยู่กลุ่มไหน?',html:esc(s[0]),say:s[0],two:true,ans:s[1],
+  hint:s[1]==='r'?esc(s[0])+' ลงท้ายด้วย -ed เป็นคำปกติจ้า':esc(s[0])+' ไม่ได้เติม -ed แต่เปลี่ยนรูปไปเลย เป็นคำต้องจำ',
+  ok:esc(s[0])+' เป็นคำ'+(s[1]==='r'?'ปกติ (เติม -ed)':'เปลี่ยนรูป')};}
+function qTimeEn(t){return {key:'en:'+t[0],ask:'คำนี้แปลว่าอะไร?',html:esc(t[0]),sent:t[0].length>12,say:t[0],opts:[t[1]].concat(NOTPAST[t[0]]),ans:t[1],hint:esc(t[0])+' = '+esc(t[1])+'<br>'+TIMEHINT,ok:esc(t[0])+' = '+esc(t[1])};}
+function qTimeTh(t,all){
+  var others=[],i;for(i=0;i<all.length;i++){if(all[i][0]!==t[0])others.push(all[i][0]);}
+  others=shuffle(others);
+  return {key:'th:'+t[0],ask:'ภาษาอังกฤษคือคำไหน?',html:esc(t[1]),sent:true,sayAns:true,opts:[t[0],others[0],others[1]],ans:t[0],long:true,hint:esc(t[1])+' = '+esc(t[0]),ok:esc(t[1])+' = '+esc(t[0])};}
+function qSent(s){
+  var full=s[0]+' '+s[2]+' '+s[1];
+  return {key:s[0]+s[1],ask:'เลือกคำที่ถูกใส่ในช่องว่าง',html:esc(s[0])+' <span class="gap">_____</span> '+esc(s[1])+'<span class="cue">'+esc(s[5])+'</span>',sent:true,say:full,opts:[s[2],s[3],s[4]],ans:s[2],hint:esc(s[6]),ok:esc(full)};}
+function qDid(d){
+  var isQ=d[1]==='ใช่'||d[1]==='ไม่ใช่';
+  return {key:d[0],ask:isQ?'ตอบคำถาม: '+d[1]:d[1],html:esc(d[0]),sent:true,say:d[0],opts:[d[2],d[3],d[4]],ans:d[2],long:true,hint:esc(d[5]),ok:esc(d[2])};}
+
+function regz(b){var l=b.charAt(b.length-1),p=b.charAt(b.length-2);if(l==='e')return b+'d';if(l==='y'&&'aeiou'.indexOf(p)<0)return b.slice(0,-1)+'ied';return b+'ed';}
+function uniq2(cands,ans){var out=[],i;for(i=0;i<cands.length;i++){if(cands[i]!==ans&&!has(out,cands[i])&&cands[i]!=='learned')out.push(cands[i]);}return out.slice(0,2);}
+function regWrong(b){var l=b.charAt(b.length-1);var c=[b+'ed'];if(l==='y')c.push(b.slice(0,-1)+'ied');if(l==='e')c.push(b+'ed');if(l!=='y')c.push(b+l+'ed');c.push(b+'d');c.push(b+'t');return c;}
+function allItems(){
+  var out=[],i,p,o;
+  for(i=0;i<ALLIRR.length;i++){p=ALLIRR[i].split(' ');o=ALLIRR[(i+7)%ALLIRR.length].split(' ')[1];
+    out.push({grp:'i',key:'a:'+p[0],ask:'ช่อง 2 ของคำนี้คืออะไร?',html:esc(p[0]),say:p[0],opts:[p[1]].concat(uniq2([regz(p[0]),p[0]+'ed',o,p[0]+'d'],p[1])),ans:p[1],hint:esc(p[0])+' เป็นคำเปลี่ยนรูป ต้องจำ: '+esc(p[0])+' → '+esc(p[1]),ok:esc(p[0])+' → '+esc(p[1])});}
+  for(i=0;i<ALLSAME.length;i++){p=ALLSAME[i];
+    out.push({grp:'s',key:'a:'+p,ask:'ช่อง 2 ของคำนี้คืออะไร?',html:esc(p),say:p,opts:[p].concat(uniq2([p+p.charAt(p.length-1)+'ed',p+'ed'],p)),ans:p,hint:esc(p)+' อยู่กลุ่ม "เหมือนเดิม" ช่อง 2 สะกดเหมือนเดิมเลย',ok:esc(p)+' → '+esc(p)+' (เหมือนเดิม)'});}
+  for(i=0;i<ALLREG.length;i++){p=ALLREG[i].split(' ');
+    out.push({grp:'r',key:'a:'+p[0],ask:'ช่อง 2 ของคำนี้คืออะไร?',html:esc(p[0]),say:p[0],opts:[p[1]].concat(uniq2(regWrong(p[0]),p[1])),ans:p[1],hint:'คำปกติ: '+esc(p[0])+' → '+esc(p[1]),ok:esc(p[0])+' → '+esc(p[1])});}
+  return out;
+}
+function focusFirst(list,isFocus,make,n){
+  var f=[],r=[],i;
+  for(i=0;i<list.length;i++){if(isFocus(list[i]))f.push(list[i]);else r.push(list[i]);}
+  var pickd=shuffle(f.concat(shuffle(r).slice(0,n)));
+  var out=[];for(i=0;i<pickd.length;i++)out.push(make(pickd[i]));
+  return out;
+}
+/* ===== new generated exercises ===== */
+var VB=[['eat','ate','rice','กินข้าว'],['go','went','to school','ไปโรงเรียน'],['play','played','football','เล่นฟุตบอล'],['drink','drank','milk','ดื่มนม'],['read','read','a book','อ่านหนังสือ'],['watch','watched','TV','ดูทีวี'],['ride','rode','a bike','ขี่จักรยาน'],['swim','swam','in the pool','ว่ายน้ำในสระ'],['draw','drew','a cat','วาดรูปแมว'],['sing','sang','a song','ร้องเพลง'],['write','wrote','a letter','เขียนจดหมาย'],['buy','bought','ice cream','ซื้อไอศกรีม'],['cook','cooked','noodles','ทำก๋วยเตี๋ยว'],['help','helped','Grandma','ช่วยคุณยาย'],['visit','visited','the zoo','ไปเที่ยวสวนสัตว์'],['walk','walked','to the park','เดินไปสวนสาธารณะ'],['make','made','a cake','ทำเค้ก'],['take','took','a photo','ถ่ายรูป'],['fly','flew','a kite','เล่นว่าว'],['kick','kicked','the ball','เตะลูกบอล'],['study','studied','English','เรียนภาษาอังกฤษ'],['carry','carried','a big bag','ถือกระเป๋าใบใหญ่'],['wash','washed','the dishes','ล้างจาน'],['open','opened','the door','เปิดประตู'],['wear','wore','a hat','ใส่หมวก'],['find','found','a coin','เจอเหรียญ'],['catch','caught','a fish','จับปลา'],['build','built','a sandcastle','สร้างปราสาททราย'],['throw','threw','the ball','ขว้างลูกบอล'],['have','had','a party','จัดปาร์ตี้'],['join','joined','a game','เข้าร่วมเกม'],['come','came','home','กลับบ้าน'],['talk','talked','to Grandpa','คุยกับคุณตา'],['jump','jumped','into the pool','กระโดดลงสระ'],['sleep','slept','early','นอนเร็ว'],['get','got','a gift','ได้ของขวัญ'],['hug','hugged','the dog','กอดน้องหมา'],['cry','cried','a lot','ร้องไห้เยอะ'],['cut','cut','the paper','ตัดกระดาษ'],['sell','sold','toys','ขายของเล่น']];
+var VFOCUS=['join','come','cry','study','carry'];
+var SUBJ=[['I','ฉัน'],['August','ออกัส'],['We','พวกเรา'],['They','พวกเขา'],['My friend','เพื่อนของฉัน'],['Mom','แม่'],['Dad','พ่อ']];
+var PRON=[['Mom','she','he'],['Dad','he','she'],['Tom','he','she'],['Mia','she','he'],['Ben and Mia','they','he'],['your friends','they','we'],['you','I','you']];
+var TW=[['yesterday','เมื่อวานนี้'],['last night','เมื่อคืนนี้'],['last week','สัปดาห์ที่แล้ว'],['last Sunday','วันอาทิตย์ที่แล้ว'],['last month','เดือนที่แล้ว'],['last year','ปีที่แล้ว'],['two days ago','2 วันที่แล้ว'],['an hour ago','1 ชั่วโมงที่แล้ว'],['three years ago','3 ปีที่แล้ว']];
+var FUT=['tomorrow','next week','next month','next year','every day'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function rndV(){return Math.random()<0.3?(function(){var f=[],i;for(i=0;i<VB.length;i++){if(has(VFOCUS,VB[i][0]))f.push(VB[i]);}return rnd(f);})():rnd(VB);}
+function third(b){if(b==='have')return 'has';if(b==='do')return 'does';if(b==='go')return 'goes';var l=b.charAt(b.length-1),p=b.charAt(b.length-2);if(/(s|sh|ch|x|o)$/.test(b))return b+'es';if(l==='y'&&'aeiou'.indexOf(p)<0)return b.slice(0,-1)+'ies';return b+'s';}
+function wrongs(v){var c=[v[0],third(v[0]),regz(v[0]),v[0]+'ed'],o=[],i;for(i=0;i<c.length;i++){if(c[i]!==v[1]&&!has(o,c[i]))o.push(c[i]);}return o.slice(0,2);}
+function sentence(s,verb,v,t){return s+' '+verb+' '+v[2]+' '+t+'.';}
+function genStory(){var s=rnd(SUBJ),v=rndV(),t=rnd(TW),full=sentence(s[0],v[1],v,t[0]);
+  return {key:'st:'+s[0]+v[0]+t[0],ask:'เลือกคำที่ถูกใส่ในช่องว่าง',sent:true,say:full,okSay:full,
+   html:esc(s[0])+' <span class="gap">_____</span> '+esc(v[2]+' '+t[0])+'.<span class="cue">('+esc(v[0])+' = '+esc(v[3])+')</span>',
+   opts:[v[1]].concat(wrongs(v)),ans:v[1],hint:'มีคำว่า '+esc(t[0])+' ('+esc(t[1])+') เป็นเรื่องที่ผ่านมาแล้ว ใช้ช่อง 2: '+esc(v[0])+' → '+esc(v[1]),ok:esc(full)};}
+function genTimeFill(){var s=rnd(SUBJ),v=rndV(),t=rnd(TW),f=shuffle(FUT),full=sentence(s[0],v[1],v,t[0]);
+  return {key:'tf:'+s[0]+v[0],ask:'คำบอกเวลาไหนใส่ได้?',sent:true,okSay:full,
+   html:esc(s[0]+' '+v[1]+' '+v[2])+' <span class="gap">_____</span>.<span class="cue">('+esc(s[1]+' '+v[3])+')</span>',
+   opts:[t[0],f[0],f[1]],ans:t[0],long:true,hint:esc(v[1])+' เป็นกริยาช่อง 2 (อดีต) ต้องใช้คำบอกเวลาอดีต เช่น '+esc(t[0])+' = '+esc(t[1])+'<br>tomorrow / next = อนาคต, every day = ทุกวัน',ok:esc(full)+'<br>'+esc(t[0])+' = '+esc(t[1])};}
+function genFix(){var s=rnd(SUBJ),v=rndV(),t=rnd(TW),good=sentence(s[0],v[1],v,t[0]),isOk=Math.random()<0.4,w=rnd(wrongs(v)),shown=isOk?good:sentence(s[0],w,v,t[0]);
+  return {key:'fx:'+s[0]+v[0],ask:'ประโยคนี้ถูกหรือผิด?',sent:true,okSay:good,html:esc(shown),
+   btns:[['ok','<b>ถูก</b>ประโยคนี้ถูกแล้ว'],['bad','<b>ผิด</b>มีคำที่ผิด']],ans:isOk?'ok':'bad',
+   hint:isOk?'ประโยคนี้ถูกแล้วนะ '+esc(v[0])+' → '+esc(v[1]):'ต้องใช้ช่อง 2: '+esc(v[1])+' ไม่ใช่ '+esc(w),ok:(isOk?'ประโยคนี้ถูกแล้ว':'ที่ถูกคือ')+'<br>'+esc(good)};}
+function genOrder(){var s,v,t,words,n=0;do{s=rnd(SUBJ);v=rndV();t=rnd(TW);words=(s[0]+' '+v[1]+' '+v[2]+' '+t[0]).split(' ');n++;}while(words.length>7&&n<30);
+  var full=words.join(' ')+'.';
+  return {key:'or:'+full,ask:'แตะคำเรียงให้เป็นประโยค',sent:true,okSay:full,html:esc(s[1]+' '+v[3]+' '+t[1]),
+   tiles:shuffle(words),seq:words,joiner:' ',hint:'ประโยคภาษาอังกฤษ: คน + กริยาช่อง 2 + สิ่งของ + เวลา<br>'+esc(full),ok:esc(full)};}
+function spellPool(){var p=[],i,x;for(i=0;i<ALLIRR.length;i++){x=ALLIRR[i].split(' ');p.push([x[0],x[1]]);}for(i=0;i<ALLREG.length;i++){x=ALLREG[i].split(' ');p.push([x[0],x[1]]);}p.push(['join','joined']);p.push(['stop','stopped']);p.push(['hug','hugged']);return p;}
+function genSpell(){var pool=spellPool(),v=Math.random()<0.35?rnd([['join','joined'],['come','came'],['cry','cried'],['study','studied'],['carry','carried'],['stop','stopped']]):rnd(pool);
+  var th='',i;for(i=0;i<VB.length;i++){if(VB[i][0]===v[0])th=VB[i][3];}
+  var letters=v[1].split(''),extra='aeiouyd'.split('');letters.push(rnd(extra));letters.push(rnd(extra));
+  return {key:'sp:'+v[0],ask:'สะกดคำช่อง 2 ด้วยตัวเอง',html:esc(v[0])+(th?'<span class="cue">'+esc(th)+'</span>':''),say:v[0],okSay:v[0]+', '+v[1],
+   tiles:shuffle(letters),seq:v[1].split(''),joiner:'',hint:esc(v[0])+' → '+esc(v[1]),ok:esc(v[0])+' → '+esc(v[1])};}
+function genDid(){var p=rnd(PRON),v=rndV(),t=rnd(TW),i;
+  if(Math.random()<0.5&&p[0]!=='you'){
+    var st=p[0]+' '+v[1]+' '+v[2]+' '+t[0]+'.',q='Did '+p[0]+' '+v[0]+' '+v[2]+' '+t[0]+'?';
+    return {key:'dq:'+st,ask:'เปลี่ยนเป็นประโยคคำถาม',sent:true,okSay:q,html:esc(st.charAt(0).toUpperCase()+st.slice(1)),long:true,
+     opts:[q,'Did '+p[0]+' '+v[1]+' '+v[2]+' '+t[0]+'?',(p[1]==='they'?'Do ':'Does ')+p[0]+' '+v[0]+' '+v[2]+' '+t[0]+'?'].concat([]),ans:q,
+     hint:'Did + คน + กริยาช่อง 1: '+esc(v[1])+' → '+esc(v[0]),ok:esc(q)};}
+  var yes=Math.random()<0.5,q2='Did '+p[0]+' '+v[0]+' '+v[2]+' '+t[0]+'?',P=p[1].charAt(0).toUpperCase()==='I'?'I':p[1];
+  var a=yes?'Yes, '+P+' did.':'No, '+P+' didn\'t.';
+  var o=yes?['Yes, '+p[2]+' did.','Yes, '+P+' '+v[1]+'.']:['No, '+p[2]+' didn\'t.','No, '+P+' did.'];
+  return {key:'da:'+q2+yes,ask:'ตอบคำถาม: '+(yes?'ใช่':'ไม่ใช่'),sent:true,say:q2,okSay:a,html:esc(q2),long:true,opts:[a].concat(o),ans:a,
+   hint:(p[0]==='you'?'ถามว่า you ตอบว่า I':esc(p[0])+' ใช้ '+esc(p[1]))+' / '+(yes?'ใช่ = Yes, ... did.':'ไม่ใช่ = No, ... didn\'t.'),ok:esc(a)};}
+
+/* ===== time groups ===== */
+var TGL={p:'อดีต (ผ่านมาแล้ว)',n:'ตอนนี้ / ทุกวัน',f:'อนาคต (ยังไม่ถึง)'};
+function genTimeGroup(){var t=rnd(TIME),g=t[3]||'p';
+  return {key:'tg:'+t[0],ask:'คำนี้บอกเวลาแบบไหน?',html:esc(t[0]),sent:t[0].length>12,say:t[0],okSay:t[0],long:true,
+   opts:[TGL.p,TGL.n,TGL.f],ans:TGL[g],hint:esc(t[0])+' = '+esc(t[1])+' เป็น'+TGL[g]+(g==='p'?' ใช้กริยาช่อง 2':''),ok:esc(t[0])+' = '+esc(t[1])+'<br>'+TGL[g]};}
+/* ===== was / were ===== */
+var WS=[['I','was','am','ฉัน'],['He','was','is','เขา'],['She','was','is','เธอ'],['August','was','is','ออกัส'],['Mom','was','is','แม่'],['Dad','was','is','พ่อ'],['The cat','was','is','แมว'],['You','were','are','เธอ'],['We','were','are','พวกเรา'],['They','were','are','พวกเขา'],['My friends','were','are','เพื่อนๆ'],['Mom and Dad','were','are','พ่อกับแม่']];
+var WC=[['happy','มีความสุข'],['at school','อยู่ที่โรงเรียน'],['at home','อยู่บ้าน'],['tired','เหนื่อย'],['hungry','หิว'],['sick','ป่วย'],['at the zoo','อยู่ที่สวนสัตว์'],['in the park','อยู่ในสวน'],['sleepy','ง่วง'],['late','มาสาย'],['sad','เศร้า']];
+var WPT=[['yesterday','เมื่อวานนี้'],['last night','เมื่อคืนนี้'],['last week','สัปดาห์ที่แล้ว'],['last Sunday','วันอาทิตย์ที่แล้ว'],['two days ago','2 วันที่แล้ว']];
+function shortP(w){var x={I:'I',He:'he',She:'she',It:'it',Mom:'she',Dad:'he','The cat':'it',You:'I',We:'we',They:'they','My friends':'they','Mom and Dad':'they'};return x[w];}
+function wsRule(w){return w[1]==='was'?esc(w[0])+' เป็นคนเดียว (หรือ I) ใช้ was':esc(w[0])+' เป็น you หรือหลายคน ใช้ were';}
+function lc(w){return w==='I'?'I':w.charAt(0).toLowerCase()+w.slice(1);}
+function lcName(w){return (w==='I'||w==='August'||w==='Mom'||w==='Dad'||w==='Mom and Dad')?w:lc(w);}
+function genWasFill(){var w=rnd(WS),c=rnd(WC),t=rnd(WPT),full=w[0]+' '+w[1]+' '+c[0]+' '+t[0]+'.';
+  return {key:'wf:'+w[0]+c[0],ask:'เลือก was หรือ were',sent:true,okSay:full,
+   html:esc(w[0])+' <span class="gap">_____</span> '+esc(c[0]+' '+t[0])+'.<span class="cue">('+esc(w[3]+' '+c[1]+' '+t[1])+')</span>',
+   opts:['was','were',w[2]],ans:w[1],hint:wsRule(w)+'<br>มี '+esc(t[0])+' เป็นอดีต ไม่ใช้ '+esc(w[2]),ok:esc(full)};}
+function genWasPick(){var w=rnd(WS);
+  return {key:'wp:'+w[0],ask:'ใช้ was หรือ were?',html:esc(w[0]),say:w[0],okSay:w[0]+' '+w[1],
+   btns:[['was','<b>was</b>คนเดียว, I'],['were','<b>were</b>you, หลายคน']],ans:w[1],hint:wsRule(w),ok:esc(w[0]+' '+w[1])};}
+function genWasNeg(){var w=rnd(WS),c=rnd(WC),t=rnd(WPT),st=w[0]+' '+w[1]+' '+c[0]+' '+t[0]+'.',ng=w[0]+' '+w[1]+'n\'t '+c[0]+' '+t[0]+'.',ow=w[1]==='was'?'weren\'t':'wasn\'t';
+  return {key:'wn:'+st,ask:'ทำเป็นประโยคปฏิเสธ',sent:true,okSay:ng,html:esc(st),long:true,
+   opts:[ng,w[0]+' '+ow+' '+c[0]+' '+t[0]+'.',w[0]+' didn\'t '+c[0]+' '+t[0]+'.'],ans:ng,hint:'เติม not หลัง '+esc(w[1])+' → '+esc(w[1])+'n\'t (ไม่ใช้ didn\'t)',ok:esc(ng)};}
+function genWasQ(){var w=rnd(WS),c=rnd(WC),t=rnd(WPT),W=w[1].charAt(0).toUpperCase()+w[1].slice(1),sub=lcName(w[0]);
+  if(w[0]==='You')sub='you';
+  var q=W+' '+sub+' '+c[0]+' '+t[0]+'?';
+  if(Math.random()<0.5){
+    return {key:'wq:'+q,ask:'เลือกคำขึ้นต้นคำถาม',sent:true,okSay:q,html:'<span class="gap">_____</span> '+esc(sub+' '+c[0]+' '+t[0])+'?<span class="cue">('+esc(w[3]+' '+c[1]+' '+t[1])+' ใช่ไหม)</span>',
+     opts:['Was','Were','Did'],ans:W,hint:wsRule(w)+' คำถามขึ้นต้นด้วย '+esc(W)+' (ไม่ใช้ Did)',ok:esc(q)};}
+  if(w[0]==='August'){w=WS[4];w=['Mom','was','is','แม่'];sub='Mom';q=W+' '+sub+' '+c[0]+' '+t[0]+'?';}
+  var yes=Math.random()<0.5,P=shortP(w[0]),PV=(w[0]==='You')?'was':w[1];
+  if(!P){P=w[1]==='was'?'he':'they';}
+  var a=yes?'Yes, '+P+' '+PV+'.':'No, '+P+' '+PV+'n\'t.';
+  var o=yes?['Yes, '+P+' '+(PV==='was'?'were':'was')+'.','Yes, '+P+' did.']:['No, '+P+' '+(PV==='was'?'weren':'wasn')+'\'t.','No, '+P+' didn\'t.'];
+  return {key:'wa:'+q+yes,ask:'ตอบคำถาม: '+(yes?'ใช่':'ไม่ใช่'),sent:true,say:q,okSay:a,html:esc(q),long:true,opts:[a].concat(o),ans:a,
+   hint:(w[0]==='You'?'ถามว่า you ตอบว่า I was / I wasn\'t':'ถามด้วย '+esc(W)+' ตอบด้วย '+esc(PV)),ok:esc(a)};}
+function fromList(list,make){return function(){return make(rnd(list));};}
+function timeQ(){var t=rnd(TIME);return Math.random()<0.6?qTimeEn(t):qTimeTh(t,TIME);}
+function focusPick(){var f=[],l=IRR.concat(REG),i;for(i=0;i<l.length;i++){if(has(FOCUS,l[i][0]))f.push(l[i]);}return qPick(rnd(f));}
+var TOPICS={
+ verb:[fromList(IRR.concat(REG),qPick),focusPick,fromList(SORT,qSort),function(){return rnd(allItems());},genSpell,genSpell],
+ time:[timeQ,timeQ,genTimeFill],
+ sent:[genStory,genStory,genOrder,genFix,fromList(SENT,qSent)],
+ did:[genDid,genDid,fromList(DID,qDid)],
+ was:[genWasPick,genWasFill,genWasFill,genWasNeg,genWasQ,genWasQ]
+};
+TOPICS.time.push(genTimeGroup,genTimeGroup);
+TOPICS.mix=[].concat(TOPICS.verb,TOPICS.time,TOPICS.sent,TOPICS.did,TOPICS.was);
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q;
+  while(out.length<10&&n<200){q=rnd(g)();n++;if(!has(keys,q.key)){keys.push(q.key);out.push(q);}}
+  return out;}
+
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
+function show(id){var s=['home','game','end','rules','plan'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){
+  mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];
+  show('game');ask();
+}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;picked=[];
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.sent?'word sent':'word';
+  hide($('say'),!cur.say||cur.sayAns);
+  hide($('built'),!cur.tiles);
+  var h='',i;
+  if(cur.tiles){renderTiles();return;}
+  if(cur.two||cur.btns){
+    var bs=cur.btns||[['r','<b>Regular</b>คำปกติ<br>เติม -ed'],['i','<b>Irregular</b>คำเปลี่ยนรูป<br>ต้องจำ']];
+    for(i=0;i<bs.length;i++)h+='<button data-w="'+bs[i][0]+'">'+bs[i][1]+'</button>';
+    $('choices').className='two';
+  }else{
+    var opts=shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice'+(cur.long||opts[i].length>14?' long':'')+'" data-w="'+esc(opts[i])+'">'+esc(opts[i])+'</button>';
+    $('choices').className='';
+  }
+  $('choices').innerHTML=h;
+}
+var picked=[];
+function renderTiles(){
+  var h='',i,w=[];
+  for(i=0;i<cur.tiles.length;i++){if(!has(picked,i))h+='<button class="tile" data-t="'+i+'">'+esc(cur.tiles[i])+'</button>';}
+  if(!locked)h+='<button class="tile undo" data-t="u">ลบ</button>';
+  $('choices').className='tiles';$('choices').innerHTML=h;
+  for(i=0;i<picked.length;i++)w.push(cur.tiles[picked[i]]);
+  $('built').innerHTML=w.length?esc(w.join(cur.joiner)):'&nbsp;';
+}
+function tileTap(btn){
+  if(locked)return;
+  var t=btn.getAttribute('data-t');
+  if(t==='u'){picked.pop();renderTiles();return;}
+  picked.push(+t);renderTiles();
+  if(picked.length===cur.seq.length){
+    var w=[],i;for(i=0;i<picked.length;i++)w.push(cur.tiles[picked[i]]);
+    if(w.join('|')===cur.seq.join('|')){good(null);renderTiles();}
+    else{bad(null);picked=[];setTimeout(renderTiles,900);}
+  }else if(cur.seq.length>picked.length+0&&cur.joiner===''){/* spelling: keep going */}
+}
+function good(btn){
+  var msg=$('msg');locked=true;if(btn)btn.className+=' right';
+  score++;if(!curRetry)firstTry++;
+  $('pupGame').innerHTML=pup('happy');
+  msg.innerHTML='<b>'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  if(cur.okSay)speak(cur.okSay);
+  else if(cur.sayAns)speak(cur.ans);
+  else if(cur.two)speak(cur.say);
+  else if(cur.key&&cur.html.indexOf('gap')>=0)speak(cur.say);
+  else if(cur.say&&cur.opts&&cur.ans.indexOf(' ')<0)speak(cur.say+', '+cur.ans);
+  else speak(cur.ans);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  $('pupGame').innerHTML=pup('sad');
+  $('msg').innerHTML='<b>ไม่เป็นไรนะ ลองอีกที!</b><br>'+cur.hint;
+  hide($('fb'),false);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){
+  if(locked||btn.disabled)return;
+  if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);
+}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  $('endTitle').innerHTML=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก!':'พยายามได้ดีมาก!');
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  $('pupEnd').innerHTML=pup('happy');
+  show('end');
+}
+function goHome(){show('home');}
+function on(id,f){$(id).addEventListener('click',f,false);}
+
+$('pupHome').innerHTML=pup('happy');
+var il='',tl='',i;
+for(i=0;i<IRR.length;i++)il+=(i?' · ':'')+esc(IRR[i][0])+' → <em>'+esc(IRR[i][1])+'</em>';
+$('irrList').innerHTML=il;
+var TG=[['p','อดีต (ผ่านมาแล้ว) ใช้กริยาช่อง 2'],['n','ตอนนี้ / ทุกวัน'],['f','อนาคต (ยังไม่ถึง)']],gi;
+for(gi=0;gi<TG.length;gi++){tl+='<b>'+TG[gi][1]+'</b>';for(i=0;i<TIME.length;i++){if((TIME[i][3]||'p')===TG[gi][0])tl+='<span class="ex">'+esc(TIME[i][0])+' = <em>'+esc(TIME[i][1])+'</em></span>';}}
+$('timeList').innerHTML=tl;
+function tbl(a,f){var o='',k;for(k=0;k<a.length;k++){var p=a[k].split(' ');o+=(k?' · ':'')+esc(p[0])+' → <em>'+esc(f?p[0]:p[1])+'</em>';}return o;}
+$('tIrr').innerHTML=tbl(ALLIRR);$('tSame').innerHTML=tbl(ALLSAME,1);$('tReg').innerHTML=tbl(ALLREG);
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='en-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mode');
+  if(m==='rules'||m==='plan')show(m);else if(m)start(m);
+},false);
+on('home4',goHome);
+on('rules',function(e){var t=e.target;while(t&&t.id!=='en-rules'&&!/\bex\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='en-rules'){var x=enOnly(t.textContent||'');if(x)speak(x.replace(/→/g,', ').replace(/·/g,'. '));}});on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur&&cur.say)speak(cur.say);});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='en-choices')t=t.parentNode;if(t&&t.tagName==='BUTTON'){if(cur&&cur.tiles)tileTap(t);else answer(t);}});
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+APP.enHome=function(){show('home');};
+})();
+
+</script>
+<script>
+(function(){
+/* ===== ประวัติศาสตร์ไทย: บุคคลสำคัญของไทย ===== */
+var P=[
+ {id:'mo',era:'รัตนโกสินทร์',story:'เมื่อข้าศึกจากเวียงจันทน์ยกทัพมาตีเมืองโคราช คุณหญิงโมวางแผนอย่างฉลาด พาชาวบ้านทั้งผู้หญิงและผู้ชายลุกขึ้นสู้จนชนะ รัชกาลที่ 3 จึงตั้งให้ท่านเป็น ท้าวสุรนารี วันนี้มีอนุสาวรีย์ย่าโมอยู่กลางเมืองโคราช',g:'local',name:'ท้าวสุรนารี',full:'ท้าวสุรนารี (คุณหญิงโม)',icon:'💪',
+  deeds:['เป็นวีรสตรีของเมืองนครราชสีมา','ช่วยชาวเมืองต่อสู้กับข้าศึก','ชาวโคราชเรียกท่านว่า "ย่าโม"'],
+  extra:['มีความกล้าหาญและฉลาด'],tip:'วีรสตรี ย่าโม',
+  clues:['ฉันเป็นวีรสตรีของเมืองนครราชสีมา','ชาวโคราชเรียกฉันว่า ย่าโม','ฉันช่วยชาวเมืองต่อสู้กับข้าศึก','ฉันมีอีกชื่อว่า คุณหญิงโม']},
+ {id:'su',era:'รัตนโกสินทร์',date2:'26 มิถุนายน วันสุนทรภู่',story:'สุนทรภู่ชอบแต่งกลอนตั้งแต่เด็ก เวลาเดินทางไปที่ไหนก็แต่งกลอนเล่าเรื่องการเดินทาง เรียกว่า นิราศ เรื่องที่ดังที่สุดคือ พระอภัยมณี มีนางเงือก ผีเสื้อสมุทร และพระอภัยมณีเป่าปี่ วันที่ 26 มิถุนายน ซึ่งเป็นวันเกิดของท่าน คือวันสุนทรภู่',g:'local',name:'สุนทรภู่',full:'พระสุนทรโวหาร (สุนทรภู่)',icon:'✒️',
+  deeds:['เป็นกวีเอกของไทย','แต่งกลอนได้เก่งมาก','แต่งนิทานเรื่องพระอภัยมณี','ได้รับยกย่องจาก UNESCO ให้เป็นกวีเอกของโลก'],
+  extra:[],tip:'กวี แต่งกลอน',
+  clues:['ฉันเป็นกวีเอกของไทย','ฉันแต่งกลอนได้เก่งมาก','ฉันแต่งเรื่องพระอภัยมณี','UNESCO ยกย่องให้ฉันเป็นกวีเอกของโลก']},
+ {id:'ram',era:'สุโขทัย',story:'พ่อขุนรามคำแหงคิดตัวอักษรไทยขึ้นมา แล้วจารึกเรื่องราวไว้บนแผ่นหิน เรียกว่า ศิลาจารึก มีคำว่า ในน้ำมีปลา ในนามีข้าว ท่านยังแขวนกระดิ่งไว้หน้าประตูวัง ใครเดือดร้อนก็มาสั่นกระดิ่งได้ ท่านจะออกมาช่วย',why:'เพื่อระลึกถึงพ่อขุนรามคำแหง ผู้ให้กำเนิดอักษรไทย',g:'nat',name:'พ่อขุนรามคำแหง',full:'พ่อขุนรามคำแหงมหาราช',icon:'ก',
+  deeds:['ปกครองกรุงสุโขทัย','ทรงประดิษฐ์อักษรไทย'],extra:['เป็นผู้ให้กำเนิดอักษรไทย'],tip:'ประดิษฐ์อักษรไทย',
+  date:'17 มกราคม',m:1,d:17,day:'วันพ่อขุนรามคำแหงมหาราช',
+  clues:['ฉันปกครองกรุงสุโขทัย','ฉันประดิษฐ์อักษรไทย','วันของฉันคือ 17 มกราคม']},
+ {id:'nr',era:'อยุธยา',story:'สมัยก่อนไทยต้องอยู่ใต้อำนาจของพม่า พระนเรศวรทรงกล้าหาญ ประกาศให้ไทยเป็นอิสระ แล้วทรงช้างศึกออกรบตัวต่อตัวกับพระมหาอุปราชาของพม่า เรียกว่า ยุทธหัตถี พระนเรศวรทรงชนะ ไทยจึงเป็นเอกราช',why:'เพราะเป็นวันที่พระนเรศวรทรงชนะสงครามยุทธหัตถี',g:'nat',name:'พระนเรศวร',full:'สมเด็จพระนเรศวรมหาราช',icon:'🐘',no:['tak'],
+  deeds:['ทรงกอบกู้เอกราชจากพม่า','ทรงทำสงครามยุทธหัตถี (ชนช้าง)'],extra:['ทำให้ประเทศไทยเป็นเอกราช'],tip:'กอบกู้เอกราช',
+  date:'18 มกราคม',m:1,d:18,day:'วันกองทัพไทย',
+  clues:['ฉันกอบกู้เอกราชจากพม่า','ฉันทำสงครามยุทธหัตถี บนหลังช้าง','วันกองทัพไทยเป็นวันของฉัน']},
+ {id:'tak',era:'ธนบุรี',story:'เมื่อกรุงศรีอยุธยาถูกพม่าตีจนแตก พระเจ้าตากสินรวบรวมทหารและชาวบ้าน สู้จนได้บ้านเมืองคืนมาในเวลาไม่ถึง 1 ปี แล้วสร้างกรุงธนบุรีเป็นเมืองหลวงใหม่ มีอนุสาวรีย์อยู่ที่วงเวียนใหญ่',why:'เพราะเป็นวันที่พระเจ้าตากสินขึ้นครองราชย์ เป็นพระมหากษัตริย์',g:'nat',name:'พระเจ้าตากสิน',full:'สมเด็จพระเจ้าตากสินมหาราช',icon:'⚔️',no:['nr'],
+  deeds:['ทรงกอบกู้กรุงศรีอยุธยา','ทรงสร้างกรุงธนบุรีเป็นราชธานี','เป็นกษัตริย์องค์เดียวในสมัยกรุงธนบุรี'],extra:[],tip:'กอบกู้บ้านเมือง สร้างกรุงธนบุรี',
+  date:'28 ธันวาคม',m:12,d:28,day:'วันสมเด็จพระเจ้าตากสินมหาราช',
+  clues:['ฉันสร้างกรุงธนบุรีเป็นราชธานี','ฉันเป็นกษัตริย์องค์เดียวของกรุงธนบุรี','ฉันกอบกู้กรุงศรีอยุธยา']},
+ {id:'r1',era:'รัตนโกสินทร์',story:'รัชกาลที่ 1 ทรงย้ายเมืองหลวงจากกรุงธนบุรี มาอยู่อีกฝั่งของแม่น้ำเจ้าพระยา คือกรุงเทพฯ ที่เราอยู่ทุกวันนี้ และทรงสร้างวัดพระแก้ว ท่านเป็นรัชกาลแรกของราชวงศ์จักรี',why:'เพราะเป็นวันที่รัชกาลที่ 1 ทรงเริ่มราชวงศ์จักรี',g:'nat',name:'รัชกาลที่ 1',full:'พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ 1)',icon:'👑',
+  deeds:['ทรงสถาปนากรุงรัตนโกสินทร์','ทรงตรากฎหมายตราสามดวง'],extra:['ทำสงครามชนะพม่า'],tip:'สถาปนากรุงรัตนโกสินทร์',
+  date:'6 เมษายน',m:4,d:6,day:'วันจักรี',
+  clues:['ฉันสถาปนากรุงรัตนโกสินทร์','ฉันตรากฎหมายตราสามดวง','วันจักรีเป็นวันของฉัน']},
+ {id:'r5',era:'รัตนโกสินทร์',story:'รัชกาลที่ 5 ทรงทำให้ไม่มีทาสอีกต่อไป ทุกคนเป็นอิสระ ทรงนำรถไฟ ไฟฟ้า น้ำประปา และโทรเลขมาให้คนไทยใช้ ประชาชนรักท่านมาก จึงเรียกท่านว่า พระปิยมหาราช แปลว่า กษัตริย์ที่เป็นที่รักยิ่ง',why:'เพราะเป็นวันที่รัชกาลที่ 5 สวรรคต (เสียชีวิต) ประชาชนจึงระลึกถึงพระองค์',g:'nat',name:'รัชกาลที่ 5',full:'พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (รัชกาลที่ 5)',icon:'🚂',
+  deeds:['ทรงเลิกทาส','ทรงพัฒนาประเทศให้ทันสมัย','ทำให้มีน้ำประปาและไฟฟ้า','ทรงพัฒนารถไฟและโทรเลข'],extra:[],tip:'เลิกทาส พัฒนาประเทศ',
+  date:'23 ตุลาคม',m:10,d:23,day:'วันปิยมหาราช',
+  clues:['ฉันเลิกทาส','ฉันทำให้คนไทยมีรถไฟ น้ำประปา และไฟฟ้า','วันปิยมหาราชเป็นวันของฉัน']},
+ {id:'r9',era:'รัตนโกสินทร์',story:'รัชกาลที่ 9 เสด็จไปเยี่ยมประชาชนทั่วประเทศ ทรงคิดโครงการฝนหลวง ทำฝนให้ตกช่วยชาวนา และโครงการแก้มลิง เก็บน้ำไว้ไม่ให้ท่วม เหมือนลิงเก็บกล้วยไว้ในแก้ม ทรงสอนให้ใช้ชีวิตแบบพอเพียง',why:'เพราะเป็นวันเกิดของรัชกาลที่ 9 และท่านดูแลดินให้ดี โลกจึงให้เป็นวันดินโลกด้วย',g:'nat',name:'รัชกาลที่ 9',full:'พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดช (รัชกาลที่ 9)',icon:'☔',
+  deeds:['ทรงมีพระราชดำริเรื่องเศรษฐกิจพอเพียง','มีโครงการฝนหลวง','มีโครงการแก้มลิง'],extra:['ทรงช่วยเหลือประชาชน'],tip:'เศรษฐกิจพอเพียง',
+  date:'5 ธันวาคม',m:12,d:5,day:'วันพ่อแห่งชาติ และวันดินโลก',
+  clues:['ฉันสอนเรื่องเศรษฐกิจพอเพียง','ฉันมีโครงการฝนหลวงและแก้มลิง','วันพ่อแห่งชาติเป็นวันของฉัน']}
+];
+var WORKS=[['นิราศ','นิราศเมืองแกลง'],['นิราศ','นิราศภูเขาทอง'],['นิทาน','พระอภัยมณี'],['สุภาษิต','สวัสดิรักษา'],['บทละคร','เสภาเรื่องขุนช้างขุนแผน']];
+var NOTWORKS=['ศิลาจารึก','กฎหมายตราสามดวง','โครงการแก้มลิง','โครงการฝนหลวง'];
+var LESSONS=[['มีศิลปะต้องใช้ให้ถูก','ทาง',['เวลา','ใจ']],['อย่าขาดความ','พยายาม',['สนุก','ร่าเริง']],['อย่าขายความดีเพื่อ','ผลประโยชน์',['เพื่อนรัก','ความสุข']]];
+var FILLS=[
+ ['ชาวโคราชเรียกท้าวสุรนารีว่า','ย่าโม',['ยายโม','แม่โม'],'local'],
+ ['ท้าวสุรนารี เป็นวีรสตรีของเมือง','นครราชสีมา',['สุโขทัย','ธนบุรี'],'local'],
+ ['สุนทรภู่ แต่งนิทานเรื่อง','พระอภัยมณี',['ขุนช้างขุนแผน','สวัสดิรักษา'],'local'],
+ ['สุนทรภู่ เป็น ... เอกของไทย','กวี',['ทหาร','ครู'],'local'],
+ ['พ่อขุนรามคำแหง ทรงประดิษฐ์','อักษรไทย',['รถไฟ','ไฟฟ้า'],'nat'],
+ ['พ่อขุนรามคำแหง ปกครองกรุง','สุโขทัย',['ธนบุรี','รัตนโกสินทร์'],'nat'],
+ ['พระนเรศวร ทรงทำสงคราม','ยุทธหัตถี',['ฝนหลวง','แก้มลิง'],'nat'],
+ ['พระเจ้าตากสิน ทรงสร้างกรุง ... เป็นราชธานี','ธนบุรี',['สุโขทัย','เชียงใหม่'],'nat'],
+ ['รัชกาลที่ 1 ทรงสถาปนากรุง','รัตนโกสินทร์',['สุโขทัย','ธนบุรี'],'nat'],
+ ['รัชกาลที่ 1 ทรงตรากฎหมาย','ตราสามดวง',['ฝนหลวง','อักษรไทย'],'nat'],
+ ['รัชกาลที่ 5 ทรงเลิก','ทาส',['เรียน','ทำงาน'],'nat'],
+ ['รัชกาลที่ 9 ทรงสอนเรื่องเศรษฐกิจ','พอเพียง',['ร่ำรวย','ทันสมัย'],'nat'],
+ ['รัชกาลที่ 9 มีโครงการฝนหลวง และโครงการ','แก้มลิง',['ยุทธหัตถี','ตราสามดวง'],'nat'],
+ ['วันที่ 5 ธันวาคม เป็นวันพ่อแห่งชาติ และวัน ... โลก','ดิน',['น้ำ','ป่า'],'day'],
+ ['วันที่ 18 มกราคม เป็นวันกองทัพ','ไทย',['เรือ','อากาศ'],'day'],
+ ['วันที่ 26 มิถุนายน เป็นวัน','สุนทรภู่',['ย่าโม','จักรี'],'local'],
+ ['ท้าวสุรนารี มีอนุสาวรีย์อยู่ที่เมือง','โคราช',['เชียงใหม่','ภูเก็ต'],'local'],
+ ['ในเรื่องพระอภัยมณี พระอภัยมณีเก่งเรื่องเป่า','ปี่',['ขลุ่ย','แตร'],'local'],
+ ['ศิลาจารึกเขียนว่า ในน้ำมี ... ในนามีข้าว','ปลา',['กุ้ง','เรือ'],'nat'],
+ ['พ่อขุนรามคำแหง แขวน ... ไว้หน้าประตูวัง ให้คนเดือดร้อนมาสั่น','กระดิ่ง',['ธง','โคม'],'nat'],
+ ['ยุทธหัตถี คือการรบบนหลัง','ช้าง',['ม้า','เรือ'],'nat'],
+ ['รัชกาลที่ 1 ทรงสร้างวัด','พระแก้ว',['ร่องขุ่น','ไร่ขิง'],'nat'],
+ ['ประชาชนเรียกรัชกาลที่ 5 ว่า พระ ... มหาราช','ปิย',['ราม','ตาก'],'nat'],
+ ['โครงการแก้มลิง ช่วยเก็บ ... ไว้ไม่ให้ท่วมบ้าน','น้ำ',['ข้าว','ดิน'],'nat']
+];
+var ERAS=['สุโขทัย','อยุธยา','ธนบุรี','รัตนโกสินทร์'];
+var MONTHS=['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('hi-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function nat(){var o=[],i;for(i=0;i<P.length;i++)if(P[i].g==='nat')o.push(P[i]);return o;}
+function local(){var o=[],i;for(i=0;i<P.length;i++)if(P[i].g==='local')o.push(P[i]);return o;}
+function others(p,pool,n){var o=[],i,s=shuffle(pool||P);for(i=0;i<s.length&&o.length<n;i++){if(s[i].id!==p.id&&!(p.no&&has(p.no,s[i].id)))o.push(s[i]);}return o;}
+
+/* ---- Thai voice ---- */
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)&&/Kanya|Narisa|Premwadee|Google/i.test(vs[i].name))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}TV=pickTh();};}}catch(e){}
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/\.\.\./g,' ว่างไว้ ').replace(/[^฀-๿0-9A-Za-z ,."]/g,' ').replace(/"/g,'').replace(/\s+/g,' ');}
+function speak(t){try{if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(clean(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- question makers ----
+   q = {key, ask, html, say, opts, ans, ok, okSay, hint, tf, tiles/seq, match} */
+function fact(p,d){return p.name+' '+d;}
+function gDeedWho(pool){var p=rnd(pool),d=rnd(p.deeds),o=others(p,P,2),opts=[p.name,o[0].name,o[1].name];
+  return {key:'dw'+d,ask:'ใครทำสิ่งนี้?',html:esc(d),say:'ใคร '+d,opts:opts,ans:p.name,ok:esc(fact(p,d)),okSay:fact(p,d),hint:'คำใบ้: จำว่า '+esc(rnd(o).name)+' คือ '+esc(rnd(o).tip)+' ไม่ใช่ข้อนี้นะ'};}
+function gWhoDeed(pool){var p=rnd(pool),d=rnd(p.deeds),o=others(p,P,2),opts=[d,rnd(o[0].deeds),rnd(o[1].deeds)];
+  return {key:'wd'+d,ask:'บุคคลนี้ทำอะไร?',html:'<span class="ic">'+p.icon+'</span>'+esc(p.full),say:p.full+' ทำอะไร',opts:opts,ans:d,long:true,ok:esc(fact(p,d)),okSay:fact(p,d),hint:'คำใบ้: '+esc(p.name)+' จำว่า "'+esc(p.tip)+'"'};}
+function gTF(pool){var p=rnd(pool),yes=Math.random()<0.5,d,o;
+  if(yes)d=rnd(p.deeds);else{o=others(p,P,1)[0];d=rnd(o.deeds);}
+  var st=p.name+' '+d;
+  var right=yes?st:(o.name+' '+d);
+  return {key:'tf'+st,ask:'ข้อนี้ถูกหรือผิด?',html:esc(st),say:st+' ถูกหรือผิด',tf:true,ans:yes?'ถูก':'ผิด',
+    ok:(yes?'ถูกต้อง ':'ผิดจริง ๆ ')+'เพราะ '+esc(right),okSay:right,hint:'คำใบ้: '+esc(p.name)+' จำว่า "'+esc(p.tip)+'"'};}
+function gWhoAmI(pool){var p=rnd(pool),c=shuffle(p.clues).slice(0,2),o=others(p,P,2),opts=[p.name,o[0].name,o[1].name];
+  return {key:'am'+p.id,ask:'ฉันคือใคร?',html:'<span class="clue">"'+esc(c[0])+'"</span><span class="clue">"'+esc(c[1])+'"</span>',sent:true,say:c[0]+' '+c[1]+' ฉันคือใคร',opts:opts,ans:p.name,
+    ok:'ใช่แล้ว ฉันคือ '+esc(p.full),okSay:'ฉันคือ '+p.name,hint:'อ่านคำใบ้อีกครั้งนะ แล้วนึกถึงคำว่า "'+esc(p.tip)+'"'};}
+function gFill(grp){var l=[],i;for(i=0;i<FILLS.length;i++){if(!grp||FILLS[i][3]===grp)l.push(FILLS[i]);}
+  var f=rnd(l),hasDots=f[0].indexOf('...')>=0,full=hasDots?f[0].replace('...',f[1]):f[0]+' '+f[1];
+  var shown=hasDots?esc(f[0]).replace('...','<span class="gap">____</span>'):esc(f[0])+' <span class="gap">____</span>';
+  return {key:'fi'+f[0],ask:'เลือกคำมาเติมในช่องว่าง',html:shown,sent:true,say:f[0],opts:[f[1]].concat(f[2]),ans:f[1],ok:esc(full),okSay:full,hint:'ลองอ่านประโยคอีกครั้ง แล้วเลือกใหม่นะ'};}
+function gWorkType(){var w=rnd(WORKS);
+  return {key:'wt'+w[1],ask:'ผลงานของสุนทรภู่ เรื่องนี้เป็นประเภทไหน?',html:esc(w[1]),say:w[1]+' เป็นผลงานประเภทไหน',opts:['นิราศ','นิทาน','สุภาษิต','บทละคร'],ans:w[0],
+    ok:esc(w[1])+' เป็น'+esc(w[0]),okSay:w[1]+' เป็น'+w[0],hint:'คำใบ้: ชื่อที่ขึ้นต้นว่า "นิราศ" คือนิราศ, พระอภัยมณีคือนิทาน, สวัสดิรักษาคือสุภาษิต'};}
+function gWorkPick(){var w=rnd(WORKS),n=shuffle(NOTWORKS).slice(0,2);
+  return {key:'wp'+w[1],ask:'ข้อไหนเป็นผลงานของสุนทรภู่?',html:'✒️ สุนทรภู่',say:'ข้อไหนเป็นผลงานของสุนทรภู่',opts:[w[1]].concat(n),ans:w[1],long:true,
+    ok:esc(w[1])+' เป็น'+esc(w[0])+'ของสุนทรภู่',okSay:w[1]+' เป็นผลงานของสุนทรภู่',hint:'คำใบ้: ศิลาจารึกเป็นของพ่อขุนรามฯ ตราสามดวงเป็นของรัชกาลที่ 1 ฝนหลวงและแก้มลิงเป็นของรัชกาลที่ 9'};}
+function gLesson(){var l=rnd(LESSONS),full=l[0]+l[1];
+  return {key:'ls'+l[1],ask:'ข้อคิดจากสุนทรภู่ เติมให้ครบ',html:esc(l[0])+'<span class="gap">____</span>',sent:true,say:'ข้อคิดจากสุนทรภู่ '+l[0],opts:[l[1]].concat(l[2]),ans:l[1],ok:esc(full),okSay:full,hint:'ข้อคิด 3 ข้อ: มีศิลปะต้องใช้ให้ถูกทาง, อย่าขาดความพยายาม, อย่าขายความดีเพื่อผลประโยชน์'};}
+function gDateWho(){var p=rnd(nat()),o=others(p,nat(),2);
+  return {key:'dt'+p.id,ask:'วันที่นี้เป็นวันสำคัญของใคร?',html:'📅 '+esc(p.date),say:p.date+' เป็นวันสำคัญของใคร',opts:[p.name,o[0].name,o[1].name],ans:p.name,
+    ok:esc(p.date)+' คือ'+esc(p.day)+' ('+esc(p.name)+')',okSay:p.date+' คือ'+p.day,hint:'คำใบ้: ดูเดือนก่อนนะ มกราคมมี 2 วัน คือ 17 และ 18'};}
+function gDayDate(){var p=rnd(nat()),o=others(p,nat(),2);
+  return {key:'dd'+p.id,ask:'วันนี้ตรงกับวันที่เท่าไร?',html:esc(p.day),sent:p.day.length>16,say:p.day+' ตรงกับวันที่เท่าไร',opts:[p.date,o[0].date,o[1].date],ans:p.date,
+    ok:esc(p.day)+' ตรงกับ '+esc(p.date),okSay:p.day+' ตรงกับ '+p.date,hint:'คำใบ้: '+esc(p.day)+' เป็นวันของ'+esc(p.name)};}
+function gDateDay(){var p=rnd(nat()),o=others(p,nat(),2);
+  return {key:'de'+p.id,ask:'วันที่นี้เป็นวันอะไร?',html:'📅 '+esc(p.date),say:p.date+' เป็นวันอะไร',opts:[p.day,o[0].day,o[1].day],ans:p.day,long:true,
+    ok:esc(p.date)+' คือ'+esc(p.day),okSay:p.date+' คือ'+p.day,hint:'คำใบ้: '+esc(p.date)+' เป็นวันของ'+esc(p.name)};}
+function gOrder(){var s=shuffle(nat()).slice(0,3),seq,i,t=[];
+  seq=s.slice().sort(function(a,b){return a.m-b.m||a.d-b.d;});
+  for(i=0;i<seq.length;i++)t.push(seq[i].date);
+  var tiles=shuffle(t),k=0;while(tiles.join()===t.join()&&k<10){tiles=shuffle(t);k++;}
+  return {key:'or'+t.join(),ask:'เรียงวันสำคัญ จากต้นปี (มกราคม) ไปท้ายปี (ธันวาคม)',html:'แตะเรียงทีละวันนะ',sent:true,say:'เรียงวันสำคัญ จากต้นปีไปท้ายปี',tiles:tiles,seq:t,joiner:' → ',
+    ans:t.join(' → '),ok:esc(t.join(' → ')),okSay:t.join(' แล้วก็ '),hint:'คำใบ้: มกราคม → เมษายน → ตุลาคม → ธันวาคม'};}
+function gMatch(kind,pool){var s=shuffle(pool).slice(0,3),pairs=[],i,ask,dd;
+  for(i=0;i<s.length;i++){
+    if(kind==='date')pairs.push([s[i].name,s[i].date]);
+    else{dd=rnd(s[i].deeds);pairs.push([s[i].name,dd]);}
+  }
+  ask=kind==='date'?'จับคู่ บุคคล กับ วันสำคัญ':'จับคู่ บุคคล กับ ผลงาน';
+  var say=[];for(i=0;i<pairs.length;i++)say.push(pairs[i][0]+' '+pairs[i][1]);
+  return {key:'ma'+kind+pairs[0][1],ask:ask,html:'แตะชื่อทางซ้าย แล้วแตะคำตอบทางขวา',sent:true,say:ask,match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:say.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+
+function gEra(){var l=[],i;for(i=0;i<P.length;i++)if(P[i].id==='ram'||P[i].id==='nr'||P[i].id==='tak'||Math.random()<0.4)l.push(P[i]);var p=rnd(l);
+  return {key:'er'+p.id,ask:'บุคคลนี้อยู่ในสมัยไหน?',html:'<span class="ic">'+p.icon+'</span>'+esc(p.name),say:p.name+' อยู่ในสมัยไหน',opts:ERAS,ans:p.era,
+    ok:esc(p.name)+' อยู่สมัย'+esc(p.era),okSay:p.name+' อยู่สมัย'+p.era,hint:'คำใบ้: สุโขทัย → อยุธยา → ธนบุรี → รัตนโกสินทร์ (กรุงเทพฯ ตอนนี้)'};}
+function gEraOrder(){var t=ERAS.slice(),tiles=shuffle(t),k=0;while(tiles.join()===t.join()&&k<10){tiles=shuffle(t);k++;}
+  return {key:'eo'+tiles.join(),ask:'เรียงสมัยของไทย จากเก่าที่สุด ไปถึงตอนนี้',html:'แตะเรียงทีละสมัยนะ',sent:true,say:'เรียงสมัยของไทย จากเก่าที่สุด ไปถึงตอนนี้',tiles:tiles,seq:t,joiner:' → ',
+    ans:t.join(' → '),ok:esc(t.join(' → ')),okSay:t.join(' แล้วก็ '),hint:'คำใบ้: พ่อขุนรามฯ (สุโขทัย) → พระนเรศวร (อยุธยา) → พระเจ้าตากสิน (ธนบุรี) → รัชกาลที่ 1 (รัตนโกสินทร์)'};}
+function gWhy(){var l=[],i;for(i=0;i<P.length;i++)if(P[i].why)l.push(P[i]);var p=rnd(l),o=others(p,l,2);
+  return {key:'wy'+p.id,ask:'ทำไมวันนี้จึงเป็นวันสำคัญ?',html:'📅 '+esc(p.date)+'<span class="cue">'+esc(p.day)+'</span>',say:'ทำไม '+p.date+' จึงเป็น'+p.day,opts:[p.why,o[0].why,o[1].why],ans:p.why,long:true,
+    ok:esc(p.date)+' '+esc(p.why),okSay:p.why,hint:'คำใบ้: '+esc(p.day)+' เป็นวันของ'+esc(p.name)};}
+function hideNames(t){return t.replace(/ท้าวสุรนารี/g,'ท้าว ___').replace(/คุณหญิงโม|ย่าโม|พระนเรศวร|พระเจ้าตากสิน|พ่อขุนรามคำแหง|สุนทรภู่/g,'ท่าน').replace(/รัชกาลที่ [159] ?/g,'ท่าน');}
+function gStory(pool){var p=rnd(pool),o=others(p,P,2),st=hideNames(p.story);
+  return {key:'st'+p.id,ask:'อ่านเรื่องเล่า แล้วตอบว่าเป็นเรื่องของใคร?',html:esc(st),sent:true,story:true,
+    say:st+' เรื่องนี้เป็นของใคร',opts:[p.name,o[0].name,o[1].name],ans:p.name,ok:'เรื่องนี้เป็นของ '+esc(p.full),okSay:'เรื่องนี้เป็นของ '+p.name,hint:'อ่านเรื่องอีกครั้ง หาคำสำคัญนะ'};}
+
+function L(){return local();}
+function lk(f,a){return function(){return f(a);};}
+var TOPICS={
+ local:[lk(gStory,L()),lk(gDeedWho,L()),lk(gWhoAmI,L()),lk(gTF,L()),lk(gWhoDeed,L()),lk(gFill,'local'),lk(gFill,'local'),gWorkType,gWorkType,gWorkPick,gLesson],
+ nat:[lk(gDeedWho,nat()),lk(gDeedWho,nat()),lk(gWhoDeed,nat()),lk(gTF,nat()),lk(gTF,nat()),lk(gWhoAmI,nat()),lk(gWhoAmI,nat()),lk(gFill,'nat'),lk(gFill,'nat'),lk(gFill,'nat'),function(){return gMatch('deed',nat());},gEra,gEra,gEraOrder,lk(gStory,nat())],
+ day:[gWhy,gWhy,gDateWho,gDateWho,gDayDate,gDayDate,gDateDay,gOrder,gOrder,lk(gFill,'day'),function(){return gMatch('date',nat());}]
+};
+TOPICS.mix=[].concat(TOPICS.local,TOPICS.nat,TOPICS.day,[function(){return gMatch('deed',P);}]);
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
+  while(out.length<10&&n<300){var f=rnd(g);q=f();n++;
+    var tp=q.key.slice(0,2);
+    if(!has(keys,q.key)&&(tp!==lastType||n>150)){keys.push(q.key);out.push(q);lastType=tp;}}
+  return out;}
+
+/* ---- game engine ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,picked=[],selL=-1,done=[],miss=0;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;picked=[];selL=-1;done=[];miss=0;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.sent?'word th sent':'word th';
+  hide($('built'),!cur.tiles);
+  var h='',i;
+  if(cur.tiles){renderTiles();}
+  else if(cur.match){renderMatch();}
+  else if(cur.tf){h='<button data-w="ถูก"><b>✓ ถูก</b></button><button data-w="ผิด"><b>✗ ผิด</b></button>';$('choices').className='two';$('choices').innerHTML=h;}
+  else{var opts=shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice th'+(cur.long||opts[i].length>14?' long':'')+'" data-w="'+esc(opts[i])+'">'+esc(opts[i])+'</button>';
+    $('choices').className='';$('choices').innerHTML=h;}
+  speak(cur.say);
+}
+function renderTiles(){
+  var h='',i,w=[];
+  for(i=0;i<cur.tiles.length;i++){if(!has(picked,i))h+='<button class="tile th" data-t="'+i+'">'+esc(cur.tiles[i])+'</button>';}
+  if(!locked)h+='<button class="tile undo" data-t="u">ลบ</button>';
+  $('choices').className='tiles';$('choices').innerHTML=h;
+  for(i=0;i<picked.length;i++)w.push(cur.tiles[picked[i]]);
+  $('built').innerHTML=w.length?esc(w.join(cur.joiner)):'&nbsp;';
+}
+function tileTap(btn){
+  if(locked)return;var t=btn.getAttribute('data-t');
+  if(t==='u'){picked.pop();renderTiles();return;}
+  picked.push(+t);renderTiles();
+  if(picked.length===cur.seq.length){var w=[],i;for(i=0;i<picked.length;i++)w.push(cur.tiles[picked[i]]);
+    if(w.join('|')===cur.seq.join('|')){good(null);renderTiles();}
+    else{bad(null);picked=[];var tq=cur;setTimeout(function(){if(cur===tq)renderTiles();},900);}}
+}
+function renderMatch(){
+  var h='<div class="mcol">',i,p=cur.match,r=cur.right;
+  for(i=0;i<p.length;i++){var dn=has(done,p[i][0]);h+='<button class="mbtn th'+(dn?' right':'')+(selL===i?' sel':'')+'" data-l="'+i+'"'+(dn?' disabled':'')+'>'+esc(p[i][0])+'</button>';}
+  h+='</div><div class="mcol">';
+  for(i=0;i<r.length;i++){var dr=has(done,r[i][0]);h+='<button class="mbtn th'+(dr?' right':'')+'" data-r="'+i+'"'+(dr?' disabled':'')+'>'+esc(r[i][1])+'</button>';}
+  h+='</div>';
+  $('choices').className='match';$('choices').innerHTML=h;
+}
+function matchTap(btn){
+  if(locked||btn.disabled)return;
+  var l=btn.getAttribute('data-l'),r=btn.getAttribute('data-r');
+  if(l!==null){selL=+l;speak(cur.match[selL][0]);renderMatch();return;}
+  if(selL<0){speak('แตะชื่อทางซ้ายก่อนนะ');return;}
+  var L0=cur.match[selL],R0=cur.right[+r];
+  if(L0[0]===R0[0]){done.push(L0[0]);selL=-1;
+    if(done.length===cur.match.length){if(miss){curRetry=true;}renderMatch();good(null);}
+    else{speak(L0[0]+' '+L0[1]);renderMatch();hide($('fb'),true);}}
+  else{miss++;btn.className+=' wrong';
+    $('pupGame').innerHTML=PUP('sad');$('msg').innerHTML='<b>'+rnd(OOPS)+'</b><br>'+cur.hint;hide($('fb'),false);
+    speak('ยังไม่ใช่ ลองใหม่นะ');
+    if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+    curRetry=true;var mq=cur;setTimeout(function(){if(cur===mq&&!locked)renderMatch();},700);}
+}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  score++;if(!curRetry)firstTry++;
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+cur.okSay);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary page ---- */
+function sumHTML(){
+  var h='<h2 class="grp">เส้นเวลา สมัยของไทย</h2><div class="rule pcard tl" data-say="สมัยของไทย เรียงจากเก่าไปใหม่ สุโขทัย มีพ่อขุนรามคำแหง. อยุธยา มีพระนเรศวร. ธนบุรี มีพระเจ้าตากสิน. รัตนโกสินทร์ คือกรุงเทพฯ ตอนนี้ มีรัชกาลที่ 1 รัชกาลที่ 5 รัชกาลที่ 9 ท้าวสุรนารี และสุนทรภู่">'+
+   '<div class="drow"><span class="dd">1. สุโขทัย</span> ก พ่อขุนรามคำแหง</div><div class="drow"><span class="dd">2. อยุธยา</span> 🐘 พระนเรศวร</div><div class="drow"><span class="dd">3. ธนบุรี</span> ⚔️ พระเจ้าตากสิน</div><div class="drow"><span class="dd">4. รัตนโกสินทร์</span> (กรุงเทพฯ ตอนนี้) 👑 ร.1 · 🚂 ร.5 · ☔ ร.9 · 💪 ย่าโม · ✒️ สุนทรภู่</div></div>'+
+   '<h2 class="grp">1. บุคคลสำคัญในท้องถิ่น</h2>',i,j,p;
+  function card(p){var s='<div class="rule pcard" data-say="'+esc(p.full+' '+p.deeds.concat(p.extra).join(' ')+(p.date?' '+p.date+' '+p.day:'')+' '+p.story)+'"><span class="ic">'+p.icon+'</span><b class="pn">'+esc(p.full)+'</b><ul>';
+    var all=p.deeds.concat(p.extra);for(j=0;j<all.length;j++)s+='<li>'+esc(all[j])+'</li>';
+    s+='</ul><span class="era">สมัย'+esc(p.era)+'</span>';if(p.date)s+='<span class="date">📅 '+esc(p.date)+' · '+esc(p.day)+'</span>';
+    if(p.date2)s+='<span class="date">📅 '+esc(p.date2)+'</span>';
+    s+='<div class="story"><b>เรื่องเล่า:</b> '+esc(p.story)+'</div>';
+    return s+'</div>';}
+  for(i=0;i<P.length;i++)if(P[i].g==='local')h+=card(P[i]);
+  h+='<h2 class="grp">2. บุคคลสำคัญของชาติไทย</h2>';
+  for(i=0;i<P.length;i++)if(P[i].g==='nat')h+=card(P[i]);
+  h+='<h2 class="grp">3. ผลงานสำคัญของสุนทรภู่</h2>';
+  var ws='';for(i=0;i<WORKS.length;i++)ws+='<b>'+esc(WORKS[i][0])+'</b> : เช่น '+esc(WORKS[i][1])+'<br>';
+  h+='<div class="rule pcard" data-say="'+esc(ws.replace(/<[^>]+>/g,' '))+'">'+ws+'</div>';
+  var ls='';for(i=0;i<LESSONS.length;i++)ls+='✓ '+esc(LESSONS[i][0]+LESSONS[i][1])+'<br>';
+  h+='<div class="rule pcard" data-say="ข้อคิดจากสุนทรภู่ '+esc(ls.replace(/<[^>]+>|✓/g,' '))+'"><b>ข้อคิดจากสุนทรภู่</b><br>'+ls+'</div>';
+  h+='<h2 class="grp">วันสำคัญที่ควรจำ</h2>';
+  var n=nat().concat([{date:'26 มิถุนายน',day:'วันสุนทรภู่',why:'วันเกิดของสุนทรภู่ (ความรู้เพิ่มเติม)',m:6,d:26}]).sort(function(a,b){return a.m-b.m||a.d-b.d;}),ds='';
+  for(i=0;i<n.length;i++)ds+='<div class="drow"><span class="dd">'+esc(n[i].date)+'</span> '+esc(n[i].day)+'<small>'+esc(n[i].why)+'</small></div>';
+  h+='<div class="rule pcard" data-say="';for(i=0;i<n.length;i++)h+=esc(n[i].date+' '+n[i].day+'. '+n[i].why+'. ');h+='">'+ds+'</div>';
+  h+='<h2 class="grp">เทคนิคจำก่อนสอบ</h2><div class="rule pcard" data-say="';
+  for(i=0;i<P.length;i++)h+=esc(P[i].name+' '+P[i].tip+'. ');h+='">';
+  for(i=0;i<P.length;i++)h+='<div class="drow">'+P[i].icon+' <b>'+esc(P[i].name)+'</b> → '+esc(P[i].tip)+'</div>';
+  h+='</div><div class="rule" style="text-align:center"><b>จำให้ขึ้นใจ: คนสำคัญ + ผลงานเด่น + วันสำคัญ</b></div>';
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='hi-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-hm');
+  if(m==='sum')show('sum');else if(m)start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='hi-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='hi-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='hi-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.tiles)tileTap(t);else if(cur&&cur.match)matchTap(t);else answer(t);}});
+APP.hiHome=function(){show('home');};
+APP._cur=function(){return cur;};
+})();
+
+</script>
+</body>
+</html>
