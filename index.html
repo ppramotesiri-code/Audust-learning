@@ -88,6 +88,27 @@ h2.grp{font-size:20px;margin:22px 0 10px;padding:4px 14px;background:#2b2160;col
 .drow{padding:6px 0;border-bottom:1px dashed #c9c2e8}
 .drow small{display:block;color:#5a4f8f;font-size:15px}
 .dd{display:inline-block;min-width:118px;font-weight:bold;color:#e2553f}
+.subj.zh{background:#ffd6d0}
+button.right rt,button.wrong rt{color:#fff}
+ruby{ruby-align:center;margin:0 1px}
+rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
+.word.zh{font-size:46px;line-height:1.7;color:#2b2160}
+.word.zh.sent{font-size:32px;line-height:1.9}
+.word.zh .th1{display:block;font-size:20px;line-height:1.4;color:#5a4f8f;font-weight:normal;margin-top:4px}
+.word.zth{font-size:28px;line-height:1.35;color:#2b2160}
+.choice.zc{font-size:30px;line-height:1.6;padding-top:12px}
+.choice.zc.long{font-size:24px}
+.choice.zt{font-size:21px;line-height:1.35}
+.tile.zc{font-size:28px;line-height:1.6;padding:6px 12px}
+.built.zc{font-size:28px;line-height:1.8;color:#2b2160}
+.mbtn.zc{font-size:22px;line-height:1.5}
+.pyl{display:block;color:#e2553f;font-size:16px}
+.zrow{padding:6px 0;border-bottom:1px dashed #c9c2e8;font-size:24px;line-height:1.8}
+.zrow small{font-size:16px;color:#5a4f8f}
+.zrow .tt{font-size:17px;color:#2b2160;font-weight:bold}
+.ztab{overflow:hidden}
+.ztab span{float:left;width:20%;text-align:center;font-size:24px;line-height:1.6;padding:2px 0}
+.ztab span i{display:block;font-style:normal;font-size:14px;color:#5a4f8f}
 </style>
 </head>
 <body>
@@ -99,8 +120,59 @@ h2.grp{font-size:20px;margin:22px 0 10px;padding:4px 14px;background:#2b2160;col
   <p>สวัสดี ออกัส! วันนี้อยากเรียนวิชาอะไรดี เลือกได้เลย</p>
   <button class="subj en" data-subj="subj-en"><span class="em">🔤</span><span class="tx">ภาษาอังกฤษ<small>Past Simple: กริยาช่อง 2, did, was / were</small></span></button>
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
+  <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="Math"><span class="em2">➗</span>Math</button><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาจีน"><span class="em2">🏮</span>ภาษาจีน</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="Math"><span class="em2">➗</span>Math</button><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+</div>
+
+<div id="subj-zh" class="hidden">
+
+<div id="zh-home">
+  <div class="top"><button class="small" id="zh-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="zh-pupHome"></div>
+  <h1>ภาษาจีน 中文</h1>
+  <p>ออกัส มาเรียนภาษาจีนกับน้องหมาโบโบ้กันนะ! ทุกตัวอักษรมีพินอินอยู่ข้างบน กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-zm="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-zm="adj">1. ใหญ่ เล็ก ยาว สั้น สูง เตี้ย<small>大 小 长 短 高 矮 และประโยค เช่น 他很高 เขาสูงมาก</small></button>
+  <button class="mode" data-zm="num">2. ตัวเลข 1-99<small>一 二 三 ... 十 ... 九十九</small></button>
+  <button class="mode" data-zm="date">3. วันที่ เดือน วันสำคัญ วันเกิด<small>七月十日 = 10 กรกฎาคม, วันแม่ วันพ่อ สงกรานต์</small></button>
+  <div class="row"><button class="small" data-zm="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: มีพินอินพร้อมวรรณยุกต์กำกับทุกตัวอักษร กด "ฟังเสียง" เพื่อฟังเสียงภาษาจีน (ถ้าไม่มีเสียง ให้เพิ่มเสียงภาษาจีนในเครื่อง: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่พูด → เสียง → จีน) โจทย์สุ่มใหม่ทุกรอบ รอบละ 20 ข้อ มีทั้งจีนเลือกไทย ไทยเลือกจีน คำตรงข้าม เติมคำ ถูกหรือผิด เรียงคำ และจับคู่ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="zh-game" class="hidden">
+  <div class="top"><button class="small" id="zh-home1">หน้าแรก</button><span class="score" id="zh-score">0 ดาว</span></div>
+  <div class="bar"><i id="zh-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="zh-ask"></div>
+    <div class="word zh" id="zh-word"></div>
+    <button class="small" id="zh-say">ฟังเสียง</button>
+  </div>
+  <div class="built hidden" id="zh-built"></div>
+  <div id="zh-choices"></div>
+  <div class="fb hidden" id="zh-fb"><div class="pupbox" id="zh-pupGame"></div><div class="msg" id="zh-msg"></div></div>
+  <button class="next hidden" id="zh-next">ข้อต่อไป</button>
+</div>
+
+<div id="zh-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="zh-pupEnd"></div>
+    <h1 id="zh-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="zh-stars"></div>
+    <p id="zh-endText"></p>
+  </div>
+  <button class="next" id="zh-again">เล่นอีกรอบ</button>
+  <button id="zh-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="zh-sum" class="hidden">
+  <div class="top"><button class="small" id="zh-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงภาษาจีน</p>
+  <div id="zh-sumBody"></div>
+</div>
+
 </div>
 
 <div id="subj-soon" class="hidden">
@@ -270,11 +342,12 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-en','subj-hi','subj-soon'],BG={'app-home':'#ffd84d','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'#ffd84d','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
+    if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
   document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
@@ -1048,6 +1121,424 @@ APP.hiHome=function(){show('home');};
 APP._cur=function(){return cur;};
 })();
 
+</script>
+<script>
+(function(){
+/* ===== ภาษาจีน: คำตรงข้าม ตัวเลข วันที่ ===== */
+/* a word = array of [char, pinyin]; a phrase = array of words */
+function w(c,p){var ps=p.split(' '),o=[],i;for(i=0;i<c.length;i++)o.push([c.charAt(i),ps[i]]);return o;}
+var ADJ=[
+ {k:'大',p:'dà',t:'ใหญ่',o:'小'},{k:'小',p:'xiǎo',t:'เล็ก',o:'大'},
+ {k:'长',p:'cháng',t:'ยาว',o:'短'},{k:'短',p:'duǎn',t:'สั้น',o:'长'},
+ {k:'高',p:'gāo',t:'สูง',o:'矮'},{k:'矮',p:'ǎi',t:'เตี้ย',o:'高'}];
+function adj(k){for(var i=0;i<ADJ.length;i++)if(ADJ[i].k===k)return ADJ[i];}
+var HEN=w('很','hěn'),DE=w('的','de');
+/* sentences: subject words, adjective, Thai with {} for the adjective, emoji */
+var SEN=[
+ {s:[w('鱼','yú'),DE,w('尾巴','wěi ba')],a:'长',t:'หางของปลา{}มาก',e:'🐟'},
+ {s:[w('头发','tóu fa')],a:'短',t:'ผม{}มาก',e:'💇'},
+ {s:[w('他','tā')],a:'高',t:'เขา{}มาก',e:'🧍'},
+ {s:[w('熊猫','xióng māo'),DE,w('头','tóu')],a:'大',t:'หัวของหมีแพนด้า{}มาก',e:'🐼'},
+ {s:[w('大象','dà xiàng')],a:'大',t:'ช้างตัว{}มาก',e:'🐘'},
+ {s:[w('蚂蚁','mǎ yǐ')],a:'小',t:'มดตัว{}มาก',e:'🐜'},
+ {s:[w('长颈鹿','cháng jǐng lù')],a:'高',t:'ยีราฟ{}มาก',e:''},
+ {s:[w('弟弟','dì di')],a:'矮',t:'น้องชาย{}มาก',e:'👦'},
+ {s:[w('铅笔','qiān bǐ')],a:'短',t:'ดินสอ{}มาก',e:'✏️'},
+ {s:[w('兔子','tù zi'),DE,w('耳朵','ěr duo')],a:'长',t:'หูของกระต่าย{}มาก',e:'🐰'},
+ {s:[w('老鼠','lǎo shǔ')],a:'小',t:'หนูตัว{}มาก',e:'🐭'},
+ {s:[w('爸爸','bà ba')],a:'高',t:'พ่อ{}มาก',e:'👨'},
+ {s:[w('姐姐','jiě jie'),DE,w('头发','tóu fa')],a:'长',t:'ผมของพี่สาว{}มาก',e:'👧'},
+ {s:[w('猫','māo'),DE,w('眼睛','yǎn jing')],a:'大',t:'ตาของแมว{}มาก',e:'🐱'},
+ {s:[w('树','shù')],a:'高',t:'ต้นไม้{}มาก',e:'🌳'},
+ {s:[w('妹妹','mèi mei')],a:'矮',t:'น้องสาว{}มาก',e:'👧'},
+ {s:[w('西瓜','xī guā')],a:'大',t:'แตงโมลูก{}มาก',e:'🍉'},
+ {s:[w('蛇','shé')],a:'长',t:'งูตัว{}มาก',e:'🐍'},
+ {s:[w('兔子','tù zi'),DE,w('尾巴','wěi ba')],a:'短',t:'หางของกระต่าย{}มาก',e:'🐇'}];
+var NOUNS=[['鱼','yú','ปลา'],['尾巴','wěi ba','หาง'],['头发','tóu fa','ผม'],['他','tā','เขา'],['熊猫','xióng māo','หมีแพนด้า'],['头','tóu','หัว'],['大象','dà xiàng','ช้าง'],['蚂蚁','mǎ yǐ','มด'],['兔子','tù zi','กระต่าย'],['耳朵','ěr duo','หู'],['猫','māo','แมว'],['眼睛','yǎn jing','ตา'],['树','shù','ต้นไม้'],['西瓜','xī guā','แตงโม'],['蛇','shé','งู'],['爸爸','bà ba','พ่อ'],['姐姐','jiě jie','พี่สาว'],['弟弟','dì di','น้องชาย'],['妹妹','mèi mei','น้องสาว']];
+
+var DG=[null,['一','yī'],['二','èr'],['三','sān'],['四','sì'],['五','wǔ'],['六','liù'],['七','qī'],['八','bā'],['九','jiǔ'],['十','shí']];
+var TEN=['十','shí'];
+function num(n){var t=Math.floor(n/10),u=n%10,o=[];
+  if(n<=10)return [DG[n]];
+  if(t>1)o.push(DG[t]);o.push(TEN);if(u)o.push(DG[u]);return o;}
+var MON=['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var MDAYS=[0,31,29,31,30,31,30,31,31,30,31,30,31];
+var YUE=['月','yuè'],RI=['日','rì'];
+function dateW(m,d){return [num(m).concat([YUE]),num(d).concat([RI])];}
+function dateTh(m,d){return d+' '+MON[m];}
+var DAYS=[
+ {n:'วันแม่',m:8,d:12,e:'👩',z:w('母亲节','mǔ qīn jié')},
+ {n:'วันสงกรานต์',m:4,d:13,e:'💦',z:w('宋干节','sòng gān jié')},
+ {n:'วันพ่อ',m:12,d:5,e:'👨',z:w('父亲节','fù qīn jié')},
+ {n:'วันรัฐธรรมนูญ',m:12,d:10,e:'📜',z:w('宪法日','xiàn fǎ rì')}];
+var BWO=[w('我','wǒ'),DE,w('生日','shēng rì'),w('是','shì')];
+var BIRTH={m:7,d:10};
+var BWORDS=[['我','wǒ','ฉัน'],['的','de','ของ'],['生日','shēng rì','วันเกิด'],['是','shì','คือ'],['月','yuè','เดือน'],['日','rì','วันที่'],['很','hěn','มาก']];
+
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('zh-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+
+/* ---- render ---- */
+function flat(ph){var o=[],i;if(ph.length&&typeof ph[0][0]==='string')return ph;for(i=0;i<ph.length;i++)o=o.concat(ph[i]);return o;}
+function R(ph){var f=flat(ph),h='',i;for(i=0;i<f.length;i++)h+='<ruby>'+f[i][0]+'<rt>'+f[i][1]+'</rt></ruby>';return h;}
+function Z(ph){var f=flat(ph),s='',i;for(i=0;i<f.length;i++)s+=f[i][0];return s;}
+function PY(ph){var f=flat(ph),s=[],i;for(i=0;i<f.length;i++)s.push(f[i][1]);return s.join(' ');}
+function sen(x,a){return x.s.concat([HEN,w(a||x.a,adj(a||x.a).p)]);}
+function senTh(x,a){return x.t.replace('{}',adj(a||x.a).t);}
+function birth(m,d){return BWO.concat(dateW(m,d));}
+function birthTh(m,d){return 'วันเกิดของฉันคือวันที่ '+dateTh(m,d);}
+function okLine(ph,th){return '<span style="font-size:26px;line-height:1.9">'+R(ph)+'</span><br>'+esc(th);}
+function O(k,h){return {k:k,h:h};}
+function oz(ph){return O(Z(ph),R(ph));}
+function ot(t){return O(t,esc(t));}
+
+/* ---- voices ---- */
+var ZV=null,TV=null;
+function pickZh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^zh[-_]CN/i.test(vs[i].lang)&&/Ting|Li-mu|Yu-shu|Xiaoxiao|Google/i.test(vs[i].name))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^zh[-_]CN/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^zh/i.test(vs[i].lang)&&!/HK|yue/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{ZV=pickZh();TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}ZV=pickZh();TV=pickTh();};}}catch(e){}
+function utt(t,lang){var u=new SpeechSynthesisUtterance(t);if(lang==='zh'){if(!ZV)ZV=pickZh();u.lang='zh-CN';if(ZV)u.voice=ZV;u.rate=0.75;}else{if(!TV)TV=pickTh();u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;}return u;}
+/* say: list of [lang,text] */
+function speak(list){try{window.speechSynthesis.cancel();for(var i=0;i<list.length;i++){if(list[i][1])window.speechSynthesis.speak(utt(list[i][1],list[i][0]));}}catch(e){}}
+function zs(t){return [['zh',t]];}
+
+/* ---- question makers ----
+   q={key,ask,html,big(zh display),sent,say,opts:[{k,h}],ans,ok,okSay,hint,tf,tiles,seq,match,zc(options are chinese)} */
+function adjD(a){var o=[adj(a.o)],s=shuffle(ADJ),i;for(i=0;i<s.length&&o.length<2;i++)if(s[i].k!==a.k&&s[i].k!==a.o)o.push(s[i]);return o;}
+function adjOthers(a,n){var o=[],s=shuffle(ADJ),i;for(i=0;i<s.length&&o.length<n;i++)if(s[i].k!==a.k)o.push(s[i]);return o;}
+function adjHint(){return 'จำนะ: 大 dà ใหญ่ ↔ 小 xiǎo เล็ก · 长 cháng ยาว ↔ 短 duǎn สั้น · 高 gāo สูง ↔ 矮 ǎi เตี้ย';}
+function gAdjTh(){var a=rnd(ADJ),o=adjD(a);
+  return {key:'at'+a.k,ask:'คำนี้แปลว่าอะไร?',html:R(w(a.k,a.p)),say:zs(a.k),opts:[ot(a.t),ot(o[0].t),ot(o[1].t)],ans:a.t,
+    ok:okLine(w(a.k,a.p),a.k+' แปลว่า '+a.t),okSay:a.k,hint:adjHint()};}
+function gAdjZh(){var a=rnd(ADJ),o=adjD(a);
+  return {key:'az'+a.k,ask:'คำนี้ภาษาจีนคืออะไร?',html:esc(a.t),th:true,say:[['th',a.t]],opts:[oz(w(a.k,a.p)),oz(w(o[0].k,o[0].p)),oz(w(o[1].k,o[1].p))],ans:a.k,zc:true,
+    ok:okLine(w(a.k,a.p),a.t+' = '+a.k+' '+a.p),okSay:a.k,hint:adjHint()};}
+function gOpp(){var a=rnd(ADJ),b=adj(a.o),o=adjOthers(a,3),x=[],i;for(i=0;i<o.length&&x.length<2;i++)if(o[i].k!==b.k)x.push(o[i]);
+  return {key:'op'+a.k,ask:'คำตรงข้ามของคำนี้คืออะไร?',html:R(w(a.k,a.p))+'<span class="th1">'+esc(a.t)+' ตรงข้ามกับ ...</span>',say:zs(a.k),
+    opts:[oz(w(b.k,b.p)),oz(w(x[0].k,x[0].p)),oz(w(x[1].k,x[1].p))],ans:b.k,zc:true,
+    ok:okLine([w(a.k,a.p),[['↔',' ']],w(b.k,b.p)],a.t+' ตรงข้ามกับ '+b.t),okSay:a.k+'，'+b.k,hint:adjHint()};}
+function senOthers(x,n){var o=[],s=shuffle(SEN),i;for(i=0;i<s.length&&o.length<n;i++)if(s[i]!==x&&Z(s[i].s)!==Z(x.s))o.push(s[i]);return o;}
+function gSenTh(){var x=rnd(SEN),y=senOthers(x,1)[0],p=sen(x);
+  return {key:'st'+Z(p),ask:'ประโยคนี้แปลว่าอะไร?',html:R(p)+'。',sent:true,say:zs(Z(p)),
+    opts:[ot(senTh(x)),ot(senTh(x,adj(x.a).o)),ot(senTh(y))],ans:senTh(x),long:true,
+    ok:okLine(p,senTh(x)),okSay:Z(p),hint:'ดูคำสุดท้ายนะ: '+esc(adj(x.a).k)+' '+adj(x.a).p+' แปลว่า '+adj(x.a).t};}
+function gSenZh(){var x=rnd(SEN),y=senOthers(x,1)[0],p=sen(x),q2=sen(x,adj(x.a).o),q3=sen(y);
+  return {key:'sz'+Z(p),ask:'ข้อไหนแปลว่า...',html:esc(senTh(x)),th:true,sent:true,say:[['th',senTh(x)]],
+    opts:[oz(p),oz(q2),oz(q3)],ans:Z(p),zc:true,long:true,
+    ok:okLine(p,senTh(x)),okSay:Z(p),hint:esc(adj(x.a).t)+' = '+adj(x.a).k+' '+adj(x.a).p};}
+function gFillAdj(){var x=rnd(SEN),a=adj(x.a),o=adjD(a);
+  return {key:'fa'+Z(x.s),ask:'เลือกคำมาเติมให้ถูก',html:(x.e?x.e+' ':'')+R(x.s.concat([HEN]))+'<span class="gap">＿</span>。<span class="th1">'+esc(senTh(x))+'</span>',sent:true,say:[['th',senTh(x)]],
+    opts:[oz(w(a.k,a.p)),oz(w(o[0].k,o[0].p)),oz(w(o[1].k,o[1].p))],ans:a.k,zc:true,
+    ok:okLine(sen(x),senTh(x)),okSay:Z(sen(x)),hint:esc(a.t)+' ภาษาจีนคือ? '+adjHint()};}
+function gTFAdj(){var x=rnd(SEN),yes=Math.random()<0.5,p=sen(x),th=yes?senTh(x):senTh(x,adj(x.a).o);
+  return {key:'tf'+Z(p),ask:'แปลถูกหรือผิด?',html:R(p)+'。<span class="th1">= '+esc(th)+'</span>',sent:true,say:zs(Z(p)),tf:true,ans:yes?'ถูก':'ผิด',
+    ok:(yes?'ถูกต้อง ':'ผิดจริง ๆ ')+'เพราะ<br>'+okLine(p,senTh(x)),okSay:Z(p),hint:esc(adj(x.a).k)+' '+adj(x.a).p+' แปลว่า '+adj(x.a).t};}
+function gOrderAdj(){var x,p,n=0;do{x=rnd(SEN);p=sen(x);n++;}while(p.length<3&&n<20);
+  return tilesQ('oa'+Z(p),'เรียงคำให้เป็นประโยค',esc(senTh(x)),p,senTh(x));}
+function gNoun(){var n=rnd(NOUNS),o=shuffle(NOUNS),x=[],i;for(i=0;i<o.length&&x.length<2;i++)if(o[i][0]!==n[0])x.push(o[i][2]);
+  return {key:'nn'+n[0],ask:'คำนี้แปลว่าอะไร?',html:R(w(n[0],n[1])),say:zs(n[0]),opts:[ot(n[2]),ot(x[0]),ot(x[1])],ans:n[2],
+    ok:okLine(w(n[0],n[1]),n[0]+' แปลว่า '+n[2]),okSay:n[0],hint:'ลองนึกถึงประโยคที่เคยเรียนนะ'};}
+function gMatchAdj(){var s=shuffle(ADJ).slice(0,3),pairs=[],i;
+  for(i=0;i<s.length;i++)pairs.push([R(w(s[i].k,s[i].p)),esc(s[i].t),s[i].k]);
+  return matchQ('ma'+s[0].k+s[1].k,'จับคู่ ภาษาจีน กับ ความหมาย',pairs);}
+function gMatchSen(){var s=shuffle(SEN).slice(0,3),pairs=[],i;
+  for(i=0;i<s.length;i++)pairs.push([R(sen(s[i])),esc(senTh(s[i])),Z(sen(s[i]))]);
+  return matchQ('ms'+Z(s[0].s),'จับคู่ ประโยค กับ ความหมาย',pairs,true);}
+
+function tilesQ(key,ask,html,ph,th){var t=[],i,k=0,order;
+  for(i=0;i<ph.length;i++)t.push(ph[i]);
+  var seq=[];for(i=0;i<t.length;i++)seq.push(Z(t[i]));
+  order=shuffle(t);while(order.length>1&&Z(order)===Z(t)&&k<10){order=shuffle(t);k++;}
+  var tiles=[];for(i=0;i<order.length;i++)tiles.push({k:Z(order[i]),h:R(order[i])});
+  return {key:key,ask:ask,html:html,th:true,sent:true,say:[['th',th]],tiles:tiles,seq:seq,ok:okLine(ph,th),okSay:Z(ph),hint:'ลองอ่านความหมายอีกครั้ง แล้วเรียงใหม่นะ'};}
+function matchQ(key,ask,pairs,long){return {key:key,ask:ask,html:'แตะทางซ้าย แล้วแตะคำตอบทางขวา',th:true,sent:true,say:[['th',ask]],match:pairs,right:shuffle(pairs),long:long,ok:'จับคู่ถูกครบทุกคู่!',okSay:'',hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+
+/* numbers */
+function pickN(){var r=Math.random();if(r<0.2)return ri(11,19);if(r<0.35)return ri(1,9)*10;if(r<0.45)return ri(1,10);return ri(21,99);}
+function numHint(){return 'จำนะ: 十一 = 10+1 = 11 · 二十 = 2×10 = 20 · 二十一 = 21 (ตัวหน้า 十 = หลักสิบ ตัวหลัง 十 = หลักหน่วย)';}
+function numWrong(n){var c=[],t=Math.floor(n/10),u=n%10,o=[],i;
+  if(u&&t&&u!==t)c.push(u*10+t);
+  if(n>10&&n<20)c.push(u*10);
+  if(n%10===0&&n>10)c.push(10+t);
+  c.push(n+10);c.push(n-10);c.push(n+1);c.push(n-1);c.push(n+ri(2,5));
+  c=shuffle(c.slice(0,2)).concat(shuffle(c.slice(2)));
+  for(i=0;i<c.length;i++)if(c[i]>=1&&c[i]<=99&&c[i]!==n&&!has(o,c[i]))o.push(c[i]);return o.slice(0,2);}
+function gNumRead(){var n=pickN(),x=numWrong(n);
+  return {key:'nr'+n,ask:'ตัวเลขนี้คือเลขอะไร?',html:R(num(n)),say:zs(Z(num(n))),opts:[ot(''+n),ot(''+x[0]),ot(''+x[1])],ans:''+n,
+    ok:okLine(num(n),Z(num(n))+' = '+n),okSay:Z(num(n)),hint:numHint()};}
+function badForm(n){var t=Math.floor(n/10),u=n%10;if(t>1&&u)return [DG[t],DG[u]];return null;}
+function gNumWrite(){var n=pickN(),x=numWrong(n),b=badForm(n),opts=[oz(num(n)),oz(num(x[0]))];
+  opts.push(b&&Math.random()<0.6?oz(b):oz(num(x[1])));
+  return {key:'nw'+n,ask:'เลขนี้ภาษาจีนเขียนว่าอะไร?',html:'<span style="font-size:60px">'+n+'</span>',th:true,say:[['th',''+n]],opts:opts,ans:Z(num(n)),zc:true,
+    ok:okLine(num(n),n+' = '+Z(num(n))),okSay:Z(num(n)),hint:numHint()};}
+function gNumTiles(){var n=ri(11,99),p=num(n),i,ex=DG[ri(1,9)],t=[];while(Z(p).indexOf(ex[0])>=0)ex=DG[ri(1,9)];
+  for(i=0;i<p.length;i++)t.push([p[i]]);
+  var q=tilesQ('nt'+n,'เรียงตัวอักษรให้เป็นเลขนี้','<span style="font-size:60px">'+n+'</span>',t,''+n);
+  q.say=[['th',''+n]];q.hint=numHint();q.tiles.push({k:'x'+ex[0],h:R([ex])});q.tiles=shuffle(q.tiles);return q;}
+function gNumNext(){var n=ri(1,98),x=numWrong(n+1),i,o=[],c=[n+1,n-1>0?n-1:n+2,x[0],x[1]];
+  for(i=0;i<c.length;i++)if(!has(o,c[i]))o.push(c[i]);
+  return {key:'nx'+n,ask:'เลขถัดไป (บวก 1) คือข้อไหน?',html:R(num(n))+' → ?',say:zs(Z(num(n))),opts:[oz(num(o[0])),oz(num(o[1])),oz(num(o[2]))],ans:Z(num(n+1)),zc:true,
+    ok:okLine([num(n),[['→',' ']],num(n+1)],n+' → '+(n+1)),okSay:Z(num(n))+'，'+Z(num(n+1)),hint:n+' บวก 1 ได้ '+(n+1)+' นะ'};}
+function gNumTF(){var n=pickN(),yes=Math.random()<0.5,m=yes?n:numWrong(n)[0];
+  return {key:'nf'+n,ask:'ถูกหรือผิด?',html:R(num(n))+' = '+m,say:zs(Z(num(n))),tf:true,ans:yes?'ถูก':'ผิด',
+    ok:(yes?'ถูกต้อง ':'ผิดจริง ๆ ')+'เพราะ<br>'+okLine(num(n),Z(num(n))+' = '+n),okSay:Z(num(n)),hint:numHint()};}
+function gNumAdd(){var a=ri(1,9)*10,b=ri(1,9),s=a+b,x=numWrong(s);
+  return {key:'na'+s,ask:'บวกเลขภาษาจีน',html:R(num(a))+' + '+R(num(b))+' = ?',say:zs(Z(num(a))+'加'+Z(num(b))),opts:[oz(num(s)),oz(num(x[0])),oz(num(x[1]))],ans:Z(num(s)),zc:true,
+    ok:okLine(num(s),a+' + '+b+' = '+s),okSay:Z(num(s)),hint:Z(num(a))+' = '+a+' และ '+Z(num(b))+' = '+b};}
+function gMatchNum(){var s=[],pairs=[],i,n;while(s.length<3){n=pickN();if(!has(s,n))s.push(n);}
+  for(i=0;i<3;i++)pairs.push([R(num(s[i])),''+s[i],''+s[i]]);
+  return matchQ('mn'+s.join(),'จับคู่ ตัวเลขจีน กับ ตัวเลข',pairs);}
+
+/* dates */
+function rDate(){var m=ri(1,12);return {m:m,d:ri(1,MDAYS[m])};}
+function dateWrong(m,d){var c=[],o=[],i,k;
+  if(d<=12&&d!==m)c.push([d,m]);
+  c.push([m===12?11:m+1,d]);c.push([m===1?2:m-1,d]);
+  if(d>10&&d<20&&(d%10)*10<=MDAYS[m])c.push([m,(d%10)*10]);
+  if(d<=MDAYS[m]-10)c.push([m,d+10]);if(d>10)c.push([m,d-10]);
+  c.push([m,d===1?2:d-1]);
+  for(i=0;i<c.length;i++){k=c[i][0]+'-'+c[i][1];if(c[i][1]>=1&&c[i][1]<=MDAYS[c[i][0]]&&!(c[i][0]===m&&c[i][1]===d)&&!has(o,k))o.push(k);}
+  var a=o.slice(0,1).concat(shuffle(o.slice(1))),r=[];for(i=0;i<2;i++){k=a[i].split('-');r.push({m:+k[0],d:+k[1]});}return r;}
+function dateHint(){return 'จำนะ: ภาษาจีนพูด "เดือน" ก่อน แล้วค่อย "วันที่" เช่น 七月十日 = เดือน 7 วันที่ 10 = 10 กรกฎาคม';}
+function gDateRead(){var t=Math.random()<0.4?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
+  return {key:'dr'+t.m+'-'+t.d,ask:'วันที่นี้คือวันอะไร?',html:R(p),say:zs(Z(p)),opts:[ot(dateTh(t.m,t.d)),ot(dateTh(x[0].m,x[0].d)),ot(dateTh(x[1].m,x[1].d))],ans:dateTh(t.m,t.d),
+    ok:okLine(p,'วันที่ '+dateTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
+function gDateWrite(){var t=Math.random()<0.4?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
+  return {key:'dw'+t.m+'-'+t.d,ask:'วันที่นี้ภาษาจีนเขียนว่าอะไร?',html:'📅 '+esc(dateTh(t.m,t.d)),th:true,say:[['th',dateTh(t.m,t.d)]],
+    opts:[oz(p),oz(dateW(x[0].m,x[0].d)),oz(dateW(x[1].m,x[1].d))],ans:Z(p),zc:true,long:true,
+    ok:okLine(p,'วันที่ '+dateTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
+function monW(m){return num(m).concat([YUE]);}
+function gMonth(){var m=ri(1,12),c=shuffle([m===12?11:m+1,m===1?2:m-1,ri(1,12),ri(1,12),ri(1,12)]),o=[],i;
+  for(i=0;i<c.length&&o.length<2;i++)if(c[i]!==m&&!has(o,c[i]))o.push(c[i]);
+  while(o.length<2){i=ri(1,12);if(i!==m&&!has(o,i))o.push(i);}
+  if(Math.random()<0.5)return {key:'mo'+m,ask:'เดือนนี้คือเดือนอะไร?',html:R(monW(m)),say:zs(Z(monW(m))),opts:[ot(MON[m]),ot(MON[o[0]]),ot(MON[o[1]])],ans:MON[m],
+    ok:okLine(monW(m),Z(monW(m))+' = เดือน '+m+' = '+MON[m]),okSay:Z(monW(m)),hint:'ตัวเลขหน้า 月 คือเดือนที่เท่าไร เช่น 一月 = เดือน 1 = มกราคม'};
+  return {key:'mz'+m,ask:'เดือนนี้ภาษาจีนคืออะไร?',html:esc(MON[m]),th:true,say:[['th',MON[m]]],opts:[oz(monW(m)),oz(monW(o[0])),oz(monW(o[1]))],ans:Z(monW(m)),zc:true,
+    ok:okLine(monW(m),MON[m]+' = เดือน '+m+' = '+Z(monW(m))),okSay:Z(monW(m)),hint:MON[m]+' เป็นเดือนที่ '+m+' ของปีนะ'};}
+function dayHint(){var s=[],i;for(i=0;i<DAYS.length;i++)s.push(DAYS[i].n+' '+Z(dateW(DAYS[i].m,DAYS[i].d)));return 'จำนะ: '+s.join(' · ');}
+function gDayDate(){var t=rnd(DAYS),x=dateWrong(t.m,t.d),o=[],i,c=shuffle(DAYS),p=dateW(t.m,t.d);
+  for(i=0;i<c.length&&o.length<1;i++)if(c[i]!==t)o.push(dateW(c[i].m,c[i].d));
+  o.push(dateW(x[0].m,x[0].d));
+  return {key:'dy'+t.n,ask:'วันสำคัญนี้ ตรงกับวันที่เท่าไร?',html:t.e+' '+esc(t.n),th:true,say:[['th',t.n]],
+    opts:[oz(p),oz(o[0]),oz(o[1])],ans:Z(p),zc:true,long:true,
+    ok:okLine(p,t.n+' ตรงกับวันที่ '+dateTh(t.m,t.d)),okSay:Z(p),hint:dayHint()};}
+function gDateDay(){var t=rnd(DAYS),p=dateW(t.m,t.d),o=[],i;for(i=0;i<DAYS.length;i++)o.push(ot(DAYS[i].n));
+  return {key:'dd'+t.n,ask:'วันที่นี้เป็นวันสำคัญอะไร?',html:R(p),say:zs(Z(p)),opts:o,ans:t.n,
+    ok:okLine(p,dateTh(t.m,t.d)+' คือ'+t.n),okSay:Z(p),hint:dayHint()};}
+function gMatchDay(){var s=shuffle(DAYS).slice(0,3),pairs=[],i;
+  for(i=0;i<s.length;i++)pairs.push([s[i].e+' '+esc(s[i].n),R(dateW(s[i].m,s[i].d)),s[i].n]);
+  return matchQ('md'+s[0].n+s[1].n,'จับคู่ วันสำคัญ กับ วันที่',pairs);}
+function bDate(){return Math.random()<0.5?BIRTH:rDate();}
+function gBirthTh(){var t=bDate(),x=dateWrong(t.m,t.d),p=birth(t.m,t.d);
+  return {key:'bt'+t.m+'-'+t.d,ask:'ประโยคนี้แปลว่าอะไร?',html:R(p)+'。',sent:true,say:zs(Z(p)),
+    opts:[ot(birthTh(t.m,t.d)),ot(birthTh(x[0].m,x[0].d)),ot(birthTh(x[1].m,x[1].d))],ans:birthTh(t.m,t.d),long:true,
+    ok:okLine(p,birthTh(t.m,t.d)),okSay:Z(p),hint:'我的生日是 = วันเกิดของฉันคือ แล้วดูเดือนกับวันที่นะ'};}
+function gBirthZh(){var t=bDate(),x=dateWrong(t.m,t.d),p=birth(t.m,t.d);
+  return {key:'bz'+t.m+'-'+t.d,ask:'ข้อไหนแปลว่า...',html:esc(birthTh(t.m,t.d)),th:true,sent:true,say:[['th',birthTh(t.m,t.d)]],
+    opts:[oz(p),oz(birth(x[0].m,x[0].d)),oz(birth(x[1].m,x[1].d))],ans:Z(p),zc:true,long:true,
+    ok:okLine(p,birthTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
+function gBirthFill(){var t=BIRTH,useM=Math.random()<0.5,ans=useM?t.m:t.d,o=[],c=shuffle([1,2,3,4,5,6,8,9,11,12,20]),i,shown;
+  o.push(ans);if(ans!==(useM?t.d:t.m))o.push(useM?t.d:t.m);for(i=0;i<c.length&&o.length<3;i++)if(!has(o,c[i]))o.push(c[i]);
+  shown=R(BWO)+(useM?'<span class="gap">＿</span>'+R([YUE])+R(num(t.d).concat([RI])):R(num(t.m).concat([YUE]))+'<span class="gap">＿</span>'+R([RI]));
+  var p=birth(t.m,t.d);
+  return {key:'bf'+(useM?'m':'d'),ask:'เติมให้ถูก',html:shown+'。<span class="th1">'+esc(birthTh(t.m,t.d))+'</span>',sent:true,say:[['th',birthTh(t.m,t.d)]],
+    opts:[oz(num(o[0])),oz(num(o[1])),oz(num(o[2]))],ans:Z(num(ans)),zc:true,
+    ok:okLine(p,birthTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
+function gBirthTiles(){var t=bDate(),d=dateW(t.m,t.d),ph=[w('我的','wǒ de'),w('生日','shēng rì'),w('是','shì'),d[0],d[1]];
+  return tilesQ('bo'+t.m+'-'+t.d,'เรียงคำให้เป็นประโยค',esc(birthTh(t.m,t.d)),ph,birthTh(t.m,t.d));}
+function gDateTiles(){var t=Math.random()<0.5?rnd(DAYS):rDate(),p=dateW(t.m,t.d),ph=[num(t.m),[YUE],num(t.d),[RI]];
+  var q=tilesQ('dt'+t.m+'-'+t.d,'เรียงให้เป็นวันที่ภาษาจีน',(t.n?t.e+' '+esc(t.n)+'<br>':'')+'📅 '+esc(dateTh(t.m,t.d)),ph,dateTh(t.m,t.d));
+  q.hint=dateHint();return q;}
+function gBWord(){var b=rnd(BWORDS),o=shuffle(BWORDS),x=[],i;for(i=0;i<o.length&&x.length<2;i++)if(o[i][0]!==b[0])x.push(o[i][2]);
+  return {key:'bw'+b[0],ask:'คำนี้แปลว่าอะไร?',html:R(w(b[0],b[1])),say:zs(b[0]),opts:[ot(b[2]),ot(x[0]),ot(x[1])],ans:b[2],
+    ok:okLine(w(b[0],b[1]),b[0]+' แปลว่า '+b[2]),okSay:b[0],hint:'我的生日是七月十日 = วันเกิด(生日) ของ(的) ฉัน(我) คือ(是) 10 กรกฎาคม'};}
+
+var TOPICS={
+ adj:[gAdjTh,gAdjTh,gAdjZh,gAdjZh,gOpp,gOpp,gSenTh,gSenTh,gSenTh,gSenZh,gSenZh,gFillAdj,gFillAdj,gFillAdj,gTFAdj,gTFAdj,gOrderAdj,gOrderAdj,gNoun,gMatchAdj,gMatchSen],
+ num:[gNumRead,gNumRead,gNumRead,gNumWrite,gNumWrite,gNumWrite,gNumTiles,gNumTiles,gNumNext,gNumTF,gNumTF,gNumAdd,gMatchNum],
+ date:[gDateRead,gDateRead,gDateWrite,gDateWrite,gMonth,gMonth,gDayDate,gDayDate,gDateDay,gDateDay,gMatchDay,gBirthTh,gBirthZh,gBirthFill,gBirthTiles,gDateTiles,gBWord]
+};
+TOPICS.mix=[].concat(TOPICS.adj,TOPICS.num,TOPICS.date);
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
+  while(out.length<20&&n<600){var f=rnd(g);q=f();n++;
+    var tp=q.key.slice(0,2);
+    if(!has(keys,q.key)&&(tp!==lastType||n>300)){keys.push(q.key);out.push(q);lastType=tp;}}
+  return out;}
+
+/* ---- game engine ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,picked=[],selL=-1,done=[],miss=0;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;picked=[];selL=-1;done=[];miss=0;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.th?'word zth':(cur.sent?'word zh sent':'word zh');
+  hide($('built'),!cur.tiles);
+  var h='',i;
+  if(cur.tiles){renderTiles();}
+  else if(cur.match){renderMatch();}
+  else if(cur.tf){h='<button data-w="ถูก"><b>✓ ถูก</b></button><button data-w="ผิด"><b>✗ ผิด</b></button>';$('choices').className='two';$('choices').innerHTML=h;}
+  else{var opts=shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice '+(cur.zc?'zc':'zt')+(cur.long?' long':'')+'" data-w="'+esc(opts[i].k)+'">'+opts[i].h+'</button>';
+    $('choices').className='';$('choices').innerHTML=h;}
+  speak(cur.say);
+}
+function renderTiles(){
+  var h='',i,w2=[];
+  for(i=0;i<cur.tiles.length;i++){if(!has(picked,i))h+='<button class="tile zc" data-t="'+i+'">'+cur.tiles[i].h+'</button>';}
+  if(!locked)h+='<button class="tile undo" data-t="u">ลบ</button>';
+  $('choices').className='tiles';$('choices').innerHTML=h;
+  for(i=0;i<picked.length;i++)w2.push(cur.tiles[picked[i]].h);
+  $('built').className='built zc';
+  $('built').innerHTML=w2.length?w2.join(' '):'&nbsp;';
+}
+function tileTap(btn){
+  if(locked)return;var t=btn.getAttribute('data-t');
+  if(t==='u'){picked.pop();renderTiles();return;}
+  picked.push(+t);renderTiles();
+  if(picked.length===cur.seq.length){var w2=[],i;for(i=0;i<picked.length;i++)w2.push(cur.tiles[picked[i]].k);
+    if(w2.join('|')===cur.seq.join('|')){good(null);renderTiles();}
+    else{bad(null);picked=[];var tq=cur;setTimeout(function(){if(cur===tq)renderTiles();},900);}}
+}
+function renderMatch(){
+  var h='<div class="mcol">',i,p=cur.match,r=cur.right;
+  for(i=0;i<p.length;i++){var dn=has(done,p[i][2]);h+='<button class="mbtn zc'+(dn?' right':'')+(selL===i?' sel':'')+'" data-l="'+i+'"'+(dn?' disabled':'')+'>'+p[i][0]+'</button>';}
+  h+='</div><div class="mcol">';
+  for(i=0;i<r.length;i++){var dr=has(done,r[i][2]);h+='<button class="mbtn'+(cur.long?'':' zc')+(dr?' right':'')+'" data-r="'+i+'"'+(dr?' disabled':'')+'>'+r[i][1]+'</button>';}
+  h+='</div>';
+  $('choices').className='match';$('choices').innerHTML=h;
+}
+function txt(h){return String(h).replace(/<rt>[^<]*<\/rt>/g,'').replace(/<[^>]+>/g,'');}
+function hasZh(s){return /[一-鿿]/.test(s);}
+function sayAny(s){s=txt(s);speak([[hasZh(s)?'zh':'th',s.replace(/[←-⇿\ud83c-􏰀-\udfff☀-➿️]/g,'')]]);}
+function matchTap(btn){
+  if(locked||btn.disabled)return;
+  var l=btn.getAttribute('data-l'),r=btn.getAttribute('data-r');
+  if(l!==null){selL=+l;sayAny(cur.match[selL][0]);renderMatch();return;}
+  if(selL<0){speak([['th','แตะทางซ้ายก่อนนะ']]);return;}
+  var L0=cur.match[selL],R0=cur.right[+r];
+  if(L0[2]===R0[2]){done.push(L0[2]);selL=-1;
+    if(done.length===cur.match.length){if(miss){curRetry=true;}renderMatch();good(null);}
+    else{sayAny(L0[1]);renderMatch();hide($('fb'),true);}}
+  else{miss++;btn.className+=' wrong';
+    $('pupGame').innerHTML=PUP('sad');$('msg').innerHTML='<b>'+rnd(OOPS)+'</b><br>'+cur.hint;hide($('fb'),false);
+    speak([['th','ยังไม่ใช่ ลองใหม่นะ']]);
+    if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+    curRetry=true;var mq=cur;setTimeout(function(){if(cur===mq&&!locked)renderMatch();},700);}
+}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  score++;if(!curRetry)firstTry++;
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak([['th',pr],['zh',cur.okSay]]);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak([['th',o]]);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak([['th',t+' ได้ '+n+' ดาว']]);
+}
+
+/* ---- summary page ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function zrow(ph,th){return '<div class="zrow">'+R(ph)+' <span class="tt">'+esc(th)+'</span></div>';}
+function sumHTML(){
+  var h='',i,b,say;
+  h+='<h2 class="grp">1. ใหญ่ เล็ก ยาว สั้น สูง เตี้ย</h2>';
+  b='';say=[];
+  for(i=0;i<ADJ.length;i+=2){b+='<div class="zrow">'+R(w(ADJ[i].k,ADJ[i].p))+' <span class="tt">'+ADJ[i].t+'</span> ↔ '+R(w(ADJ[i+1].k,ADJ[i+1].p))+' <span class="tt">'+ADJ[i+1].t+'</span></div>';say.push(ADJ[i].k+'，'+ADJ[i+1].k);}
+  h+=card(say.join('。'),'<b>คำตรงข้าม</b>'+b);
+  h+=card('很。的',zrow([HEN],'= มาก (เช่น 很高 สูงมาก)')+zrow([DE],'= ของ')+'<small>ระวัง! ภาษาจีนพูดสลับกับภาษาไทย: 鱼的尾巴 = ปลา-ของ-หาง = <b>หางของปลา</b></small>');
+  b='';say=[];
+  for(i=0;i<SEN.length;i++){b+='<div class="zrow">'+(SEN[i].e?SEN[i].e+' ':'')+R(sen(SEN[i]))+'。<br><span class="tt">'+esc(senTh(SEN[i]))+'</span></div>';say.push(Z(sen(SEN[i])));}
+  h+=card(say.join('。'),'<b>ประโยคตัวอย่าง</b>'+b);
+  b='';say=[];
+  for(i=0;i<NOUNS.length;i++){b+='<div class="zrow">'+R(w(NOUNS[i][0],NOUNS[i][1]))+' <span class="tt">'+esc(NOUNS[i][2])+'</span></div>';say.push(NOUNS[i][0]);}
+  h+=card(say.join('，'),'<b>คำศัพท์ในประโยค</b>'+b);
+
+  h+='<h2 class="grp">2. ตัวเลข 1-99</h2>';
+  b='<div class="ztab">';say=[];
+  for(i=1;i<=10;i++){b+='<span>'+R(num(i))+'<i>'+i+'</i></span>';say.push(Z(num(i)));}
+  h+=card(say.join('，'),b+'</div>');
+  var ex=[11,15,20,21,35,47,60,99];b='';say=[];
+  for(i=0;i<ex.length;i++){b+=zrow(num(ex[i]),'= '+ex[i]);say.push(Z(num(ex[i])));}
+  h+=card(say.join('，'),'<b>วิธีนับเลขเกิน 10</b><br><small>十 อยู่ข้างหลังตัวเลข = หลักสิบ (二十 = 2×10 = 20)<br>ตัวเลขอยู่หลัง 十 = หลักหน่วย (十五 = 10+5 = 15)</small>'+b);
+
+  h+='<h2 class="grp">3. เดือน และวันที่</h2>';
+  b='';say=[];
+  for(i=1;i<=12;i++){b+=zrow(monW(i),MON[i]);say.push(Z(monW(i)));}
+  h+=card(say.join('，'),'<b>12 เดือน</b> <small>(ตัวเลข + 月 yuè)</small>'+b);
+  var bp=birth(BIRTH.m,BIRTH.d);
+  h+=card(Z(dateW(7,10)),'<b>วันที่</b> = เดือน + 月 yuè + วันที่ + 日 rì'+zrow(dateW(7,10),'= 10 กรกฎาคม')+'<small>ภาษาไทยพูด "วันที่" ก่อน แต่ภาษาจีนพูด "เดือน" ก่อนนะ</small>');
+  b='';say=[];
+  for(i=0;i<DAYS.length;i++){b+='<div class="zrow">'+DAYS[i].e+' <span class="tt">'+esc(DAYS[i].n)+'</span> '+R(dateW(DAYS[i].m,DAYS[i].d))+' <small>'+esc(dateTh(DAYS[i].m,DAYS[i].d))+'</small></div>';say.push(Z(dateW(DAYS[i].m,DAYS[i].d)));}
+  h+=card(say.join('，'),'<b>วันสำคัญ</b>'+b);
+  b='';say=[];
+  for(i=0;i<DAYS.length;i++){b+=zrow(DAYS[i].z,'= '+DAYS[i].n);say.push(Z(DAYS[i].z));}
+  h+=card(say.join('，'),'<b>ความรู้เพิ่ม: ชื่อวันสำคัญเป็นภาษาจีน</b>'+b);
+  h+=card(Z(bp),'<b>วันเกิดของฉัน</b>'+zrow(bp,'')+'<span class="tt">'+esc(birthTh(BIRTH.m,BIRTH.d))+'</span><br><small>我 wǒ = ฉัน · 的 de = ของ · 生日 shēng rì = วันเกิด · 是 shì = คือ</small>');
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='zh-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-zm');
+  if(m==='sum')show('sum');else if(m)start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='zh-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='zh-sum')speak(zs(t.getAttribute('data-say')));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='zh-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.tiles)tileTap(t);else if(cur&&cur.match)matchTap(t);else answer(t);}});
+APP.zhHome=function(){show('home');};
+APP._zh={build:build,TOPICS:TOPICS,num:num,Z:Z,PY:PY};
+})();
 </script>
 </body>
 </html>
