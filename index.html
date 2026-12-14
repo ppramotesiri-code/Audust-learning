@@ -2624,5 +2624,189 @@ for(var k in LISTEN){var h=el(k+'-home');if(!h)continue;var big=h.querySelector(
 var g0=APP.go;APP.go=function(id){APP.listen='';g0(id);};
 })();
 </script>
+<style>
+/* ===== ร้าน Robux (แต้มจากผลสอบ) ===== */
+@-webkit-keyframes rbspin{0%,100%{-webkit-transform:rotate(-12deg) scale(1)}50%{-webkit-transform:rotate(12deg) scale(1.12)}}
+@keyframes rbspin{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.12)}}
+@-webkit-keyframes rbfall{0%{-webkit-transform:translateY(-40px) rotate(0);opacity:1}100%{-webkit-transform:translateY(110vh) rotate(540deg);opacity:.8}}
+@keyframes rbfall{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+.rbcoin{display:inline-block;width:46px;height:46px;line-height:40px;border-radius:23px;background:#ffd84d;border:3px solid #2b2160;color:#1a7f3c;font-weight:bold;font-size:17px;text-align:center;-webkit-animation:rbspin 2.4s ease-in-out infinite;animation:rbspin 2.4s ease-in-out infinite}
+button.rbentry{position:relative;overflow:hidden;background:#1fb36b;background-image:-webkit-linear-gradient(left,#16a05c,#36d07f);background-image:linear-gradient(to right,#16a05c,#36d07f);color:#fff;text-align:left;font-size:21px;font-weight:bold;padding:12px 14px;margin:8px 0 16px;-webkit-animation:pulse 2.2s ease-in-out infinite;animation:pulse 2.2s ease-in-out infinite}
+button.rbentry .rbcoin{float:left;margin:0 12px 0 0}
+button.rbentry small{display:block;font-size:15px;font-weight:normal;color:#eafff2}
+button.rbentry .rbbar{clear:both;height:12px;background:rgba(255,255,255,.35);border-radius:6px;margin-top:6px;overflow:hidden}
+button.rbentry .rbbar i{display:block;height:12px;background:#ffd84d;border-radius:6px}
+#subj-rb h1{margin:6px 0 4px;font-size:28px}
+.rbhero{background:#2b2160;color:#fff;border-radius:24px;padding:16px 14px;text-align:center;margin:10px 0 16px;-webkit-box-shadow:0 6px 0 #16a05c;box-shadow:0 6px 0 #16a05c}
+.rbhero .big{font-size:46px;font-weight:bold;color:#ffd84d;line-height:1.1}
+.rbhero .lb{font-size:16px;opacity:.9}
+.rbhero .rbbar{height:22px;background:rgba(255,255,255,.2);border-radius:11px;margin:12px 0 6px;overflow:hidden;border:2px solid #ffd84d}
+.rbhero .rbbar i{display:block;height:18px;background:#36d07f;background-image:-webkit-linear-gradient(left,#36d07f,#ffd84d);background-image:linear-gradient(to right,#36d07f,#ffd84d)}
+.rbhero .go{font-size:19px;font-weight:bold}
+.rbbox{background:#fffdf5;border:3px solid #2b2160;border-radius:22px;padding:12px 14px;margin:0 0 16px;-webkit-box-shadow:0 5px 0 #2b2160;box-shadow:0 5px 0 #2b2160;font-size:16px;line-height:1.45}
+.rbbox h3{margin:0 0 8px;font-size:20px}
+.rbrule{overflow:hidden;padding:6px 0;border-bottom:2px dashed #e6dfc8}
+.rbrule:last-child{border-bottom:0}
+.rbrule b.pt{float:right;background:#c9f7d4;border-radius:12px;padding:0 10px;margin-left:8px;color:#14713f}
+.rbmis{border:3px solid #ff9f1c;background:#fff3dc;border-radius:18px;padding:8px 12px;margin:0 0 10px}
+.rbmis.done{border-color:#1f9d55;background:#dcf8e6}
+.rbmis .t{font-weight:bold;font-size:17px}
+.rbsub{border-bottom:2px dashed #e6dfc8;padding:6px 0}
+.rbsub:last-child{border-bottom:0}
+.rbsub .n{font-weight:bold}
+.rbsub .g{display:inline-block;background:#eef3ff;border-radius:10px;padding:0 8px;margin:3px 4px 0 0;font-size:14px}
+.rbsub .g.ok{background:#c9f7d4}
+.rbwk span{display:inline-block;width:34px;height:34px;line-height:30px;border-radius:17px;border:2px solid #2b2160;text-align:center;margin:0 4px 4px 0;background:#fff}
+.rbwk span.ok{background:#36d07f;color:#fff}
+.rbmeter{height:14px;background:#eee;border-radius:7px;overflow:hidden;margin:6px 0}
+.rbmeter i{display:block;height:14px;background:#ffb020}
+#subj-rb select,#subj-rb input.rbin{font-family:inherit;font-size:20px;border:2px solid #2b2160;border-radius:12px;padding:6px 8px;margin:4px 0 10px;background:#fff;width:100%;-webkit-appearance:none;box-sizing:border-box}
+#subj-rb input.rbpin{display:block;width:160px;font-size:24px;letter-spacing:6px;text-align:center;border:2px solid #2b2160;border-radius:12px;padding:6px;margin:8px 0;-webkit-appearance:none}
+.rbprev{background:#fff3b0;border-radius:14px;padding:8px 10px;margin:6px 0 10px}
+.rbmsg{background:#2b2160;color:#fff;border-radius:14px;padding:10px 12px;margin:0 0 14px;font-weight:bold;font-size:18px}
+.rbhist{font-size:15px}
+.rbhist div{border-bottom:1px solid #eee;padding:4px 0;overflow:hidden}
+.rbhist .del{float:right;min-height:30px;padding:2px 10px;font-size:13px;-webkit-box-shadow:0 2px 0 #2b2160;box-shadow:0 2px 0 #2b2160}
+.rbconf{position:fixed;top:0;font-size:30px;z-index:99;pointer-events:none;-webkit-animation:rbfall 2.6s linear forwards;animation:rbfall 2.6s linear forwards}
+</style>
+<script>
+(function(){
+/* ===== ร้าน Robux: แต้มจากผลสอบ (แยกจากดาว) =====
+   คะแนนสอบเต็ม 20: 19-20 = 200, 17-18 = 100
+   ดีขึ้นจากเทอม 1 (สอบเดียวกัน) ทุก 3 คะแนน +100 สูงสุด +200
+   ภารกิจพิเศษ: สอบที่เทอม 1 ได้ 10-11 ถ้าได้ 15 ขึ้นไป +300
+   ฝึกครบ จ-ศ และได้ดาว 100 ดวงในสัปดาห์นั้น +100
+   1,000 แต้ม = 400 Robux (คุณพ่อใส่รหัส 4 ตัวยืนยัน) */
+var KEY='augRbx1',PKEY='augPin1',MEM=null,PMEM='',GOAL=1000,RBX=400;
+/* คะแนนเทอม 1 ปีการศึกษา 2569 [กลางภาค, ปลายภาค] เต็ม 20 */
+var SUBJ=[
+ ['th','ภาษาไทย',10,14],['ma','คณิตศาสตร์',20,11],['sc','วิทยาศาสตร์และเทคโนโลยี',15,18],['so','สังคมศึกษา ศาสนา และวัฒนธรรม',10,14],
+ ['hi','ประวัติศาสตร์',10,15],['pe','สุขศึกษาและพลศึกษา',19,18.5],['ar','ศิลปะ / ดนตรี',20,20],['in','นวัตกรรม SGI',19,16],
+ ['ee','Essential English',11,13],['mi','Math IEP',15,10],['si','Science IEP',10,13],['ss','Social Studies IEP',12,11],
+ ['ie','Interactive English',18,17],['zh','ภาษาจีน',20,17],['mf','มงฟอร์ตศึกษา',20,20]];
+var EX=['กลางภาค','ปลายภาค'];
+function sb(k){for(var i=0;i<SUBJ.length;i++)if(SUBJ[i][0]===k)return SUBJ[i];return null;}
+function base(k,e){var s=sb(k);return s?s[2+e]:null;}
+function calc(k,e,score){var b=base(k,e),r={sc:0,im:0,mi:0};
+  if(score>=19)r.sc=200;else if(score>=17)r.sc=100;
+  if(b!==null&&score>b)r.im=Math.min(200,Math.floor((score-b)/3+1e-9)*100);
+  if(b!==null&&b>=10&&b<=11.5&&score>=15)r.mi=300;
+  r.t=r.sc+r.im+r.mi;return r;}
+function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function today(){return ds(new Date());}
+function weekDays(off){var d=new Date(),g=d.getDay(),back=(g===0?6:g-1)+7*(off||0),mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-back),o=[],i;
+  for(i=0;i<5;i++)o.push(ds(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)));return o;}
+function load(){var o=null;try{var r=window.localStorage.getItem(KEY);if(r)o=JSON.parse(r);}catch(e){}
+  o=o||MEM||{};if(!o.ex)o.ex=[];if(!o.wk)o.wk={};if(!o.wc)o.wc=[];if(!o.red)o.red=[];MEM=o;return o;}
+function save(o){MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*100;t-=o.red.length*GOAL;return t;}
+function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*100;}
+function getPin(){try{return window.localStorage.getItem(PKEY)||PMEM;}catch(e){return PMEM;}}
+function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
+function stars(){try{return APP._stars.load();}catch(e){return {days:[]};}}
+/* นับดาวรายสัปดาห์ (เฉพาะเครื่องนี้) */
+var a0=APP.addStars;
+APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];o.wk[w]=(o.wk[w]||0)+Math.max(0,Math.round(n||0));
+  var ks=[],k;for(k in o.wk)if(o.wk.hasOwnProperty(k))ks.push(k);if(ks.length>12){ks.sort();delete o.wk[ks[0]];}save(o);}catch(e){}return h;};
+function weekState(off){var o=load(),w=weekDays(off),st=stars(),d=0,i;for(i=0;i<5;i++)if((st.days||[]).indexOf(w[i])>=0)d++;
+  return {key:w[0],days:d,w:w,stars:o.wk[w[0]]||0,claimed:o.wc.indexOf(w[0])>=0};}
+function claimable(){var r=[],i;for(i=0;i<=1;i++){var s=weekState(i);if(s.days===5&&s.stars>=100&&!s.claimed)r.push(s.key);}return r;}
+
+var view='',msg='',form={k:'',e:0,s:''},del=-1;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function bar(p){return '<div class="rbbar"><i style="width:'+Math.max(3,Math.min(100,Math.round(p)))+'%"></i></div>';}
+function entryHTML(){var o=load(),t=total(o),need=Math.max(0,GOAL-t);
+  return '<span class="rbcoin">R$</span>ร้าน Robux ของออกัส<small>'+(t>=GOAL?'ครบ '+GOAL.toLocaleString()+' แต้มแล้ว! แลก '+RBX+' Robux ได้เลย 🎉':'มี '+t.toLocaleString()+' แต้ม · อีก '+need.toLocaleString()+' ได้ '+RBX+' R$')+'</small>'+bar(t/GOAL*100);}
+function pageHTML(){var o=load(),t=total(o),need=Math.max(0,GOAL-t),h='',i,j;
+  h+='<div class="top"><button class="small" data-r="back">← หน้าแรก</button></div>';
+  h+='<h1><span class="rbcoin">R$</span> ร้าน Robux</h1><p>ออกัส สอบได้ดี ได้แต้ม! เก็บให้ครบ '+GOAL.toLocaleString()+' แต้ม แลก '+RBX+' Robux</p>';
+  if(msg)h+='<div class="rbmsg">'+msg+'</div>';
+  h+='<div class="rbhero"><div class="lb">แต้มของออกัส</div><div class="big">'+t.toLocaleString()+'</div>'+bar(t/GOAL*100)+
+    '<div class="go">'+(t>=GOAL?'🎉 ครบแล้ว! แลกได้ '+Math.floor(t/GOAL)+' ครั้ง':'อีก '+need.toLocaleString()+' แต้ม ได้ '+RBX+' Robux!')+'</div>'+
+    '<div class="lb">ได้ Robux ไปแล้ว '+(o.red.length*RBX).toLocaleString()+' · สะสมแต้มทั้งหมด '+earned(o).toLocaleString()+'</div></div>';
+  if(t>=GOAL&&view!=='redeem')h+='<button data-r="redeem" style="background:#ffd84d;font-size:22px;font-weight:bold">🎁 แลก '+RBX+' Robux (ใช้ '+GOAL.toLocaleString()+' แต้ม)</button>';
+  if(view==='redeem')h+='<div class="rbbox"><h3>🎁 แลก '+RBX+' Robux</h3>ให้คุณพ่อคุณแม่ใส่รหัส 4 ตัว เพื่อยืนยัน แล้วเติม Robux ให้ในแอป Roblox'+pinHTML('rok')+'</div>';
+  /* weekly */
+  var ws=weekState(0),wk='',cl=claimable();for(i=0;i<5;i++)wk+='<span class="'+((stars().days||[]).indexOf(ws.w[i])>=0?'ok':'')+'">'+['จ','อ','พ','พฤ','ศ'][i]+'</span>';
+  h+='<div class="rbbox"><h3>📅 ภารกิจประจำสัปดาห์ <b style="float:right;color:#14713f">+100</b></h3>ฝึกในแอปครบ จันทร์-ศุกร์ และได้ดาวรวม 100 ดวงในสัปดาห์นั้น'+
+    '<div class="rbwk" style="margin-top:6px">'+wk+' <small>'+ws.days+'/5 วัน</small></div>'+
+    '<div class="rbmeter"><i style="width:'+Math.min(100,ws.stars)+'%"></i></div><small>ดาวสัปดาห์นี้ '+ws.stars+' / 100 ดวง'+(ws.claimed?' · รับแต้มสัปดาห์นี้แล้ว ✅':'')+'</small>';
+  if(cl.length)h+='<button data-r="claim" style="margin:10px 0 0;background:#36d07f;color:#fff;font-weight:bold">🎉 รับ +100 แต้ม!</button>';
+  h+='</div>';
+  /* missions */
+  var mis='';for(i=0;i<SUBJ.length;i++)for(j=0;j<2;j++){var b=SUBJ[i][2+j];if(b<10||b>11.5)continue;var r=find(o,SUBJ[i][0],j),dn=r>=0&&o.ex[r].br.mi>0;
+    mis+='<div class="rbmis'+(dn?' done':'')+'"><div class="t">'+(dn?'✅ ':'🎯 ')+SUBJ[i][1]+' · '+EX[j]+' <b style="float:right">+300</b></div><small>เทอม 1 ได้ '+b+' · เทอมนี้ได้ 15 ขึ้นไป ภารกิจสำเร็จ!'+(r>=0?' (ได้ '+o.ex[r].s+')':'')+'</small></div>';}
+  h+='<div class="rbbox"><h3>🦸 ภารกิจพิเศษ</h3>'+mis+'</div>';
+  /* rules */
+  h+='<div class="rbbox"><h3>⭐ ได้แต้มยังไง</h3>'+
+    '<div class="rbrule"><b class="pt">+200</b>สอบได้ 19-20 คะแนน (เต็ม 20)</div>'+
+    '<div class="rbrule"><b class="pt">+100</b>สอบได้ 17-18 คะแนน</div>'+
+    '<div class="rbrule"><b class="pt">+100</b>ดีขึ้นจากเทอม 1 ทุก 3 คะแนน (สูงสุด +200)</div>'+
+    '<div class="rbrule"><b class="pt">+300</b>ภารกิจพิเศษ: วิชาที่เคยได้ 10-11 ได้ 15 ขึ้นไป</div>'+
+    '<div class="rbrule"><b class="pt">+100</b>ฝึกครบ 5 วัน + 100 ดาว ในสัปดาห์</div>'+
+    '<div class="rbrule"><b class="pt">'+GOAL.toLocaleString()+'</b>แต้ม = '+RBX+' Robux</div></div>';
+  /* goals per subject */
+  var gl='';for(i=0;i<SUBJ.length;i++){gl+='<div class="rbsub"><span class="n">'+SUBJ[i][1]+'</span><br>';
+    for(j=0;j<2;j++){var bb=SUBJ[i][2+j],r2=find(o,SUBJ[i][0],j);
+      if(r2>=0)gl+='<span class="g ok">'+EX[j]+' ได้ '+o.ex[r2].s+' → +'+o.ex[r2].p+'</span>';
+      else gl+='<span class="g">'+EX[j]+' เทอม 1: '+bb+' · ลุ้นได้ถึง +'+calc(SUBJ[i][0],j,20).t+'</span>';}
+    gl+='</div>';}
+  h+='<div class="rbbox"><h3>📚 เป้าหมายแต่ละวิชา (เทอม 2)</h3><small>ตัวเลขเทอม 1 จากใบรายงานผล (เต็ม 20)</small>'+gl+'</div>';
+  /* parent entry */
+  h+='<div class="rbbox"><h3>👨 สำหรับคุณพ่อคุณแม่: ใส่คะแนนสอบ</h3>';
+  if(view!=='add')h+='<small>ถ่ายรูปใบคะแนนส่งให้ AI ช่วยตรวจได้ แล้วใส่คะแนนที่นี่ ยืนยันด้วยรหัส 4 ตัว (รหัสเดียวกับแลกเวลาเล่นเกม)</small><button data-r="add" style="margin:10px 0 0">➕ ใส่คะแนนสอบ</button>';
+  else{var opt='<option value="">-- เลือกวิชา --</option>';for(i=0;i<SUBJ.length;i++)opt+='<option value="'+SUBJ[i][0]+'"'+(form.k===SUBJ[i][0]?' selected':'')+'>'+SUBJ[i][1]+'</option>';
+    h+='วิชา<select id="rb-k">'+opt+'</select>สอบ<select id="rb-e"><option value="0"'+(form.e===0?' selected':'')+'>กลางภาค (ภาค 2)</option><option value="1"'+(form.e===1?' selected':'')+'>ปลายภาค (ภาค 2)</option></select>'+
+      'คะแนน (เต็ม 20)<input class="rbin" id="rb-s" type="number" inputmode="decimal" step="0.5" min="0" max="20" value="'+esc(form.s)+'">';
+    var sc=parseFloat(form.s);
+    if(form.k&&!isNaN(sc)&&sc>=0&&sc<=20){var c=calc(form.k,form.e,sc),dup=find(o,form.k,form.e);
+      h+='<div class="rbprev">เทอม 1 ได้ '+base(form.k,form.e)+' → เทอมนี้ '+sc+'<br>คะแนนสอบ +'+c.sc+' · ดีขึ้น +'+c.im+(c.mi?' · ภารกิจพิเศษ +'+c.mi:'')+'<br><b>รวม +'+c.t+' แต้ม</b>'+(dup>=0?'<br><small>วิชานี้ใส่ไว้แล้ว ('+o.ex[dup].s+') จะแทนที่ของเดิม</small>':'')+'</div>'+pinHTML('aok');}
+    else h+='<button class="small" data-r="calc">คำนวณแต้ม</button> ';
+    h+=' <button class="small" data-r="cancel">ยกเลิก</button>';}
+  if(o.ex.length){var hs='';for(i=o.ex.length-1;i>=0;i--){var x=o.ex[i],sx=sb(x.k);hs+='<div>'+(view==='del'&&del===i?'':'<button class="small del" data-r="del" data-i="'+i+'">ลบ</button>')+(sx?sx[1]:x.k)+' '+EX[x.e]+' ได้ '+x.s+' <b>+'+x.p+'</b> <small>('+x.d+')</small></div>';}
+    h+='<div class="rbhist" style="margin-top:10px"><b>คะแนนที่ใส่แล้ว</b>'+hs+'</div>';}
+  if(view==='del'&&o.ex[del])h+='<div class="rbprev">ลบ '+sb(o.ex[del].k)[1]+' '+EX[o.ex[del].e]+'? ใส่รหัสเพื่อยืนยัน'+pinHTML('dok')+'</div>';
+  if(o.red.length){var rl='';for(i=o.red.length-1;i>=0&&i>=o.red.length-5;i--)rl+='<br>'+o.red[i]+' แลก '+RBX+' Robux';h+='<div class="sm" style="margin-top:8px">ประวัติการแลก'+rl+'</div>';}
+  h+='</div>';
+  return h;}
+function pinHTML(k){var has=!!getPin();return '<div>'+(has?'รหัส 4 ตัวของคุณพ่อคุณแม่':'ครั้งแรก: ตั้งรหัส 4 ตัว')+'<input class="rbpin" id="rb-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="รหัส 4 ตัว"><button class="small" data-r="'+k+'">ยืนยัน</button> <button class="small" data-r="cancel">ยกเลิก</button></div>';}
+function find(o,k,e){for(var i=0;i<o.ex.length;i++)if(o.ex[i].k===k&&o.ex[i].e===e)return i;return -1;}
+function checkPin(){var el=document.getElementById('rb-pin'),v=((el&&el.value)||'').replace(/\D/g,''),p=getPin();
+  if(v.length!==4){msg='ใส่รหัสให้ครบ 4 ตัวนะครับ';return false;}if(!p){setPin(v);p=v;}if(v!==p){msg='รหัสไม่ถูกต้อง';return false;}return true;}
+function confetti(){var em=['🎉','⭐','💰','✨','🎊','💎'],i;for(i=0;i<24;i++)(function(i){var s=document.createElement('span');s.className='rbconf';s.innerHTML=em[i%em.length];s.style.left=Math.floor(Math.random()*92)+'%';s.style.webkitAnimationDelay=s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},3600);})(i);}
+function readForm(){var k=document.getElementById('rb-k'),e=document.getElementById('rb-e'),s=document.getElementById('rb-s');if(k)form.k=k.value;if(e)form.e=+e.value;if(s)form.s=s.value;}
+function render(){var p=document.getElementById('subj-rb');if(p)p.innerHTML=pageHTML();var b=document.getElementById('rb-entry');if(b)b.innerHTML=entryHTML();}
+function stamp(){var d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+(d.getFullYear()+543);}
+/* screen + entry button */
+var pg=document.createElement('div');pg.id='subj-rb';pg.className='hidden';
+var home=document.getElementById('app-home');home.parentNode.insertBefore(pg,home.nextSibling);
+var eb=document.createElement('button');eb.id='rb-entry';eb.className='rbentry';eb.setAttribute('data-subj','subj-rb');
+var ch=home.querySelector('.chips');if(ch&&ch.nextSibling)home.insertBefore(eb,ch.nextSibling);else home.appendChild(eb);
+pg.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){readForm();render();}},false);
+pg.addEventListener('click',function(e){var t=e.target;while(t&&t!==pg&&t.tagName!=='BUTTON')t=t.parentNode;if(!t||t===pg)return;
+  var r=t.getAttribute('data-r'),o;
+  if(r==='back'){APP.go('app-home');return;}
+  if(r!=='calc'&&r!=='aok')msg='';
+  if(r==='add'){view='add';form={k:'',e:0,s:''};}
+  else if(r==='calc'){readForm();msg=form.k?'':'เลือกวิชาก่อนนะครับ';var v=parseFloat(form.s);if(form.k&&(isNaN(v)||v<0||v>20))msg='ใส่คะแนน 0-20';}
+  else if(r==='cancel'){view='';del=-1;}
+  else if(r==='redeem')view='redeem';
+  else if(r==='del'){view='del';del=+t.getAttribute('data-i');}
+  else if(r==='aok'){readForm();if(!checkPin()){render();return;}o=load();var sc=parseFloat(form.s),c=calc(form.k,form.e,sc),d=find(o,form.k,form.e);
+    if(d>=0)o.ex.splice(d,1);o.ex.push({k:form.k,e:form.e,s:sc,p:c.t,br:c,d:stamp()});save(o);
+    msg=c.t>0?'🎉 '+sb(form.k)[1]+' '+EX[form.e]+' ได้ '+sc+' คะแนน! ออกัสได้ +'+c.t+' แต้ม'+(c.mi?' (ภารกิจพิเศษสำเร็จ!)':''):'บันทึกแล้ว '+sb(form.k)[1]+' ได้ '+sc+' คะแนน ครั้งหน้าสู้ใหม่นะออกัส!';
+    view='';if(c.t>0)confetti();}
+  else if(r==='dok'){if(!checkPin()){render();return;}o=load();if(o.ex[del])o.ex.splice(del,1);save(o);view='';del=-1;msg='ลบแล้ว';}
+  else if(r==='rok'){if(!checkPin()){render();return;}o=load();if(total(o)>=GOAL){o.red.push(stamp());save(o);msg='🎁 แลกแล้ว '+RBX+' Robux! ยินดีด้วยนะออกัส เก่งมาก!';confetti();}view='';}
+  else if(r==='claim'){o=load();var cl=claimable(),i;for(i=0;i<cl.length;i++)o.wc.push(cl[i]);save(o);msg='🎉 ฝึกครบทั้งสัปดาห์! ได้ +'+(cl.length*100)+' แต้ม';confetti();}
+  render();window.scrollTo(0,0);},false);
+var g0=APP.go;APP.go=function(id){g0(id);pg.className=id==='subj-rb'?'':'hidden';
+  if(id==='subj-rb'){var h=document.getElementById('app-home');if(!/hidden/.test(h.className))h.className+=' hidden';document.body.style.background='#bff0d4';document.body.className='';view='';msg='';del=-1;render();window.scrollTo(0,0);}
+  else render();};
+render();
+APP._rbx={calc:calc,load:load,total:total};
+})();
+</script>
+
 </body>
 </html>
