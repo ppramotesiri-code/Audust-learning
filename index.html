@@ -198,7 +198,8 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
   <button class="mode" data-mode="sent">3. ประโยค<small>เติมคำ, เรียงประโยค, จับผิด</small></button>
   <button class="mode" data-mode="did">4. Did / didn't<small>ประโยคคำถาม และคำตอบสั้น</small></button>
   <button class="mode" data-mode="was">5. was / were<small>I was, you were, ประโยคปฏิเสธ และคำถาม</small></button>
-  <div class="row"><button class="small" data-mode="rules">ทบทวนกฎ</button> <button class="small" data-mode="plan">แผนสอน (คุณพ่อ)</button></div>
+  <button class="mode" data-mode="rev">6. ทบทวนสอบ (Review)<small>There was/were, เรื่องพิพิธภัณฑ์, วันฝนตก, งานใหม่ที่อิตาลี</small></button>
+  <div class="row"><button class="small" data-mode="rules">ทบทวนกฎ</button> <button class="small" data-mode="plan">แผนสอน (คุณพ่อ)</button> <button class="small" data-mode="stories">อ่านเรื่อง (ข้อ 6)</button></div>
   <p class="note">สำหรับคุณพ่อคุณแม่: ข้อส่วนใหญ่สร้างใหม่ทุกรอบจากคำในใบงาน จึงไม่ซ้ำเดิม คำที่ออกัสเคยผิด (join, come, cry, study และคำบอกเวลา) จะออกบ่อยกว่าคำอื่น ถ้าตอบผิด ข้อนั้นจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
 </div>
 
@@ -239,6 +240,20 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
   <div class="rule"><b>5.5 was / were (10 นาที)</b><br>I, he, she และคนเดียว ใช้ was ส่วน you, we, they และหลายคน ใช้ were ลองพูดด้วยกัน เช่น "I was happy yesterday." "We were at home."<span class="ex">พักเล่น: ข้อ 5 was / were</span></div>
   <div class="rule"><b>6. หน้า 7-8: ตารางคำกริยา (10 นาที)</b><br>วันนี้ไม่ต้องจำทั้งหมด ให้อ่านออกเสียงตามทีละแถว แล้วชี้ว่ามี 3 กลุ่ม: เปลี่ยนรูป, เหมือนเดิม (cut, put, hit) และเติม -ed<span class="ex">ปิดท้าย: ปุ่ม "เล่นเลย!" สุ่มทุกเรื่อง</span></div>
   <p class="note">ถ้าออกัสตอบผิด ให้ชมที่พยายามก่อน แล้วค่อยบอกคำที่ถูก เกมจะถามข้อที่ผิดซ้ำให้เองท้ายรอบ</p>
+</div>
+
+<div id="en-stories" class="hidden">
+  <div class="top"><button class="small" id="en-home5">หน้าแรก</button></div>
+  <h1>อ่านเรื่องจากใบทบทวน</h1>
+  <p>อ่านด้วยกันก่อนเล่นข้อ 6 แตะที่ตัวอักษรสีฟ้าเพื่อฟังทีละประโยค</p>
+  <h2>There was / There were</h2>
+  <div class="rule">มีของ 1 อย่าง (a / an) ใช้ <b>There was</b> ถ้ามีหลายอย่าง ใช้ <b>There were</b><br>ถ้าไม่มีในรูป ใช้ <b>There wasn't</b> หรือ <b>There weren't</b><span class="ex">There was an elephant in the zoo.</span><span class="ex">There were penguins in the zoo.</span><span class="ex">There wasn't a snake in the zoo.</span><span class="ex">There weren't cats in the park.</span></div>
+  <h2>The Amazing Museum</h2>
+  <div class="rule" id="en-st1"></div>
+  <h2>The rainy day!</h2>
+  <div class="rule" id="en-st2"></div>
+  <h2>New job in Italy</h2>
+  <div class="rule" id="en-st3"></div>
 </div>
 
 <div id="en-rules" class="hidden">
@@ -596,6 +611,54 @@ function genWasQ(){var w=rnd(WS),c=rnd(WC),t=rnd(WPT),W=w[1].charAt(0).toUpperCa
   var o=yes?['Yes, '+P+' '+(PV==='was'?'were':'was')+'.','Yes, '+P+' did.']:['No, '+P+' '+(PV==='was'?'weren':'wasn')+'\'t.','No, '+P+' didn\'t.'];
   return {key:'wa:'+q+yes,ask:'ตอบคำถาม: '+(yes?'ใช่':'ไม่ใช่'),sent:true,say:q,okSay:a,html:esc(q),long:true,opts:[a].concat(o),ans:a,
    hint:(w[0]==='You'?'ถามว่า you ตอบว่า I was / I wasn\'t':'ถามด้วย '+esc(W)+' ตอบด้วย '+esc(PV)),ok:esc(a)};}
+/* ===== Review Essential (ใบทบทวน 4 หน้า) ===== */
+var SCENES={zoo:{th:'ในสวนสัตว์ (รูปข้อ 1)',pic:'🦒 🐘 🦁 🐒 🐧🐧 🧒👧🧒',have:[['an elephant',1,'🐘'],['children',0,'🧒👧'],['penguins',0,'🐧🐧'],['a giraffe',1,'🦒'],['a lion',1,'🦁'],['a monkey',1,'🐒']],
+  not:[['a snake',1,'🐍'],['a tiger',1,'🐯'],['bears',0,'🐻🐻'],['zebras',0,'🦓🦓']],place:'in the zoo'},
+ park:{th:'ในสวนสาธารณะ (รูปข้อ 2)',pic:'🦆🐥🐥🐥 🌷🌸🌼 🐕 🚲 🌳',have:[['ducklings',0,'🐥🐥🐥'],['many flowers',0,'🌷🌸🌼'],['a dog',1,'🐕'],['a bike',1,'🚲'],['a duck',1,'🦆']],
+  not:[['cats',0,'🐈🐈'],['a motorbike',1,'🏍'],['cars',0,'🚗🚗'],['a horse',1,'🐎']],place:'in the park'}};
+var THERE=['There was','There were','There wasn\'t','There weren\'t'];
+function gThere(){var k=Math.random()<0.5?'zoo':'park',sc=SCENES[k],yes=Math.random()<0.6,it=rnd(yes?sc.have:sc.not),one=it[1]===1;
+  var ans=yes?(one?THERE[0]:THERE[1]):(one?THERE[2]:THERE[3]),full=ans+' '+it[0]+' '+sc.place+'.';
+  return {key:'th:'+it[0],ask:'ดูรูป แล้วเลือกคำขึ้นต้นประโยค',sent:true,okSay:full,long:true,
+   html:'<span class="cue">'+esc(sc.th)+'</span><span style="font-size:34px;display:block;line-height:1.3">'+sc.pic+'</span><span class="gap">_____</span> '+esc(it[0]+' '+sc.place)+'.',
+   opts:THERE.slice(),ans:ans,
+   hint:(yes?'ในรูปมี '+it[2]:'ในรูปไม่มี '+it[2])+'<br>'+(one?'มีตัวเดียว (a / an) ใช้ was':'มีหลายตัว (เติม s) ใช้ were')+(yes?'':' และไม่มีในรูป ใช้ n\'t'),ok:esc(full)};}
+var WW=[['You','were','at the hotel last night.','are'],['Ginny','was','a nurse ten years ago.','is'],['My uncle and I','were','at the gym yesterday.','are'],['We','were','at school last Sunday.','are'],['My mother','was','with me last night.','is'],['Jane and Mike','were','my friends.','are']];
+function gWW(){var w=rnd(WW),full=w[0]+' '+w[1]+' '+w[2];
+  return {key:'ww:'+w[0],ask:'เติม was หรือ were (จากใบงานข้อ 2)',sent:true,okSay:full,html:esc(w[0])+' <span class="gap">_____</span> '+esc(w[2]),
+   opts:['was','were',w[3]],ans:w[1],hint:esc(w[0])+(w[1]==='was'?' เป็นคนเดียว ใช้ was':' เป็น you หรือหลายคน ใช้ were'),ok:esc(full)};}
+var MUS=[['Nancy, Marco and Jane','went','on an exciting school trip.','go'],['They','felt','very happy and excited.','feel'],['They','wanted','to discover amazing things.','want'],['Nancy','made','a volcano.','make'],['Marco','played','with magnets.','play'],['Jane','explored','the light and colour zone.','explore'],['They','met','Albert Einstein.','meet'],['Albert Einstein','taught','them about energy and atoms.','teach'],['The children','watched','a fun science show.','watch'],['They','had','a wonderful day at the museum.','have']];
+var MW={go:['goed','goes'],feel:['feeled','feels'],want:['wantted','wants'],make:['maked','makes'],play:['plaied','plays'],explore:['exploreed','explores'],meet:['meeted','meets'],teach:['teached','teaches'],watch:['watchd','watches'],have:['haved','has']};
+function gMus(){var m=rnd(MUS),full=m[0]+' '+m[1]+' '+m[2];
+  return {key:'mu:'+m[3],ask:'เรื่อง The Amazing Museum: เติมกริยาช่อง 2',sent:true,okSay:full,html:esc(m[0])+' <span class="gap">_____</span> '+esc(m[2])+'<span class="cue">('+esc(m[3])+')</span>',
+   opts:[m[1]].concat(MW[m[3]]),ans:m[1],hint:esc(m[3])+' → '+esc(m[1]),ok:esc(full)};}
+var MUSQ=[['Did they go to the science museum?','Yes, they did.',['No, they didn\'t.','Yes, they were.'],'เด็กๆ ไปพิพิธภัณฑ์วิทยาศาสตร์จริง'],
+ ['Did they go on 10th December?','No, they didn\'t.',['Yes, they did.','No, they weren\'t.'],'ไปวันที่ 10 November (พฤศจิกายน) ไม่ใช่ December (ธันวาคม)'],
+ ['Were there many students in the museum?','Yes, there were.',['Yes, there was.','No, they didn\'t.'],'ในรูปมีนักเรียนเยอะ ถามด้วย Were ตอบด้วย were'],
+ ['Did Zara show the science experiments?','Yes, she did.',['No, she didn\'t.','Yes, he did.'],'Zara เป็นไกด์ที่พาดูการทดลอง (Zara เป็นผู้หญิง ใช้ she)'],
+ ['Did Jane explore a volcano?','No, she didn\'t.',['Yes, she did.','No, she wasn\'t.'],'Nancy ทำภูเขาไฟ ส่วน Jane สำรวจโซนแสงและสี'],
+ ['Did they feel sad?','No, they didn\'t.',['Yes, they did.','No, they weren\'t.'],'เด็กๆ รู้สึก happy and excited ไม่ได้เศร้า']];
+var RAIN=[['Alice wore her yellow','raincoat','and boots.'],['The weather was cool and','wet','.'],['She took her lovely pet','rabbit',', Frozen, outside to play.'],['They played in the garden in front of her','house','.'],['They jumped into the puddles and','splashed','water everywhere.'],['They','had','a wonderful time playing together.'],['They played together in the','rain','.']];
+var RAINW=['rabbit','raincoat','wet','rain','had','splashed','house'];
+function gRain(){var r=rnd(RAIN),o=[r[1]],b=shuffle(RAINW),i;for(i=0;i<b.length&&o.length<3;i++)if(b[i]!==r[1])o.push(b[i]);
+  var full=(r[0]+' '+r[1]+(r[2].charAt(0)===','||r[2]==='.'?'':' ')+r[2]);
+  return {key:'ra:'+r[1],ask:'เรื่อง The rainy day: เลือกคำจากกล่องคำ',sent:true,okSay:full,html:esc(r[0])+' <span class="gap">_____</span>'+(r[2]==='.'?'':' ')+esc(r[2]),
+   opts:o,ans:r[1],hint:'อ่านเรื่องอีกครั้ง: '+esc(full),ok:esc(full)};}
+var RTICK=[['a cat',0,'🐈'],['a rabbit',1,'🐇'],['a bird',1,'🐦'],['a raincoat',1,'🧥'],['a snowman',0,'⛄'],['a mushroom',0,'🍄']];
+function gTick(){var t=rnd(RTICK);
+  return {key:'tk:'+t[0],ask:'เรื่อง The rainy day: มีในเรื่องไหม?',html:'<span style="font-size:48px">'+t[2]+'</span><br>'+esc(t[0]),say:t[0],okSay:t[0],
+   btns:[['y','<b>✓ มี</b>อยู่ในเรื่อง'],['n','<b>✗ ไม่มี</b>ไม่อยู่ในเรื่อง']],ans:t[1]?'y':'n',
+   hint:t[1]?esc(t[0])+' มีอยู่ในเรื่องนะ':esc(t[0])+' ไม่มีในเรื่อง (ในเรื่องมี rabbit, bird, raincoat)',ok:esc(t[0])+(t[1]?' อยู่ในเรื่อง':' ไม่อยู่ในเรื่อง')};}
+var VQ=[['Where does Vanda work?','At a bank in Rome, Italy.',['At a school in Thailand.','At a museum in Rome.'],'Vanda ทำงานที่ธนาคาร Intesa Sanpaolo เมืองโรม ประเทศอิตาลี'],
+ ['When did she start working?','On 2 February 2026.',['On 10 November 2025.','On 2 December 2026.'],'วันแรกของงานคือ 2 กุมภาพันธ์ 2026'],
+ ['What time does she finish work?','At 5.00 p.m.',['At 8.30 a.m.','At 10.00 p.m.'],'เริ่มงาน 8.30 a.m. เลิกงาน 5.00 p.m.'],
+ ['What are her responsibilities?','She takes care of bank accounts and helps customers.',['She teaches children.','She cooks food for customers.'],'เธอเป็นพนักงานธนาคาร ดูแลบัญชี ช่วยลูกค้าเปิดบัญชี และให้คำแนะนำเรื่องการออม'],
+ ['Who is her best friend at work?','Malinne.',['Zara.','Alice.'],'เพื่อนสนิทที่ทำงานชื่อ Malinne'],
+ ['Why does Vanda love her job?','She learns many things and meets wonderful people.',['She can sleep at work.','She works only one day.'],'เพราะได้เรียนรู้หลายอย่าง และได้เจอคนดีๆ ทุกวัน']];
+function qaList(list,title,pfx){return function(){var q=rnd(list);
+  return {key:pfx+q[0],ask:title,sent:true,say:q[0],okSay:q[1],html:esc(q[0]),long:true,opts:[q[1]].concat(q[2]),ans:q[1],hint:esc(q[3])+'<br>คำตอบ: '+esc(q[1]),ok:esc(q[1])};};}
+var gMusQ=qaList(MUSQ,'เรื่อง The Amazing Museum: ตอบคำถาม','mq:'),gVanda=qaList(VQ,'เรื่อง New job in Italy: ตอบคำถาม','vq:');
+
 function fromList(list,make){return function(){return make(rnd(list));};}
 function timeQ(){var t=rnd(TIME);return Math.random()<0.6?qTimeEn(t):qTimeTh(t,TIME);}
 function focusPick(){var f=[],l=IRR.concat(REG),i;for(i=0;i<l.length;i++){if(has(FOCUS,l[i][0]))f.push(l[i]);}return qPick(rnd(f));}
@@ -604,16 +667,17 @@ var TOPICS={
  time:[timeQ,timeQ,genTimeFill],
  sent:[genStory,genStory,genOrder,genFix,fromList(SENT,qSent)],
  did:[genDid,genDid,fromList(DID,qDid)],
- was:[genWasPick,genWasFill,genWasFill,genWasNeg,genWasQ,genWasQ]
+ was:[genWasPick,genWasFill,genWasFill,genWasNeg,genWasQ,genWasQ],
+ rev:[gThere,gThere,gWW,gMus,gMusQ,gRain,gTick,gVanda]
 };
 TOPICS.time.push(genTimeGroup,genTimeGroup);
-TOPICS.mix=[].concat(TOPICS.verb,TOPICS.time,TOPICS.sent,TOPICS.did,TOPICS.was);
+TOPICS.mix=[].concat(TOPICS.verb,TOPICS.time,TOPICS.sent,TOPICS.did,TOPICS.was,TOPICS.rev);
 function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q;
   while(out.length<10&&n<200){q=rnd(g)();n++;if(!has(keys,q.key)){keys.push(q.key);out.push(q);}}
   return out;}
 
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
-function show(id){var s=['home','game','end','rules','plan'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function show(id){var s=['home','game','end','rules','plan','stories'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
 function start(m){
   mode=m;var qs=build(m);queue=[];
   for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
@@ -715,9 +779,14 @@ $('home').addEventListener('click',function(e){
   var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='en-home')t=t.parentNode;
   if(!t||t.tagName!=='BUTTON')return;
   var m=t.getAttribute('data-mode');
-  if(m==='rules'||m==='plan')show(m);else if(m)start(m);
+  if(m==='rules'||m==='plan'||m==='stories')show(m);else if(m)start(m);
 },false);
-on('home4',goHome);
+on('home4',goHome);on('home5',goHome);
+var STX=[['st1','On November 10, 2025, Nancy, Marco and Jane went on an exciting school trip to the Science Museum.|They felt very happy and excited because they loved science and wanted to discover amazing things!|Their guide, Zara, showed them many interesting science experiments.|Nancy made a volcano, Marco played with magnets and Jane explored the light and colour zone.|They met Albert Einstein, who taught them about energy and atoms.|The children watched a fun science show and learned many new things.|They had a wonderful day at the museum!'],
+ ['st2','One rainy morning, Alice wore her yellow raincoat and boots because the weather was cool and wet.|She took her lovely pet rabbit, Frozen, outside to play in the garden in front of her house.|They jumped happily into the puddles and splashed water everywhere.|The rain fell softly and little birds hid under the big tree to stay dry.|Alice and Frozen got wet, but they didn\'t feel cold or sad.|They had a wonderful time playing together in the rain.'],
+ ['st3','Vanda started her new job at Intesa Sanpaolo Bank in Rome, Italy.|She worked on first day, 2 February 2026.|She started work at 8.30 a.m. and finished at 5.00 p.m. every day.|She worked as a banker and took care of customers\' bank accounts, deposits and money transfers.|She also checked financial records, helped customers open new accounts and gave advice about saving money.|Her best work friend was Malinne, who always helped her and made her feel happy at work.|Vanda loved her new job because she learned many things and met wonderful people every day.']],si,sj;
+for(si=0;si<STX.length;si++){var sh='',sp=STX[si][1].split('|');for(sj=0;sj<sp.length;sj++)sh+='<span class="ex">'+esc(sp[sj])+'</span>';$(STX[si][0]).innerHTML=sh;}
+on('stories',function(e){var t=e.target;while(t&&t.id!=='en-stories'&&!/\bex\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='en-stories')speak(t.textContent||'');});
 on('rules',function(e){var t=e.target;while(t&&t.id!=='en-rules'&&!/\bex\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='en-rules'){var x=enOnly(t.textContent||'');if(x)speak(x.replace(/→/g,', ').replace(/·/g,'. '));}});on('home1',goHome);on('home2',goHome);on('home3',goHome);
 on('again',function(){start(mode);});
 on('next',next);
@@ -732,14 +801,14 @@ APP.enHome=function(){show('home');};
 (function(){
 /* ===== ประวัติศาสตร์ไทย: บุคคลสำคัญของไทย ===== */
 var P=[
- {id:'mo',era:'รัตนโกสินทร์',story:'เมื่อข้าศึกจากเวียงจันทน์ยกทัพมาตีเมืองโคราช คุณหญิงโมวางแผนอย่างฉลาด พาชาวบ้านทั้งผู้หญิงและผู้ชายลุกขึ้นสู้จนชนะ รัชกาลที่ 3 จึงตั้งให้ท่านเป็น ท้าวสุรนารี วันนี้มีอนุสาวรีย์ย่าโมอยู่หน้าประตูชุมพล เมืองโคราช',g:'local',name:'ท้าวสุรนารี',full:'ท้าวสุรนารี (คุณหญิงโม)',icon:'💪',
+ {id:'mo',era:'รัตนโกสินทร์',story:'เจ้าอนุวงศ์แห่งเวียงจันทน์คิดก่อกบฏ ยกทัพจะมาตีกรุงเทพฯ โดยผ่านเมืองนครราชสีมา (โคราช) คุณหญิงโมวางแผนอย่างฉลาด ให้หญิงสาวเลี้ยงอาหารและเครื่องดื่มทหารลาวจนเมาขาดสติ แล้วพาชาวบ้านลุกขึ้นสู้จนชนะ รัชกาลที่ 3 จึงตั้งให้ท่านเป็น ท้าวสุรนารี วันนี้มีอนุสาวรีย์ย่าโมอยู่หน้าประตูชุมพล เมืองโคราช',g:'local',name:'ท้าวสุรนารี',full:'ท้าวสุรนารี (คุณหญิงโม)',icon:'💪',
   deeds:['เป็นวีรสตรีของเมืองนครราชสีมา','ช่วยชาวเมืองต่อสู้กับข้าศึก','ชาวโคราชเรียกท่านว่า "ย่าโม"'],
-  extra:['มีความกล้าหาญและฉลาด'],tip:'วีรสตรี ย่าโม',
-  clues:['อนุสาวรีย์ของฉันอยู่หน้าประตูชุมพล','ฉันเป็นวีรสตรีของเมืองนครราชสีมา','ชาวโคราชเรียกฉันว่า ย่าโม','ฉันช่วยชาวเมืองต่อสู้กับข้าศึก','ฉันมีอีกชื่อว่า คุณหญิงโม']},
- {id:'su',era:'รัตนโกสินทร์',date2:'26 มิถุนายน วันสุนทรภู่',story:'สุนทรภู่ชอบแต่งกลอนตั้งแต่เด็ก เวลาเดินทางไปที่ไหนก็แต่งกลอนเล่าเรื่องการเดินทาง เรียกว่า นิราศ เรื่องที่ดังที่สุดคือ พระอภัยมณี มีนางเงือก ผีเสื้อสมุทร และพระอภัยมณีเป่าปี่ วันที่ 26 มิถุนายน ซึ่งเป็นวันเกิดของท่าน คือวันสุนทรภู่',g:'local',name:'สุนทรภู่',full:'พระสุนทรโวหาร (สุนทรภู่)',icon:'✒️',
+  extra:['มีความกล้าหาญและฉลาด','เป็นชาวนครราชสีมา (ไม่ใช่นครศรีธรรมราช)'],tip:'วีรสตรี ย่าโม',
+  clues:['ฉันวางแผนให้หญิงสาวเลี้ยงอาหาร จนทหารลาวเมา','อนุสาวรีย์ของฉันอยู่หน้าประตูชุมพล','ฉันเป็นวีรสตรีของเมืองนครราชสีมา','ชาวโคราชเรียกฉันว่า ย่าโม','ฉันช่วยชาวเมืองต่อสู้กับข้าศึก','ฉันมีอีกชื่อว่า คุณหญิงโม']},
+ {id:'su',era:'รัตนโกสินทร์',date2:'26 มิถุนายน วันสุนทรภู่',story:'สุนทรภู่เข้าเรียนครั้งแรกที่วัดชีปะขาว และชอบแต่งกลอนตั้งแต่เด็ก นิราศเรื่องแรกของท่านคือ นิราศเมืองแกลง เวลาเดินทางไปที่ไหนก็แต่งกลอนเล่าเรื่องการเดินทาง เรียกว่า นิราศ เรื่องที่ดังที่สุดคือ พระอภัยมณี มีนางเงือก ผีเสื้อสมุทร และพระอภัยมณีเป่าปี่ วันที่ 26 มิถุนายน ซึ่งเป็นวันเกิดของท่าน คือวันสุนทรภู่',g:'local',name:'สุนทรภู่',full:'พระสุนทรโวหาร (สุนทรภู่)',icon:'✒️',
   deeds:['เป็นกวีเอกของไทย','แต่งกลอนได้เก่งมาก','แต่งนิทานเรื่องพระอภัยมณี','ได้รับยกย่องจาก UNESCO ให้เป็นกวีเอกของโลก'],
-  extra:[],tip:'กวี แต่งกลอน',
-  clues:['ฉันเป็นบุคคลสำคัญของจังหวัดระยอง','ฉันเป็นกวีเอกของไทย','ฉันแต่งกลอนได้เก่งมาก','ฉันแต่งเรื่องพระอภัยมณี','UNESCO ยกย่องให้ฉันเป็นกวีเอกของโลก']},
+  extra:['เกิดวันที่ 26 มิถุนายน','เข้าเรียนครั้งแรกที่วัดชีปะขาว','นิราศเรื่องแรกคือ นิราศเมืองแกลง','UNESCO ยกย่องเป็นบุคคลสำคัญด้านวรรณกรรม'],tip:'กวี แต่งกลอน',
+  clues:['ฉันเข้าเรียนครั้งแรกที่วัดชีปะขาว','นิราศเรื่องแรกของฉันคือ นิราศเมืองแกลง','ฉันเป็นบุคคลสำคัญของจังหวัดระยอง','ฉันเป็นกวีเอกของไทย','ฉันแต่งกลอนได้เก่งมาก','ฉันแต่งเรื่องพระอภัยมณี','UNESCO ยกย่องให้ฉันเป็นกวีเอกของโลก']},
  {id:'ram',era:'สุโขทัย',story:'พ่อขุนรามคำแหงคิดตัวอักษรไทยขึ้นมา แล้วจารึกเรื่องราวไว้บนแผ่นหิน เรียกว่า ศิลาจารึก มีคำว่า ในน้ำมีปลา ในนามีข้าว ท่านยังแขวนกระดิ่งไว้หน้าประตูวัง ใครเดือดร้อนก็มาสั่นกระดิ่งได้ ท่านจะออกมาช่วย',why:'เพื่อระลึกถึงพ่อขุนรามคำแหง ผู้ให้กำเนิดอักษรไทย',g:'nat',name:'พ่อขุนรามคำแหง',full:'พ่อขุนรามคำแหงมหาราช',icon:'ก',
   deeds:['ปกครองกรุงสุโขทัย','ทรงประดิษฐ์อักษรไทย'],extra:['เป็นผู้ให้กำเนิดอักษรไทย'],tip:'ประดิษฐ์อักษรไทย',
   date:'17 มกราคม',m:1,d:17,day:'วันพ่อขุนรามคำแหงมหาราช',
@@ -756,12 +825,12 @@ var P=[
   deeds:['ทรงสถาปนากรุงรัตนโกสินทร์','ทรงตรากฎหมายตราสามดวง'],extra:['ทำสงครามชนะพม่า'],tip:'สถาปนากรุงรัตนโกสินทร์',
   date:'6 เมษายน',m:4,d:6,day:'วันจักรี',
   clues:['ฉันสถาปนากรุงรัตนโกสินทร์','ฉันตรากฎหมายตราสามดวง','วันจักรีเป็นวันของฉัน']},
- {id:'r5',era:'รัตนโกสินทร์',story:'รัชกาลที่ 5 ทรงทำให้ไม่มีทาสอีกต่อไป ทุกคนเป็นอิสระ ทรงนำรถไฟ ไฟฟ้า น้ำประปา และโทรเลขมาให้คนไทยใช้ ประชาชนรักท่านมาก จึงเรียกท่านว่า พระปิยมหาราช แปลว่า กษัตริย์ที่เป็นที่รักยิ่ง',why:'เพราะเป็นวันที่รัชกาลที่ 5 สวรรคต (เสียชีวิต) ประชาชนจึงระลึกถึงพระองค์',g:'nat',name:'รัชกาลที่ 5',full:'พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (รัชกาลที่ 5)',icon:'🚂',
-  deeds:['ทรงเลิกทาส','ทรงพัฒนาประเทศให้ทันสมัย','ทำให้มีน้ำประปาและไฟฟ้า','ทรงพัฒนารถไฟและโทรเลข'],extra:[],tip:'เลิกทาส พัฒนาประเทศ',
+ {id:'r5',era:'รัตนโกสินทร์',story:'รัชกาลที่ 5 ทรงทำให้ไม่มีทาสอีกต่อไป ทุกคนเป็นอิสระ ทรงนำรถไฟ ไฟฟ้า น้ำประปา โทรศัพท์ และโทรเลขมาให้คนไทยใช้ ประชาชนรักท่านมาก จึงเรียกท่านว่า พระปิยมหาราช แปลว่า กษัตริย์ที่เป็นที่รักยิ่ง',why:'เพราะเป็นวันที่รัชกาลที่ 5 สวรรคต (เสียชีวิต) ประชาชนจึงระลึกถึงพระองค์',g:'nat',name:'รัชกาลที่ 5',full:'พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (รัชกาลที่ 5)',icon:'🚂',
+  deeds:['ทรงเลิกทาส','ทรงพัฒนาประเทศให้ทันสมัย','ทำให้มีน้ำประปาและไฟฟ้า','ทรงพัฒนารถไฟและโทรเลข'],extra:['มีโทรศัพท์ใช้ครั้งแรกในสมัยนี้'],tip:'เลิกทาส พัฒนาประเทศ',
   date:'23 ตุลาคม',m:10,d:23,day:'วันปิยมหาราช',
   clues:['ฉันเลิกทาส','ฉันทำให้คนไทยมีรถไฟ น้ำประปา และไฟฟ้า','วันปิยมหาราชเป็นวันของฉัน']},
- {id:'r9',era:'รัตนโกสินทร์',story:'รัชกาลที่ 9 เสด็จไปเยี่ยมประชาชนทั่วประเทศ ทรงคิดโครงการฝนหลวง ทำฝนให้ตกช่วยชาวนา และโครงการแก้มลิง เก็บน้ำไว้ไม่ให้ท่วม เหมือนลิงเก็บกล้วยไว้ในแก้ม ทรงสอนให้ใช้ชีวิตแบบพอเพียง',why:'เพราะเป็นวันเกิดของรัชกาลที่ 9 และท่านดูแลดินให้ดี โลกจึงให้เป็นวันดินโลกด้วย',g:'nat',name:'รัชกาลที่ 9',full:'พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดช (รัชกาลที่ 9)',icon:'☔',
-  deeds:['ทรงมีพระราชดำริเรื่องเศรษฐกิจพอเพียง','มีโครงการฝนหลวง','มีโครงการแก้มลิง'],extra:['ทรงช่วยเหลือประชาชน'],tip:'เศรษฐกิจพอเพียง',
+ {id:'r9',era:'รัตนโกสินทร์',story:'รัชกาลที่ 9 เสด็จไปเยี่ยมประชาชนทั่วประเทศ ทรงคิดโครงการฝนหลวง ทำฝนให้ตกช่วยชาวนา และโครงการแก้มลิง เก็บน้ำไว้ไม่ให้ท่วม เหมือนลิงเก็บกล้วยไว้ในแก้ม ทรงสอนให้ใช้ชีวิตแบบพอเพียง มี 3 ห่วง คือ พอประมาณ มีเหตุผล และมีภูมิคุ้มกัน และพระราชทานเกษตรทฤษฎีใหม่ให้ชาวนา',why:'เพราะเป็นวันเกิดของรัชกาลที่ 9 และท่านดูแลดินให้ดี โลกจึงให้เป็นวันดินโลกด้วย',g:'nat',name:'รัชกาลที่ 9',full:'พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดช (รัชกาลที่ 9)',icon:'☔',
+  deeds:['ทรงมีพระราชดำริเรื่องเศรษฐกิจพอเพียง','มีโครงการฝนหลวง','มีโครงการแก้มลิง','พระราชทานเกษตรทฤษฎีใหม่'],extra:['ทรงช่วยเหลือประชาชน','เศรษฐกิจพอเพียง 3 ห่วง: พอประมาณ, มีเหตุผล, มีภูมิคุ้มกัน'],tip:'เศรษฐกิจพอเพียง',
   date:'5 ธันวาคม',m:12,d:5,day:'วันพ่อแห่งชาติ และวันดินโลก',
   clues:['ฉันสอนเรื่องเศรษฐกิจพอเพียง','ฉันมีโครงการฝนหลวงและแก้มลิง','วันพ่อแห่งชาติเป็นวันของฉัน']}
 ];
@@ -783,6 +852,8 @@ var FILLS=[
  ['รัชกาลที่ 9 ทรงสอนเรื่องเศรษฐกิจ','พอเพียง',['ร่ำรวย','ทันสมัย'],'nat'],
  ['รัชกาลที่ 9 มีโครงการฝนหลวง และโครงการ','แก้มลิง',['ยุทธหัตถี','ตราสามดวง'],'nat'],
  ['วันที่ 5 ธันวาคม เป็นวันพ่อแห่งชาติ และวัน ... โลก','ดิน',['น้ำ','ป่า'],'day'],
+ ['หลักเศรษฐกิจพอเพียง คือ พอประมาณ, มีเหตุผล และ มี...','ภูมิคุ้มกัน',['เงินเยอะ','ของเล่น'],'nat'],
+ ['หลักเศรษฐกิจพอเพียง คือ พอ..., มีเหตุผล และ มีภูมิคุ้มกัน','ประมาณ',['ใจ','ดี'],'nat'],
  ['วันที่ 18 มกราคม เป็นวันกองทัพ','ไทย',['เรือ','อากาศ'],'day'],
  ['วันที่ 26 มิถุนายน เป็นวัน','สุนทรภู่',['ย่าโม','จักรี'],'local'],
  ['ท้าวสุรนารี มีอนุสาวรีย์อยู่ที่เมือง','โคราช',['เชียงใหม่','ภูเก็ต'],'local'],
@@ -831,6 +902,12 @@ var QB=[
  ['ทำไมจึงเรียกว่า "แก้มลิง"?','เหมือนลิงเก็บกล้วยไว้ในแก้ม',['เพราะมีลิงอยู่เยอะ','เพราะลิงช่วยขุด'],'nat'],
  ['เศรษฐกิจพอเพียง สอนให้ทำอย่างไร?','ใช้ของพอดี รู้จักเก็บออม',['ซื้อของให้มากที่สุด','ใช้เงินให้หมดทุกวัน'],'nat'],
  ['เศรษฐกิจพอเพียง เป็นพระราชดำริของรัชกาลใด?','รัชกาลที่ 9',['รัชกาลที่ 1','รัชกาลที่ 5'],'nat'],
+ ['หลักเศรษฐกิจพอเพียง มีกี่ห่วง?','3 ห่วง',['2 ห่วง','5 ห่วง'],'nat'],
+ ['ข้อไหนเป็นห่วงหนึ่งของเศรษฐกิจพอเพียง?','มีภูมิคุ้มกัน',['ใช้เงินให้หมด','ซื้อของเยอะ ๆ'],'nat'],
+ ['สุนทรภู่ เข้าเรียนที่แรกที่ไหน?','วัดชีปะขาว',['วัดพระแก้ว','วัดอรุณ'],'local'],
+ ['นิราศเรื่องแรกของสุนทรภู่ คือเรื่องอะไร?','นิราศเมืองแกลง',['นิราศภูเขาทอง','พระอภัยมณี'],'local'],
+ ['ใครคิดก่อกบฏ ยกทัพผ่านเมืองนครราชสีมา?','เจ้าอนุวงศ์',['พระนเรศวร','สุนทรภู่'],'local'],
+ ['ข้อไหนเกิดในสมัยรัชกาลที่ 5 เหมือนกันทุกอย่าง?','น้ำประปา ไฟฟ้า โทรศัพท์ โทรเลข',['ฝนหลวง แก้มลิง','ศิลาจารึก อักษรไทย'],'nat'],
  ['สมัยไหนเก่าที่สุด?','สุโขทัย',['รัตนโกสินทร์','ธนบุรี'],'nat'],
  ['ตอนนี้ เราอยู่ในสมัยไหน?','รัตนโกสินทร์',['สุโขทัย','อยุธยา'],'nat'],
  ['เดือนมกราคม มีวันสำคัญในโปสเตอร์กี่วัน?','2 วัน',['1 วัน','3 วัน'],'day'],
@@ -884,6 +961,42 @@ function gSheet(){var q=rnd(SHEET),o=[],c=shuffle(SBANK),i;
   var bh='<span class="wbank">';for(i=0;i<SBANK.length;i++)bh+='<i>'+esc(SBANK[i])+'</i>';bh+='</span>';
   return {key:'sh'+q[0],ask:'ใบงาน: เลือกคำจากคลังคำมาตอบ',html:esc(q[0])+' <span class="gap">____</span>'+bh,sent:true,say:q[0],opts:[q[1]].concat(o),ans:q[1],long:true,
     ok:esc(q[0])+' → <b>'+esc(q[1])+'</b>',okSay:q[0]+' '+q[1],hint:'ลองดูคำในคลังคำอีกครั้งนะ'};}
+var SHEETS2=[
+ {bank:['ระยอง','นครราชสีมา','วัดชีปะขาว','ท้าวสุรนารี'],items:[
+  ['ท้าวสุรนารี เป็นบุคคลสำคัญ จังหวัด','นครราชสีมา',['ระยอง','วัดชีปะขาว']],
+  ['สุนทรภู่ เป็นบุคคลสำคัญ จังหวัด','ระยอง',['นครราชสีมา','วัดชีปะขาว']],
+  ['สุนทรภู่เข้าเรียนที่แรกคือที่ใด','วัดชีปะขาว',['ระยอง','นครราชสีมา']],
+  ['ผู้ที่มีความกล้าหาญในการปกป้องบ้านเมืองคือใคร','ท้าวสุรนารี',['วัดชีปะขาว','ระยอง']]]},
+ {bank:['รัชกาลที่ 5','วันปิยมหาราช','วันกองทัพไทย','วันดินโลก','รัชกาลที่ 9','ประดิษฐ์อักษรไทย','ประกาศเลิกทาส','หลักศิลาจารึก','เศรษฐกิจพอเพียง'],items:[
+  ['พ่อขุนรามคำแหงมหาราชมีพระราชกรณียกิจที่สำคัญคืออะไร','ประดิษฐ์อักษรไทย',['ประกาศเลิกทาส','เศรษฐกิจพอเพียง']],
+  ['การใช้น้ำประปา ไฟฟ้า โทรศัพท์ โทรเลข เกิดในสมัยใด','รัชกาลที่ 5',['รัชกาลที่ 9','วันปิยมหาราช']],
+  ['วันที่ 23 ตุลาคม คือวันสำคัญวันใด','วันปิยมหาราช',['วันกองทัพไทย','วันดินโลก']],
+  ['หลักฐานใดแสดงให้เห็นถึงต้นกำเนิดของอักษรไทย','หลักศิลาจารึก',['ประกาศเลิกทาส','เศรษฐกิจพอเพียง']],
+  ['พระราชกรณียกิจที่สำคัญของรัชกาลที่ 5 คืออะไร','ประกาศเลิกทาส',['ประดิษฐ์อักษรไทย','เศรษฐกิจพอเพียง']],
+  ['ใครพระราชทานแนวทางดำรงชีพแบบ "เกษตรทฤษฎีใหม่"','รัชกาลที่ 9',['รัชกาลที่ 5','วันดินโลก']],
+  ['พระนเรศวรทำสงครามยุทธหัตถี ตรงกับวันสำคัญวันใด','วันกองทัพไทย',['วันปิยมหาราช','วันดินโลก']],
+  ['วันที่ 5 ธันวาคม มีความสำคัญอย่างไร','วันดินโลก',['วันกองทัพไทย','วันปิยมหาราช']],
+  ['รัชกาลที่ 9 มีพระราชดำริในเรื่องใด','เศรษฐกิจพอเพียง',['ประดิษฐ์อักษรไทย','ประกาศเลิกทาส']]]}
+];
+function gSheet2(){var st=rnd(SHEETS2),q=rnd(st.items),i;
+  var bh='<span class="wbank">';for(i=0;i<st.bank.length;i++)bh+='<i>'+esc(st.bank[i])+'</i>';bh+='</span>';
+  return {key:'s2'+q[0],ask:'ใบงาน: เลือกคำจากคลังคำมาตอบ',html:esc(q[0])+' <span class="gap">____</span>'+bh,sent:true,say:q[0],opts:[q[1]].concat(q[2]),ans:q[1],long:true,
+    ok:esc(q[0])+' → <b>'+esc(q[1])+'</b>',okSay:q[0]+' '+q[1],hint:'ลองดูคำในคลังคำอีกครั้งนะ'};}
+var TFB2=[
+ ['การเรียนรู้ประวัติของบุคคลสำคัญในท้องถิ่น ช่วยให้เราระลึกถึงคุณความดีของท่าน',1,'ถูกต้อง เรียนแล้วจะได้ระลึกถึงความดีของท่าน','local'],
+ ['ท้าวสุรนารี เดิมชื่อ "โม" เป็นชาวนครศรีธรรมราช',0,'ท้าวสุรนารีเป็นชาวนครราชสีมา (โคราช) ไม่ใช่นครศรีธรรมราช','local'],
+ ['เจ้าอนุวงศ์คิดก่อกบฏ ยกทัพจะมาตีกรุงเทพฯ โดยผ่านทางนครราชสีมา',1,'ถูกต้อง เจ้าอนุวงศ์ยกทัพผ่านเมืองโคราช','local'],
+ ['คุณหญิงโมวางแผนให้หญิงสาวเลี้ยงอาหารและเครื่องดื่ม จนทหารลาวเมาขาดสติ',1,'ถูกต้อง นี่คือแผนที่ฉลาดของคุณหญิงโม','local'],
+ ['สุนทรภู่ เกิดวันที่ 26 มิถุนายน',1,'ถูกต้อง 26 มิถุนายน คือวันสุนทรภู่','local'],
+ ['สุนทรภู่ มีความสามารถด้านการแต่งบทกลอน',1,'ถูกต้อง สุนทรภู่แต่งกลอนเก่งมาก','local'],
+ ['สุนทรภู่แต่งนิราศเมืองแกลง เป็นนิราศเรื่องแรก',1,'ถูกต้อง นิราศเมืองแกลงเป็นนิราศเรื่องแรกของสุนทรภู่','local'],
+ ['ผลงานที่สร้างชื่อเสียงให้สุนทรภู่ คือเรื่องพระอภัยมณี',1,'ถูกต้อง พระอภัยมณีทำให้สุนทรภู่มีชื่อเสียง','local'],
+ ['องค์การยูเนสโกยกย่องสุนทรภู่เป็นบุคคลสำคัญด้านวรรณกรรม',1,'ถูกต้อง ยูเนสโกยกย่องสุนทรภู่ด้านวรรณกรรม','local'],
+ ['สุนทรภู่ เกิดวันที่ 5 ธันวาคม',0,'สุนทรภู่เกิดวันที่ 26 มิถุนายน','local'],
+ ['สุนทรภู่ เข้าเรียนที่แรกที่วัดพระแก้ว',0,'สุนทรภู่เข้าเรียนที่แรกที่วัดชีปะขาว','local']
+];
+function gTF2(){var b=rnd(TFB2);
+  return {key:'t2'+b[0],ask:'ใบงาน: ข้อนี้ถูก (✓) หรือผิด (✗)?',html:esc(b[0]),sent:true,say:b[0]+' ถูกหรือผิด',tf:true,ans:b[1]?'ถูก':'ผิด',ok:esc(b[2]),okSay:b[2],hint:'ลองอ่านประโยคอีกครั้งนะ'};}
 function inGrp(l,grp){var o=[],i;for(i=0;i<l.length;i++)if(!grp||l[i][3]===grp)o.push(l[i]);return o;}
 function gBank(grp){var b=rnd(inGrp(QB,grp));
   return {key:'qb'+b[0],ask:'เลือกคำตอบที่ถูก',html:esc(b[0]),sent:true,say:b[0],opts:[b[1]].concat(b[2]),ans:b[1],long:true,ok:esc(b[1]),okSay:b[1],hint:'ลองคิดอีกนิดนะ ดูในสรุปบทเรียนก็ได้'};}
@@ -985,11 +1098,11 @@ function gStory(pool){var p=rnd(pool),o=others(p,P,2),st=hideNames(p.story);
 function L(){return local();}
 function lk(f,a){return function(){return f(a);};}
 var TOPICS={
- local:[gSheet,gSheet,bk('local'),bk('local'),bk('local'),bk('local'),tb('local'),tb('local'),lk(gStory,L()),lk(gDeedWho,L()),lk(gWhoAmI,L()),lk(gTF,L()),lk(gWhoDeed,L()),lk(gFill,'local'),lk(gFill,'local'),gWorkType,gWorkType,gWorkPick],
- nat:[gSheet,bk('nat'),bk('nat'),bk('nat'),bk('nat'),bk('nat'),tb('nat'),tb('nat'),lk(gDeedWho,nat()),lk(gDeedWho,nat()),lk(gWhoDeed,nat()),lk(gTF,nat()),lk(gTF,nat()),lk(gWhoAmI,nat()),lk(gWhoAmI,nat()),lk(gFill,'nat'),lk(gFill,'nat'),lk(gFill,'nat'),function(){return gMatch('deed',nat());},gEra,gEra,gEraOrder,lk(gStory,nat())],
+ local:[gSheet,gSheet,gSheet2,gTF2,gTF2,bk('local'),bk('local'),bk('local'),bk('local'),tb('local'),tb('local'),lk(gStory,L()),lk(gDeedWho,L()),lk(gWhoAmI,L()),lk(gTF,L()),lk(gWhoDeed,L()),lk(gFill,'local'),lk(gFill,'local'),gWorkType,gWorkType,gWorkPick],
+ nat:[gSheet,gSheet2,gSheet2,bk('nat'),bk('nat'),bk('nat'),bk('nat'),bk('nat'),tb('nat'),tb('nat'),lk(gDeedWho,nat()),lk(gDeedWho,nat()),lk(gWhoDeed,nat()),lk(gTF,nat()),lk(gTF,nat()),lk(gWhoAmI,nat()),lk(gWhoAmI,nat()),lk(gFill,'nat'),lk(gFill,'nat'),lk(gFill,'nat'),function(){return gMatch('deed',nat());},gEra,gEra,gEraOrder,lk(gStory,nat())],
  day:[bk('day'),bk('day'),bk('day'),tb('day'),tb('day'),gWhy,gWhy,gDateWho,gDateWho,gDayDate,gDayDate,gDateDay,lk(gFill,'day'),function(){return gMatch('date',nat());}]
 };
-TOPICS.sheet=[gSheet,gSheet,gSheet,gSheet,bk(),tb()];
+TOPICS.sheet=[gSheet,gSheet,gSheet2,gSheet2,gSheet2,gTF2,gTF2,gTF2];
 TOPICS.mix=[].concat(TOPICS.local,TOPICS.nat,TOPICS.day,[function(){return gMatch('deed',P);}]);
 function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
   while(out.length<20&&n<600){var f=rnd(g);q=f();n++;
