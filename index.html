@@ -179,20 +179,94 @@ button.busy{opacity:.45}
 .gbtn{background:#1f9d55;color:#fff;margin-top:8px}
 .gpick button{margin:0 8px 8px 0}
 .xbox input{display:block;width:160px;font-size:24px;letter-spacing:6px;text-align:center;border:2px solid #2b2160;border-radius:12px;padding:6px;margin:8px 0;-webkit-appearance:none}
+
+/* ===== หน้าแรกแบบใหม่ (สีสด ปุ่มใหญ่ มีแอนิเมชันเบา ๆ) ===== */
+@-webkit-keyframes hop{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-10px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@-webkit-keyframes wig{0%,100%{-webkit-transform:rotate(0)}25%{-webkit-transform:rotate(-8deg)}75%{-webkit-transform:rotate(8deg)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@-webkit-keyframes pop{0%{opacity:0;-webkit-transform:scale(.7)}70%{opacity:1;-webkit-transform:scale(1.05)}100%{opacity:1;-webkit-transform:scale(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@-webkit-keyframes drift{0%{-webkit-transform:translateX(-20px)}100%{-webkit-transform:translateX(30px)}}
+@keyframes drift{0%{transform:translateX(-20px)}100%{transform:translateX(30px)}}
+@-webkit-keyframes twk{0%,100%{opacity:.3;-webkit-transform:scale(.7)}50%{opacity:1;-webkit-transform:scale(1.15)}}
+@keyframes twk{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@-webkit-keyframes pulse{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.03)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+body.onhome{background:#ffd84d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M20 10l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' fill='%23ffffff' opacity='.35'/%3E%3Ccircle cx='62' cy='58' r='5' fill='%23ffffff' opacity='.3'/%3E%3C/svg%3E")}
+.hero{position:relative;overflow:hidden;background:#7fd3ff;background-image:-webkit-linear-gradient(top,#5ec4ff,#bdeaff);background-image:linear-gradient(to bottom,#5ec4ff,#bdeaff);border:3px solid #2b2160;border-radius:28px;-webkit-box-shadow:0 6px 0 #2b2160;box-shadow:0 6px 0 #2b2160;padding:14px 12px 6px;margin:0 0 16px;text-align:center}
+.hero .grass{position:absolute;left:0;right:0;bottom:0;height:34px;background:#7ad35a;border-top:3px solid #2b2160;border-radius:50% 50% 0 0/30px 30px 0 0}
+.hero .cl{position:absolute;font-size:38px;opacity:.95;-webkit-animation:drift 7s ease-in-out infinite alternate;animation:drift 7s ease-in-out infinite alternate}
+.hero .c1{top:6px;left:6%}.hero .c2{top:44px;right:6%;font-size:30px;-webkit-animation-duration:9s;animation-duration:9s}
+.hero .tw{position:absolute;font-size:20px;-webkit-animation:twk 2.2s ease-in-out infinite;animation:twk 2.2s ease-in-out infinite}
+.hero .t1{top:12px;right:30%}.hero .t2{top:70px;left:8%;-webkit-animation-delay:.7s;animation-delay:.7s}.hero .t3{top:100px;right:10%;-webkit-animation-delay:1.4s;animation-delay:1.4s}
+.heroin{position:relative;overflow:hidden;z-index:1}
+.hero .pupbox{float:left;width:118px;margin:22px 4px 0 0;-webkit-animation:hop 1.8s ease-in-out infinite;animation:hop 1.8s ease-in-out infinite;cursor:pointer}
+.hero .pupbox.wig{-webkit-animation:wig .5s ease-in-out 2;animation:wig .5s ease-in-out 2}
+.bubble{position:relative;overflow:hidden;background:#fff;border:3px solid #2b2160;border-radius:22px;padding:10px 12px;margin-top:14px;text-align:left;font-size:17px;line-height:1.35}
+.bubble b{display:block;font-size:20px;color:#ff4f7b;line-height:1.2;margin-bottom:2px}
+.hero h1.title{position:relative;z-index:1;margin:8px 0 16px;font-size:34px;color:#fff;text-shadow:0 3px 0 #2b2160,2px 0 0 #2b2160,-2px 0 0 #2b2160,0 -2px 0 #2b2160}
+.hero h1.title span{color:#ffd84d}
+.chips{overflow:hidden;margin:0 0 6px}
+.chips .chip{float:left;width:48%;min-height:70px;padding:6px 8px;text-align:center;font-size:28px;font-weight:bold;line-height:1.15;border-radius:22px}
+.chips .chip+.chip{float:right}
+.chips .chip b{font-size:32px}
+.chips .chip small{display:block;font-size:14px;font-weight:normal}
+.chip.cs{background:#fff3b0}.chip.cg{background:#c9f7d4}
+.chip .spin{display:inline-block;-webkit-animation:twk 2.5s ease-in-out infinite;animation:twk 2.5s ease-in-out infinite}
+p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
+.tiles4{overflow:hidden}
+.tiles4 .subj{float:left;clear:none;width:48%;margin:0 4% 16px 0;min-height:186px;padding:12px 6px 10px;text-align:center;color:#fff;font-size:22px;line-height:1.2;border-radius:26px;-webkit-box-shadow:0 7px 0 #2b2160;box-shadow:0 7px 0 #2b2160;-webkit-animation:pop .45s ease-out both;animation:pop .45s ease-out both}
+.tiles4 .subj:nth-child(2n){margin-right:0;float:right}.tiles4 .subj:nth-child(2n+1){clear:left}
+.tiles4 .subj:nth-child(2){-webkit-animation-delay:.08s;animation-delay:.08s}.tiles4 .subj:nth-child(3){-webkit-animation-delay:.16s;animation-delay:.16s}.tiles4 .subj:nth-child(4){-webkit-animation-delay:.24s;animation-delay:.24s}.tiles4 .subj:nth-child(n+5){-webkit-animation-delay:.32s;animation-delay:.32s}
+.tiles4 .subj .em{float:none;display:block;width:76px;height:76px;line-height:76px;margin:0 auto 8px;font-size:46px;background:#fff;border:3px solid #2b2160;border-radius:38px}
+.tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
+.tiles4 .subj small{display:none}
+.tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}
+.tiles4 .subj:nth-child(5n+5){background:#a66bff}
+button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
+h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
+#app-home .bank{background:#fff8d9;border-radius:26px}
+#app-home .bank .tot{font-size:24px;text-align:center}
+#app-home .bank .tot b{font-size:40px}
+#app-home .bank .bar{height:22px;border-radius:12px}
+#app-home .bank .bar i{background:#ffb800;background-image:-webkit-linear-gradient(left,#ffd84d,#ff9f1c);background-image:linear-gradient(to right,#ffd84d,#ff9f1c)}
+#app-home .stk{text-align:center;background:#fff;border-radius:16px;padding:4px;margin:6px 0 2px}
+#app-home .gbox{background:#dff9e6;border:3px solid #2b2160;border-radius:20px;padding:10px 12px;margin-top:12px}
+#app-home .gbox .gt{font-size:22px;color:#1f9d55}
+#app-home .gbtn{font-size:20px;min-height:52px;padding:8px 18px;display:block;width:100%}
+#app-home .sbtn{border-style:dashed;background:#fffdf5;-webkit-box-shadow:0 4px 0 #2b2160;box-shadow:0 4px 0 #2b2160}
+#app-home .sbtn .em2:after{content:" 🔒";font-size:14px}
+/* เมนูในแต่ละวิชา: ปุ่มสีสลับ */
+.mode.big{background:#ff4f7b;-webkit-animation:pulse 1.6s ease-in-out infinite;animation:pulse 1.6s ease-in-out infinite}
+.mode.big:active{-webkit-animation:none;animation:none}
+.mode{border-left-width:12px}
+.mode:nth-of-type(5n+2){border-left-color:#4a8cff}.mode:nth-of-type(5n+3){border-left-color:#ff9f1c}.mode:nth-of-type(5n+4){border-left-color:#1fb36b}.mode:nth-of-type(5n+5){border-left-color:#a66bff}.mode:nth-of-type(5n+6){border-left-color:#ff5d5d}
+.mode.big,.mode.lmode{border-left-width:3px;border-left-color:#2b2160}
+@media (prefers-reduced-motion:reduce){*{-webkit-animation:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="onhome">
 <div class="main">
 
 <div id="app-home">
-  <div class="pupbox" id="app-pup"></div>
-  <h1>ห้องเรียนของออกัส</h1>
-  <p>สวัสดี ออกัส! วันนี้อยากเรียนวิชาอะไรดี เลือกได้เลย</p>
-  <div class="bank" id="bank"></div>
+  <div class="hero">
+    <span class="cl c1">☁️</span><span class="cl c2">☁️</span><span class="tw t1">✨</span><span class="tw t2">⭐</span><span class="tw t3">✨</span>
+    <div class="heroin"><div class="pupbox" id="app-pup"></div><div class="bubble"><b id="hello">สวัสดี ออกัส!</b><span id="hello2">วันนี้อยากเรียนวิชาอะไรดี</span></div></div>
+    <h1 class="title">ห้องเรียน<span>ของออกัส</span></h1>
+    <div class="grass"></div>
+  </div>
+  <div class="chips"><button class="chip cs" data-go="bank"><span class="spin">⭐</span> <b id="chip-st">0</b><small>ดาวสะสม</small></button><button class="chip cg" data-go="bank">🎮 <b id="chip-gm">0</b><small>นาทีเล่นเกม</small></button></div>
+  <p class="pick">👇 วันนี้เรียนอะไรดี แตะเลย!</p>
+  <div class="tiles4">
   <button class="subj en" data-subj="subj-en"><span class="em">🔤</span><span class="tx">ภาษาอังกฤษ<small>Past Simple: กริยาช่อง 2, did, was / were</small></span></button>
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
   <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
   <button class="subj mt" data-subj="subj-mt"><span class="em">➗</span><span class="tx">Math คณิตศาสตร์<small>บวก ลบ โจทย์ปัญหา, เศษส่วน, รูปเรขาคณิต, แบบรูป</small></span></button>
+  </div>
+  <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
+  <div class="bank" id="bank"></div>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
   <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
 </div>
@@ -480,7 +554,7 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'#ffd84d','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
@@ -2459,9 +2533,36 @@ APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before
   else if(after<STK.length)h+='<small>อีก '+(STEP-(T%STEP))+' ดาว ได้สติกเกอร์ใหม่</small>';
   h+='<small>🎮 เก็บเวลาเล่นเกมได้แล้ว '+(Math.floor(S.a/RATE)*MINS)+' นาที</small>';
   return h+'</span>';};
-APP._stars={load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
+APP._stars={RATE:RATE,MINS:MINS,load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
 var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home'){open='';msg='';pick=0;render();}};
 render();
+})();
+</script>
+<script>
+(function(){
+/* ===== หน้าแรก: คำทักทาย, ชิปดาว/เวลาเกม, ดาวแต่ละวิชา, แตะโบโบ้ ===== */
+var CHEER=['ออกัสเก่งมาก! วันนี้เก็บดาวกันเถอะ','ตอบช้า ๆ คิดก่อนกด ได้ดาวเยอะแน่นอน','โบโบ้เชียร์ออกัสอยู่นะ สู้ ๆ!','ทำผิดไม่เป็นไร ลองใหม่ได้เสมอ','อีกนิดเดียวได้สติกเกอร์ใหม่แล้วมั้ง?','วันนี้ลองวิชาที่ยังไม่ค่อยได้เล่นดูไหม?'],ci=0;
+function greet(){var h=new Date().getHours(),g=new Date().getDay(),a=h<12?'อรุณสวัสดิ์ ออกัส! ☀️':h<17?'สวัสดีตอนบ่าย ออกัส! 🌤️':'สวัสดีตอนเย็น ออกัส! 🌙',b;
+  var st=APP._stars,o=st.load(),dn=o.d&&o.dn&&o.d===(new Date().getFullYear()+'-'+(new Date().getMonth()+1)+'-'+new Date().getDate())?o.dn:0;
+  if(dn>0)b='วันนี้ได้ดาวแล้ว '+dn+' ดวง เก่งมาก! เล่นต่ออีกไหม?';
+  else if(g===0||g===6)b='วันหยุดแล้ว! เก็บดาวไปแลกเวลาเล่นเกมกัน 🎮';
+  else b='โบโบ้รออยู่เลย มาเก็บดาวดวงแรกของวันกัน!';
+  document.getElementById('hello').innerHTML=a;document.getElementById('hello2').innerHTML=b;}
+function chips(){var st=APP._stars,S=st.sum(st.load()),b=document.querySelectorAll('#app-home .tiles4 .subj'),i,k,sp;
+  document.getElementById('chip-st').innerHTML=S.t;
+  document.getElementById('chip-gm').innerHTML=Math.floor(S.a/st.RATE)*st.MINS;
+  for(i=0;i<b.length;i++){k=(b[i].getAttribute('data-subj')||'').replace('subj-','');sp=b[i].querySelector('.ss');
+    if(!sp){sp=document.createElement('span');sp.className='ss';b[i].querySelector('.tx').appendChild(sp);}
+    sp.innerHTML='⭐ '+(S.s[k]||0);}}
+function home(){try{greet();chips();}catch(e){}}
+var g1=APP.go;APP.go=function(id){g1(id);document.body.className=id==='app-home'?'onhome':'';if(id==='app-home')home();};
+var pup=document.getElementById('app-pup');
+pup.addEventListener('click',function(){pup.className='pupbox';void pup.offsetWidth;pup.className='pupbox wig';
+  document.getElementById('hello2').innerHTML=CHEER[ci%CHEER.length];ci++;
+  setTimeout(function(){pup.className='pupbox';},1100);},false);
+document.querySelector('#app-home .chips').addEventListener('click',function(){var b=document.getElementById('bank');
+  if(b){var y=0,e=b;while(e){y+=e.offsetTop;e=e.offsetParent;}window.scrollTo(0,y-60);}},false);
+home();
 })();
 </script>
 <script>
