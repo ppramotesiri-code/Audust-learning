@@ -111,6 +111,38 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
 .ztab{overflow:hidden}
 .ztab span{float:left;width:20%;text-align:center;font-size:24px;line-height:1.6;padding:2px 0}
 .ztab span i{display:block;font-style:normal;font-size:14px;color:#5a4f8f}
+.subj.mt{background:#d8f5e3}
+.word.mq{font-size:22px;line-height:1.45;color:#2b2160;text-align:left}
+.word.mq .th1{display:block;font-size:16px;line-height:1.4;color:#5a4f8f;font-weight:normal;margin-top:8px;border-top:2px dashed #c9c2e8;padding-top:6px}
+.word.mbig{font-size:40px;line-height:1.3;color:#2b2160}
+.frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac span{display:block;padding:0 4px}
+.frac .dn{border-top:3px solid currentColor}
+.choice .frac{font-size:24px}
+.colc{display:inline-block;font-family:"Courier New",Courier,monospace;font-size:40px;line-height:1.15;text-align:right;font-weight:bold;color:#2b2160;margin:4px 0}
+.colc .ln{display:block;border-top:4px solid #2b2160;margin-top:4px}
+.colc .op{color:#e2553f;float:left;margin-right:10px}
+.mpad{overflow:hidden;margin-top:4px}
+.mpad button{float:left;width:31%;margin:0 3.5% 12px 0;font-size:30px;font-weight:bold;min-height:62px;padding:4px}
+.mpad button:nth-child(3n){margin-right:0}
+.mpad .ok{background:#1f9d55;color:#fff;font-size:22px}
+.mpad .del{background:#e9f1ff;font-size:20px}
+.mbuilt{min-height:64px;border:3px dashed #2b2160;border-radius:18px;background:#fffdf5;padding:6px;font-size:40px;font-weight:bold;text-align:center;margin-bottom:14px;color:#4a8cff;letter-spacing:4px}
+.shp{display:inline-block;vertical-align:middle}
+.shp svg{display:block}
+.prow{line-height:1.2;font-size:34px;word-wrap:break-word}
+.prow .shp{margin:2px 3px}
+.prow .qm{display:inline-block;vertical-align:middle;width:46px;height:46px;line-height:40px;border:3px solid #e2553f;border-radius:8px;color:#e2553f;font-size:30px;margin:2px 3px}
+.choice.pic{min-height:80px;padding:6px;font-size:40px;line-height:1.2}
+.choice.pic svg{display:inline-block;vertical-align:middle}
+.picgrid{overflow:hidden}
+.picgrid button{float:left;width:48%;min-height:110px;padding:6px}
+.picgrid button:nth-child(2n){float:right}
+.picgrid button svg{display:block;margin:0 auto}
+.mtab{width:100%;border-collapse:collapse;font-size:16px}
+.mtab td{border-bottom:1px dashed #c9c2e8;padding:5px 4px;vertical-align:middle}
+.mtab td.c{text-align:center;width:64px}
+.kw{display:inline-block;background:#e9f1ff;border-radius:8px;padding:0 7px;margin:2px;font-weight:bold;color:#2b2160}
 </style>
 </head>
 <body>
@@ -123,8 +155,9 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
   <button class="subj en" data-subj="subj-en"><span class="em">🔤</span><span class="tx">ภาษาอังกฤษ<small>Past Simple: กริยาช่อง 2, did, was / were</small></span></button>
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
   <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
+  <button class="subj mt" data-subj="subj-mt"><span class="em">➗</span><span class="tx">Math คณิตศาสตร์<small>บวก ลบ โจทย์ปัญหา, เศษส่วน, รูปเรขาคณิต, แบบรูป</small></span></button>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="Math"><span class="em2">➗</span>Math</button><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -173,6 +206,56 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
   <h1>สรุปบทเรียน</h1>
   <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงภาษาจีน</p>
   <div id="zh-sumBody"></div>
+</div>
+
+</div>
+
+<div id="subj-mt" class="hidden">
+
+<div id="mt-home">
+  <div class="top"><button class="small" id="mt-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="mt-pupHome"></div>
+  <h1>Math คณิตศาสตร์</h1>
+  <p>ออกัส มาทบทวนคณิตศาสตร์ก่อนสอบกลางภาคกันนะ! โจทย์เป็นภาษาอังกฤษเหมือนที่โรงเรียน มีคำอธิบายภาษาไทยช่วย กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-mm="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mm="add">1. บวก ลบ และโจทย์ปัญหา<small>Addition, subtraction, word problems, number sentence</small></button>
+  <button class="mode" data-mm="frac">2. เศษส่วน Fractions<small>เศษ ส่วน อ่านเป็นคำ เปรียบเทียบ บวก ลบ ครบ 1 วง</small></button>
+  <button class="mode" data-mm="shape">3. รูปเรขาคณิต Shapes<small>2D และ 3D: cube, cuboid, cylinder, cone, sphere</small></button>
+  <button class="mode" data-mm="pat">4. แบบรูป Patterns<small>What comes next? อะไรหายไป?</small></button>
+  <div class="row"><button class="small" data-mm="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบทบทวน Mathematics (Revision for Mid term test) และ Listening Practice Test กด "ฟังโจทย์" เพื่อฟังโจทย์ภาษาอังกฤษ (ฝึกเหมือน Listening test) โจทย์สุ่มตัวเลขใหม่ทุกรอบ รอบละ 20 ข้อ ข้อคิดเลขบางข้อให้ออกัสกดตัวเลขตอบเอง ข้อที่ตอบผิดจะมีวิธีคิดภาษาไทย และวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="mt-game" class="hidden">
+  <div class="top"><button class="small" id="mt-home1">หน้าแรก</button><span class="score" id="mt-score">0 ดาว</span></div>
+  <div class="bar"><i id="mt-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="mt-ask"></div>
+    <div class="word" id="mt-word"></div>
+    <button class="small" id="mt-say">ฟังโจทย์</button>
+  </div>
+  <div class="mbuilt hidden" id="mt-built"></div>
+  <div id="mt-choices"></div>
+  <div class="fb hidden" id="mt-fb"><div class="pupbox" id="mt-pupGame"></div><div class="msg" id="mt-msg"></div></div>
+  <button class="next hidden" id="mt-next">ข้อต่อไป</button>
+</div>
+
+<div id="mt-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="mt-pupEnd"></div>
+    <h1 id="mt-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="mt-stars"></div>
+    <p id="mt-endText"></p>
+  </div>
+  <button class="next" id="mt-again">เล่นอีกรอบ</button>
+  <button id="mt-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="mt-sum" class="hidden">
+  <div class="top"><button class="small" id="mt-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <div id="mt-sumBody"></div>
 </div>
 
 </div>
@@ -360,12 +443,13 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'#ffd84d','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'#ffd84d','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
+    if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
   document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
@@ -1734,6 +1818,419 @@ on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='z
   if(t&&t.tagName==='BUTTON'){if(cur&&cur.tiles)tileTap(t);else if(cur&&cur.match)matchTap(t);else answer(t);}});
 APP.zhHome=function(){show('home');};
 APP._zh={build:build,TOPICS:TOPICS,num:num,Z:Z,PY:PY};
+})();
+</script>
+<script>
+(function(){
+/* ===== Math (English-taught, ป.2): บวกลบ โจทย์ปัญหา เศษส่วน รูปเรขาคณิต แบบรูป ===== */
+function $(id){return document.getElementById('mt-'+id);}
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+
+/* ---- voices: English for questions, Thai for praise ---- */
+var EV=null,TV=null;
+function pickEn(){try{var vs=window.speechSynthesis.getVoices()||[],i,j,pref=['Samantha','Alex','Ava','Allison','Susan','Karen','Daniel','Google US English','Microsoft Aria','Microsoft Zira'];
+  for(j=0;j<pref.length;j++){for(i=0;i<vs.length;i++){if(vs[i].name.indexOf(pref[j])===0&&/^en/i.test(vs[i].lang))return vs[i];}}
+  for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{EV=pickEn();TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}EV=pickEn();TV=pickTh();};}}catch(e){}
+function utt(t,lang){var u=new SpeechSynthesisUtterance(t);if(lang==='en'){if(!EV)EV=pickEn();u.lang=EV?EV.lang:'en-US';if(EV)u.voice=EV;u.rate=0.85;}else{if(!TV)TV=pickTh();u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;}return u;}
+function speak(list){try{window.speechSynthesis.cancel();for(var i=0;i<list.length;i++){if(list[i][1])window.speechSynthesis.speak(utt(list[i][1],list[i][0]));}}catch(e){}}
+function en(t){return [['en',t]];}
+
+/* ---- number words (for speaking fractions) ---- */
+var NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+var ORD=['','whole','half','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+var PLU=['','wholes','halves','thirds','fourths','fifths','sixths','sevenths','eighths','ninths','tenths','elevenths','twelfths'];
+var NUMPL=['','ones','twos','threes','fours','fives','sixes','sevens','eights','nines','tens','elevens','twelves'];
+function fw(k,n){return k===1?'one-'+ORD[n]:NUMW[k]+'-'+PLU[n];}
+function FR(k,n){return '<span class="frac"><span>'+k+'</span><span class="dn">'+n+'</span></span>';}
+function frTh(k,n){return 'เศษ '+k+' ส่วน '+n;}
+
+/* ---- pictures (SVG) ---- */
+var INK='#2b2160',SH='#ff6f91',PAPER='#ffffff';
+function svg(w,h,body){return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';}
+function pickSet(n,k){var a=[],i;for(i=0;i<n;i++)a.push(i);a=shuffle(a).slice(0,k);return a;}
+function pie(n,k,s,fixed){s=s||110;var c=s/2,r=c-4,b='',i,on=fixed?null:pickSet(n,k);
+  if(n===1)return svg(s,s,'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="'+(k?SH:PAPER)+'" stroke="'+INK+'" stroke-width="3"/>');
+  for(i=0;i<n;i++){var a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n;
+    var x0=(c+r*Math.cos(a0)).toFixed(2),y0=(c+r*Math.sin(a0)).toFixed(2),x1=(c+r*Math.cos(a1)).toFixed(2),y1=(c+r*Math.sin(a1)).toFixed(2);
+    var f=fixed?(i<k):has(on,i);
+    b+='<path d="M'+c+' '+c+' L'+x0+' '+y0+' A'+r+' '+r+' 0 0 1 '+x1+' '+y1+' Z" fill="'+(f?SH:PAPER)+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';}
+  return svg(s,s,b);}
+function barF(n,k,wd,fixed){wd=wd||200;var h=60,cw=(wd-6)/n,b='',i,on=fixed?null:pickSet(n,k);
+  for(i=0;i<n;i++){var f=fixed?(i<k):has(on,i);b+='<rect x="'+(3+i*cw).toFixed(2)+'" y="3" width="'+cw.toFixed(2)+'" height="'+(h-6)+'" fill="'+(f?SH:PAPER)+'" stroke="'+INK+'" stroke-width="2.5"/>';}
+  return svg(wd,h,b);}
+function frPic(n,k,small){return Math.random()<0.65||n>10?pie(n,k,small?92:120):barF(n,k,small?140:220);}
+
+/* 2D and 3D shapes */
+function shp(name,s,col){s=s||80;col=col||'#4a8cff';var a='fill="'+col+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"',b='';
+  var u=1;function P(pts){var o=[],i;for(i=0;i<pts.length;i+=2)o.push((pts[i]*u).toFixed(1)+','+(pts[i+1]*u).toFixed(1));return o.join(' ');}
+  function d(str){return str;}
+  var lite='fill="#ffffff" fill-opacity=".35" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"';
+  switch(name){
+  case 'triangle':b='<polygon points="'+P([50,8,94,90,6,90])+'" '+a+'/>';break;
+  case 'square':b='<rect x="'+(12*u)+'" y="'+(12*u)+'" width="'+(76*u)+'" height="'+(76*u)+'" '+a+'/>';break;
+  case 'rectangle':b='<rect x="'+(4*u)+'" y="'+(26*u)+'" width="'+(92*u)+'" height="'+(50*u)+'" '+a+'/>';break;
+  case 'circle':b='<circle cx="'+(50*u)+'" cy="'+(50*u)+'" r="'+(42*u)+'" '+a+'/>';break;
+  case 'semicircle':b='<path d="'+d('M6 72 A44 44 0 0 1 94 72 Z')+'" '+a+'/>';break;
+  case 'quarter circle':b='<path d="'+d('M14 88 L14 12 A76 76 0 0 1 90 88 Z')+'" '+a+'/>';break;
+  case 'pentagon':b='<polygon points="'+P([50,6,94,38,77,92,23,92,6,38])+'" '+a+'/>';break;
+  case 'hexagon':b='<polygon points="'+P([28,8,72,8,94,50,72,92,28,92,6,50])+'" '+a+'/>';break;
+  case 'cube':b='<polygon points="'+P([8,30,62,30,62,92,8,92])+'" '+a+'/><polygon points="'+P([8,30,32,8,88,8,62,30])+'" '+lite+' fill="'+col+'"/><polygon points="'+P([62,30,88,8,88,70,62,92])+'" '+a+'/><polygon points="'+P([62,30,88,8,88,70,62,92])+'" fill="#000" fill-opacity=".18" stroke="none"/><polygon points="'+P([8,30,32,8,88,8,62,30])+'" fill="#fff" fill-opacity=".35" stroke="none"/>';break;
+  case 'cuboid':b='<polygon points="'+P([4,40,70,40,70,90,4,90])+'" '+a+'/><polygon points="'+P([4,40,26,20,96,20,70,40])+'" '+a+'/><polygon points="'+P([4,40,26,20,96,20,70,40])+'" fill="#fff" fill-opacity=".35" stroke="none"/><polygon points="'+P([70,40,96,20,96,70,70,90])+'" '+a+'/><polygon points="'+P([70,40,96,20,96,70,70,90])+'" fill="#000" fill-opacity=".18" stroke="none"/>';break;
+  case 'cylinder':b='<path d="'+d('M18 20 L18 80 A32 12 0 0 0 82 80 L82 20')+'" '+a+'/><ellipse cx="'+(50*u)+'" cy="'+(20*u)+'" rx="'+(32*u)+'" ry="'+(12*u)+'" '+a+'/><ellipse cx="'+(50*u)+'" cy="'+(20*u)+'" rx="'+(32*u)+'" ry="'+(12*u)+'" fill="#fff" fill-opacity=".35" stroke="none"/>';break;
+  case 'cone':b='<path d="'+d('M50 6 L84 80 A34 12 0 0 1 16 80 Z')+'" '+a+'/><path d="'+d('M16 80 A34 12 0 0 1 84 80')+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5,4"/>';break;
+  case 'sphere':b='<circle cx="'+(50*u)+'" cy="'+(50*u)+'" r="'+(42*u)+'" '+a+'/><path d="'+d('M8 50 A42 13 0 0 0 92 50')+'" fill="none" stroke="'+INK+'" stroke-width="2"/><path d="'+d('M8 50 A42 13 0 0 1 92 50')+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5,4"/><circle cx="'+(34*u)+'" cy="'+(32*u)+'" r="'+(9*u)+'" fill="#fff" fill-opacity=".6"/>';break;
+  case 'star':b='<polygon points="'+P([50,5,61,38,96,38,68,59,79,93,50,72,21,93,32,59,4,38,39,38])+'" '+a+'/>';break;
+  case 'heart':b='<path d="'+d('M50 90 C20 68 4 50 6 30 C8 12 32 4 50 24 C68 4 92 12 94 30 C96 50 80 68 50 90 Z')+'" '+a+'/>';break;
+  case 'diamond':b='<polygon points="'+P([50,4,90,50,50,96,10,50])+'" '+a+'/>';break;
+  }
+  return '<span class="shp"><svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+b+'</svg></span>';}
+
+var S2=[
+ {k:'triangle',th:'สามเหลี่ยม',r:'I have 3 straight sides and 3 corners. Who am I?',rt:'มีด้านตรง 3 ด้าน และ 3 มุม',e:'ด้านตรง 3 ด้าน 3 มุม'},
+ {k:'square',th:'สี่เหลี่ยมจัตุรัส',r:'I am a shape formed by 4 straight lines. All four sides are the same length. Who am I?',rt:'มีด้านตรง 4 ด้าน ยาวเท่ากันทุกด้าน',e:'ด้านตรง 4 ด้าน ยาวเท่ากันหมด'},
+ {k:'rectangle',th:'สี่เหลี่ยมผืนผ้า',r:'I have 4 straight sides. Two sides are long and two sides are short. Who am I?',rt:'มีด้านตรง 4 ด้าน ด้านยาว 2 ด้าน ด้านสั้น 2 ด้าน',e:'ด้านตรง 4 ด้าน ยาว 2 สั้น 2'},
+ {k:'circle',th:'วงกลม',r:'I am a shape formed by a curve. I have no corners. Who am I?',rt:'เกิดจากเส้นโค้ง ไม่มีมุม',e:'เส้นโค้งเส้นเดียว ไม่มีมุม'},
+ {k:'semicircle',th:'ครึ่งวงกลม',r:'I am a shape formed by a straight line and a curve. Who am I?',rt:'เกิดจากเส้นตรง 1 เส้น และเส้นโค้ง',e:'เส้นตรง 1 เส้น + เส้นโค้ง (half circle)'},
+ {k:'quarter circle',th:'เสี้ยววงกลม (1 ใน 4 ของวงกลม)',r:'I have 2 straight sides and a curve. I am one fourth of a circle. Who am I?',rt:'มีเส้นตรง 2 เส้น และเส้นโค้ง เป็น 1 ใน 4 ของวงกลม',e:'เส้นตรง 2 เส้น + เส้นโค้ง'},
+ {k:'pentagon',th:'ห้าเหลี่ยม',r:'I have 5 straight sides and 5 corners. Who am I?',rt:'มีด้านตรง 5 ด้าน',e:'ด้านตรง 5 ด้าน'},
+ {k:'hexagon',th:'หกเหลี่ยม',r:'I have 6 straight sides and 6 corners. Who am I?',rt:'มีด้านตรง 6 ด้าน',e:'ด้านตรง 6 ด้าน'}];
+var S3=[
+ {k:'cube',th:'ลูกบาศก์',r:'I am a 3-D shape with 6 flat faces of the same size. All my faces are squares. Who am I?',rt:'รูปสามมิติ มีหน้าเรียบ 6 หน้า เป็นสี่เหลี่ยมจัตุรัสเท่ากันหมด',e:'หน้าเรียบ 6 หน้า เป็นสี่เหลี่ยมจัตุรัสเท่ากันหมด',f:6,o:['🎲']},
+ {k:'cuboid',th:'ทรงสี่เหลี่ยมมุมฉาก',r:'I am a 3-D shape with 6 flat faces. My faces are rectangles. I look like a box. Who am I?',rt:'รูปสามมิติ หน้าเรียบ 6 หน้า เป็นสี่เหลี่ยมผืนผ้า เหมือนกล่อง',e:'หน้าเรียบ 6 หน้า (สี่เหลี่ยมผืนผ้า) เหมือนกล่อง',f:6,o:['📦','🎁','📕']},
+ {k:'cylinder',th:'ทรงกระบอก',r:'I am a 3-D shape with two flat faces and a curved surface. I can roll. Who am I?',rt:'รูปสามมิติ มีหน้าเรียบ 2 หน้า และผิวโค้ง กลิ้งได้',e:'หน้าเรียบ 2 หน้า (วงกลม) + ผิวโค้ง เหมือนกระป๋อง',f:2,o:['🔋','🥁']},
+ {k:'cone',th:'กรวย',r:'I am a 3-D shape with a flat face and a curved surface. I have a pointed top. Who am I?',rt:'รูปสามมิติ มีหน้าเรียบ 1 หน้า ผิวโค้ง และยอดแหลม',e:'หน้าเรียบ 1 หน้า + ผิวโค้ง + ยอดแหลม',f:1,o:['🍦','🎉']},
+ {k:'sphere',th:'ทรงกลม',r:'I am a 3-D shape with only a curved surface. I have no flat face. I look like a ball. Who am I?',rt:'รูปสามมิติ มีแต่ผิวโค้ง ไม่มีหน้าเรียบ เหมือนลูกบอล',e:'มีแต่ผิวโค้ง ไม่มีหน้าเรียบ เหมือนลูกบอล',f:0,o:['⚽','🏀','🍊','🌍']}];
+function sFind(k){var i;for(i=0;i<S2.length;i++)if(S2[i].k===k)return S2[i];for(i=0;i<S3.length;i++)if(S3[i].k===k)return S3[i];}
+var COLS=['#4a8cff','#ffb800','#1f9d55','#ff6f91','#9b6bff','#ff8a3d'];
+
+/* ---- option helpers ---- */
+function O(k,h){return {k:String(k),h:h===undefined?esc(k):h};}
+function numOpts(ans,cands){var o=[ans],i;cands=shuffle(cands);for(i=0;i<cands.length&&o.length<4;i++){var c=cands[i];if(c>=0&&!has(o,c))o.push(c);}
+  var r=[];for(i=0;i<o.length;i++)r.push(O(o[i]));return r;}
+function tw(th){return '<span class="th1">'+th+'</span>';}
+
+/* ===== 1. Addition / subtraction ===== */
+function colc(a,b,op,res){return '<span class="colc"><span style="display:block">'+a+'</span><span style="display:block"><span class="op">'+op+'</span>'+b+'</span><span class="ln">'+(res===undefined?'?':res)+'</span></span>';}
+function addPair(carry){var a,b,n=0;do{a=ri(110,780);b=ri(101,950-a);n++;}while(n<50&&((a%10+b%10>=10||Math.floor(a/10)%10+Math.floor(b/10)%10>=10)!==carry));return [a,b];}
+function subPair(borrow){var a,b,n=0;do{a=ri(300,980);b=ri(101,a-60);n++;}while(n<50&&((a%10<b%10||Math.floor(a/10)%10<Math.floor(b/10)%10)!==borrow));return [a,b];}
+var ADDH='ตั้งหลักให้ตรงกัน แล้วบวกจากหลักหน่วย → หลักสิบ → หลักร้อย ถ้าเกิน 9 ให้ทด 1 ไปหลักถัดไปนะ';
+var SUBH='ตั้งหลักให้ตรงกัน แล้วลบจากหลักหน่วย → หลักสิบ → หลักร้อย ถ้าตัวบนน้อยกว่าตัวล่าง ให้ขอยืม 1 จากหลักข้างหน้ามาเป็น 10';
+function gAdd(){var p=addPair(Math.random()<0.6),a=p[0],b=p[1];
+  return {key:'ad'+a+'+'+b,ask:'Add. บวกเลข แล้วกดตัวเลขตอบ',html:colc(a,b,'+'),cls:'word mbig',say:en(a+' plus '+b+' equals?'),pad:true,ans:a+b,
+    ok:a+' + '+b+' = <b>'+(a+b)+'</b>',hint:ADDH};}
+function gSub(){var p=subPair(Math.random()<0.6),a=p[0],b=p[1];
+  return {key:'sb'+a+'-'+b,ask:'Subtract. ลบเลข แล้วกดตัวเลขตอบ',html:colc(a,b,'−'),cls:'word mbig',say:en(a+' minus '+b+' equals?'),pad:true,ans:a-b,
+    ok:a+' − '+b+' = <b>'+(a-b)+'</b>',hint:SUBH};}
+function gMissing(){var t=ri(0,2),a,b,c,html,ans,sayT,hint;
+  if(t===0){a=ri(120,600);b=ri(100,950-a);c=a+b;html=a+' + □ = '+c;ans=b;sayT=a+' plus what equals '+c+'?';hint='หาตัวที่หายไปในการบวก ให้เอา '+c+' − '+a+' = '+b;}
+  else if(t===1){a=ri(400,980);b=ri(100,a-50);c=a-b;html=a+' − □ = '+c;ans=b;sayT=a+' minus what equals '+c+'?';hint='หาตัวลบที่หายไป ให้เอา '+a+' − '+c+' = '+b;}
+  else{b=ri(100,500);c=ri(100,980-b);a=b+c;html='□ − '+b+' = '+c;ans=a;sayT='What minus '+b+' equals '+c+'?';hint='หาตัวตั้งที่หายไป ให้เอา '+c+' + '+b+' = '+a+' (บวกกลับ)';}
+  return {key:'ms'+html,ask:'What number goes in the box? เลขอะไรอยู่ใน □',html:html,cls:'word mbig',say:en(sayT),
+    opts:numOpts(ans,[ans+10,ans-10,ans+100,ans-100,ans+1,ans-1]),ans:String(ans),ok:html.replace('□','<b>'+ans+'</b>'),hint:hint};}
+function gCalc3(){var a=ri(350,900),b=ri(100,Math.floor(a/3)),c=ri(100,Math.floor(a/3)),t=ri(0,2),html,ans,sy;
+  if(t===0){ans=a-b-c;html=a+' − '+b+' − '+c+' = ?';sy=a+' minus '+b+' minus '+c;}
+  else if(t===1){ans=a-b+c;html=a+' − '+b+' + '+c+' = ?';sy=a+' minus '+b+' plus '+c;}
+  else{a=ri(100,400);ans=a+b+c;html=a+' + '+b+' + '+c+' = ?';sy=a+' plus '+b+' plus '+c;}
+  return {key:'c3'+html,ask:'Choose the correct answer. เลือกคำตอบที่ถูก',html:html,cls:'word mbig',say:en(sy+' equals?'),
+    opts:numOpts(ans,[a-b-c,a+b+c,a-b+c,a+b-c,ans+10,ans-100]),ans:String(ans),ok:html.replace('?','<b>'+ans+'</b>'),hint:'ทำจากซ้ายไปขวาทีละขั้นนะ ตั้งหลักแล้วคิดทีละคู่'};}
+
+/* word problems */
+var PPL=[['Fuji','she','her'],['Marwin','he','his'],['Sky','he','his'],['Shina','she','her'],['Singha','he','his'],['August','he','his'],['Mina','she','her'],['Ben','he','his'],['Mr. Tim','he','his'],['Lily','she','her']];
+var THN={'Fuji':'ฟูจิ','Marwin':'มาร์วิน','Sky':'สกาย','Shina':'ชินะ','Singha':'สิงหา','August':'ออกัส','Mina':'มีนา','Ben':'เบน','Mr. Tim':'ครูทิม','Lily':'ลิลลี่'};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+/* each returns {en, th, a, b, c, op (expression string with □), ans, kw (Thai keyword tip), wrong:[expr...]} */
+var W1=[
+ function(p){var a=ri(300,700),b=ri(100,950-a);return {en:p[0]+' collected '+a+' gold stickers and '+b+' silver stickers. How many stickers did '+p[0]+' collect altogether?',th:THN[p[0]]+'สะสมสติกเกอร์สีทอง '+a+' ดวง และสีเงิน '+b+' ดวง รวมทั้งหมดกี่ดวง',e:a+' + '+b,ans:a+b,w:[a+' − '+b],kw:'"altogether" = รวมกัน → ใช้การบวก',u:'stickers'};},
+ function(p){var a=ri(400,950),b=ri(150,a-80);return {en:p[0]+' collected '+a+' gold stickers and '+b+' silver stickers. How many more gold stickers than silver stickers did '+p[0]+' collect?',th:THN[p[0]]+'มีสติกเกอร์สีทอง '+a+' ดวง สีเงิน '+b+' ดวง สีทองมากกว่าสีเงินกี่ดวง',e:a+' − '+b,ans:a-b,w:[a+' + '+b],kw:'"how many more ... than" = มากกว่ากี่อัน → หาผลต่าง ใช้การลบ',u:'stickers'};},
+ function(p){var a=ri(300,950),b=ri(100,a-60);return {en:p[0]+' had '+a+' beads. '+cap(p[1])+' gave '+b+' beads to '+p[2]+' friends. How many beads does '+p[0]+' have left?',th:THN[p[0]]+'มีลูกปัด '+a+' เม็ด ให้เพื่อนไป '+b+' เม็ด เหลือกี่เม็ด',e:a+' − '+b,ans:a-b,w:[a+' + '+b],kw:'"gave" ให้ไป และ "left" เหลือ → ใช้การลบ',u:'beads'};},
+ function(p){var a=ri(150,500),b=ri(100,900-a);return {en:'There are '+a+' cows and '+b+' chickens on a farm. How many animals are there in all?',th:'ในฟาร์มมีวัว '+a+' ตัว และไก่ '+b+' ตัว มีสัตว์ทั้งหมดกี่ตัว',e:a+' + '+b,ans:a+b,w:[a+' − '+b],kw:'"in all" = ทั้งหมด → ใช้การบวก',u:'animals'};},
+ function(p){var a=ri(200,600),b=ri(50,300);if(a+b>999)b=999-a;return {en:'A seller sold '+a+' balloons on Saturday. He sold '+b+' more balloons on Sunday. How many balloons did he sell on Sunday?',th:'คนขายขายลูกโป่งวันเสาร์ '+a+' ลูก วันอาทิตย์ขายได้มากกว่าวันเสาร์ '+b+' ลูก วันอาทิตย์ขายได้กี่ลูก',e:a+' + '+b,ans:a+b,w:[a+' − '+b],kw:'"'+b+' more" = มากกว่าอีก '+b+' → ใช้การบวก',u:'balloons'};},
+ function(p){var a=ri(300,900),b=ri(100,a-80);return {en:'There were '+a+' people at the museum on Monday. There were '+b+' fewer people on Tuesday. How many people visited the museum on Tuesday?',th:'วันจันทร์มีคนมาพิพิธภัณฑ์ '+a+' คน วันอังคารมีน้อยกว่า '+b+' คน วันอังคารมีกี่คน',e:a+' − '+b,ans:a-b,w:[a+' + '+b],kw:'"fewer" = น้อยกว่า → ใช้การลบ',u:'people'};},
+ function(p){var a=ri(200,600),b=ri(100,950-a);return {en:p[0]+' has '+a+' baht. Mom gives '+(p[1]==='he'?'him':'her')+' '+b+' baht more. How much money does '+p[0]+' have now?',th:THN[p[0]]+'มีเงิน '+a+' บาท แม่ให้เพิ่มอีก '+b+' บาท ตอนนี้มีเงินกี่บาท',e:a+' + '+b,ans:a+b,w:[a+' − '+b],kw:'"gives ... more" ได้เพิ่ม → ใช้การบวก',u:'baht'};},
+ function(p){var a=ri(300,900),b=ri(100,a-60);return {en:'A shop had '+a+' cookies. It sold '+b+' cookies. How many cookies are left?',th:'ร้านมีคุกกี้ '+a+' ชิ้น ขายไป '+b+' ชิ้น เหลือกี่ชิ้น',e:a+' − '+b,ans:a-b,w:[a+' + '+b],kw:'"sold" ขายไป และ "left" เหลือ → ใช้การลบ',u:'cookies'};}
+];
+var W2=[
+ function(p){var a=ri(450,950),b=ri(100,Math.floor(a/2)-20),c=ri(80,a-b-30);return {en:p[0]+' had '+a+' roses at first. '+cap(p[1])+' gave '+b+' roses to '+p[2]+' friends. '+cap(p[1])+' used '+c+' roses to decorate '+p[2]+' living room. How many roses does '+p[1]+' have now?',th:THN[p[0]]+'มีดอกกุหลาบ '+a+' ดอก ให้เพื่อน '+b+' ดอก ใช้ตกแต่งห้อง '+c+' ดอก ตอนนี้เหลือกี่ดอก',e:a+' − '+b+' − '+c,ans:a-b-c,w:[a+' + '+b+' − '+c,a+' − '+b+' + '+c,a+' + '+b+' + '+c],kw:'ให้ไป (gave) และใช้ไป (used) → ลบออกทั้ง 2 ครั้ง',u:'roses'};},
+ function(p){var a=ri(150,400),b=ri(100,350),c=ri(50,980-a-b);if(c>300)c=ri(50,300);return {en:p[0]+' sold '+a+' sandwiches in the morning. '+cap(p[1])+' sold '+b+' sandwiches in the afternoon. '+cap(p[1])+' has '+c+' sandwiches left. How many sandwiches did '+p[1]+' have at first?',th:THN[p[0]]+'ขายแซนด์วิชตอนเช้า '+a+' ชิ้น ตอนบ่าย '+b+' ชิ้น เหลืออีก '+c+' ชิ้น ตอนแรกมีกี่ชิ้น',e:a+' + '+b+' + '+c,ans:a+b+c,w:[a+' + '+b+' − '+c,a+' − '+b+' − '+c,a+' − '+b+' + '+c],kw:'"at first" ตอนแรกมีกี่อัน → เอาที่ขายไปทั้งหมด บวกกับที่เหลือ',u:'sandwiches'};},
+ function(p){var a=ri(150,400),b=ri(50,150);if(a+a+b>999)a=ri(150,380);return {en:p[0]+' collected '+a+' bookmarks in May. This is '+b+' less than what '+p[1]+' collected in June. How many bookmarks did '+p[1]+' collect in all?',th:THN[p[0]]+'สะสมที่คั่นหนังสือเดือนพฤษภาคม '+a+' อัน ซึ่งน้อยกว่าเดือนมิถุนายน '+b+' อัน สองเดือนรวมกันกี่อัน',e:a+' + ('+a+' + '+b+')',ans:a+a+b,w:[a+' + ('+a+' − '+b+')',a+' + '+b,a+' − ('+a+' + '+b+')'],kw:'พฤษภาคมน้อยกว่า แปลว่ามิถุนายนมากกว่า → มิถุนายน = '+a+' + '+b+' = '+(a+b)+' แล้วบวกรวมกับพฤษภาคม',u:'bookmarks'};},
+ function(p){var a=ri(180,450),b=ri(50,a-50);return {en:'There were '+a+' people who visited the museum on Monday. There were '+b+' less people on Tuesday. How many people visited the museum in 2 days?',th:'วันจันทร์มีคนมาพิพิธภัณฑ์ '+a+' คน วันอังคารน้อยกว่า '+b+' คน 2 วันมีคนมาทั้งหมดกี่คน',e:a+' + ('+a+' − '+b+')',ans:a+a-b,w:[a+' − ('+a+' + '+b+')',a+' + '+a+' + '+b,a+' − ('+a+' − '+b+')'],kw:'วันอังคาร = '+a+' − '+b+' = '+(a-b)+' แล้วบวกกับวันจันทร์ เพราะถาม "in 2 days" รวม 2 วัน',u:'people'};},
+ function(p){var a=ri(100,400),b=ri(50,250),c=ri(50,250);return {en:p[0]+' received '+a+' baht from Mom. '+cap(p[2])+' brother gave '+(p[1]==='he'?'him':'her')+' '+b+' baht. '+cap(p[1])+' also received '+c+' baht from Dad. How much money does '+p[1]+' have now?',th:THN[p[0]]+'ได้เงินจากแม่ '+a+' บาท พี่ชายให้ '+b+' บาท และได้จากพ่ออีก '+c+' บาท ตอนนี้มีกี่บาท',e:a+' + '+b+' + '+c,ans:a+b+c,w:[a+' + '+b+' − '+c,a+' − '+b+' + '+c,a+' − '+b+' − '+c],kw:'ได้รับเงินมา 3 ครั้ง (received, gave him) → บวกทั้งหมด',u:'baht'};},
+ function(p){var a=ri(300,800),b=ri(100,a-150),c=ri(50,200);return {en:p[0]+' had '+a+' marbles. '+cap(p[1])+' lost '+b+' marbles. Then '+p[2]+' friend gave '+(p[1]==='he'?'him':'her')+' '+c+' marbles. How many marbles does '+p[0]+' have now?',th:THN[p[0]]+'มีลูกแก้ว '+a+' ลูก ทำหายไป '+b+' ลูก แล้วเพื่อนให้มาอีก '+c+' ลูก ตอนนี้มีกี่ลูก',e:a+' − '+b+' + '+c,ans:a-b+c,w:[a+' − '+b+' − '+c,a+' + '+b+' + '+c,a+' + '+b+' − '+c],kw:'ทำหาย (lost) → ลบ, เพื่อนให้มา (gave him) → บวก',u:'marbles'};}
+];
+function wq(two){var p=rnd(PPL),f=two?rnd(W2):rnd(W1);return f(p);}
+function wHtml(q){return esc(q.en)+tw('แปล: '+esc(q.th));}
+function wOk(q){return 'Number sentence: '+q.e+' = <b>'+q.ans+'</b><br>Answer: '+q.ans+' '+q.u+'<br><small>'+esc(q.kw)+'</small>';}
+function gWordSent(){var two=Math.random()<0.6,q=wq(two),o=[O(q.e+' = □')],i;for(i=0;i<q.w.length;i++)o.push(O(q.w[i]+' = □'));
+  return {key:'ws'+q.en.slice(0,30),ask:'What is the correct number sentence? ประโยคสัญลักษณ์ข้อไหนถูก',html:wHtml(q),cls:'word mq',say:en(q.en+' What is the correct number sentence?'),
+    opts:o,ans:q.e+' = □',long:true,ok:wOk(q),hint:q.kw};}
+function gWordPad(){var q=wq(Math.random()<0.45);
+  return {key:'wp'+q.en.slice(0,30),ask:'Solve the word problem. คิดแล้วกดตัวเลขตอบ',html:wHtml(q),cls:'word mq',say:en(q.en),pad:true,ans:q.ans,
+    ok:wOk(q),hint:q.kw+'<br>Number sentence: '+q.e+' = □'};}
+
+/* ===== 2. Fractions ===== */
+function frq(){var n=ri(3,12),k=ri(1,n-1);return [k,n];}
+function frOpts(k,n,c){var o=[],seen=[],i;function add(a,b){var s=a+'/'+b;if(a<1||b<2||a>12||b>12||has(seen,s))return;seen.push(s);o.push(O(s,FR(a,b)));}
+  add(k,n);for(i=0;i<c.length;i++)add(c[i][0],c[i][1]);
+  var x=[[k+1,n],[k-1,n],[k,n+1],[k,n-1],[n-k,n+1]];for(i=0;i<x.length&&o.length<4;i++)add(x[i][0],x[i][1]);return o.slice(0,4);}
+var FRH='ตัวส่วน (denominator) = แบ่งเท่า ๆ กันทั้งหมดกี่ส่วน อยู่ข้างล่าง · ตัวเศษ (numerator) = ส่วนที่ระบายสี อยู่ข้างบน';
+function gFrPic(){var f=frq(),k=f[0],n=f[1];
+  return {key:'fp'+k+'/'+n,ask:'What fraction is shaded? ส่วนที่ระบายสีเป็นเศษส่วนเท่าไร',html:frPic(n,k),cls:'word',say:en('What fraction is shaded?'),
+    opts:frOpts(k,n,[[n-k,n],[n,k],[k,n-k]]),ans:k+'/'+n,ok:'แบ่งทั้งหมด '+n+' ส่วน ระบาย '+k+' ส่วน = '+FR(k,n)+' ('+fw(k,n)+')',okSay:fw(k,n),hint:FRH};}
+function gFrPart(){var f=frq(),k=f[0],n=f[1],num=Math.random()<0.5,ans=num?k:n;
+  var o=numOpts(ans,[k,n,n-k,k+n]);
+  return {key:'fn'+(num?'n':'d')+k+'/'+n,ask:'From the figure, what number represents the '+(num?'numerator':'denominator')+'? '+(num?'ตัวเศษ':'ตัวส่วน')+'คือเลขอะไร',html:frPic(n,k),cls:'word',say:en('From the figure, what number represents the '+(num?'numerator':'denominator')+'?'),
+    opts:o,ans:String(ans),ok:'เศษส่วนคือ '+FR(k,n)+' · '+(num?'numerator (ตัวเศษ) = ส่วนที่ระบาย = <b>'+k+'</b>':'denominator (ตัวส่วน) = แบ่งทั้งหมด = <b>'+n+'</b>'),hint:FRH};}
+function gFrWord(){var f=frq(),k=f[0],n=f[1],toW=Math.random()<0.55,i;
+  if(toW){var ws=[fw(k,n)];function add(s){if(s&&!has(ws,s))ws.push(s);}
+    if(k>=2)add(NUMW[n]+'-'+PLU[k]);add(NUMW[k]+'-'+NUMPL[n]);add(NUMW[k]+'-'+NUMW[n]);if(k+1<n)add(fw(k+1,n));
+    ws=ws.slice(0,4);var o=[];for(i=0;i<ws.length;i++)o.push(O(ws[i]));
+    return {key:'fw'+k+'/'+n,ask:'Which one is correct about this fraction? อ่านเป็นคำว่าอะไร',html:FR(k,n),cls:'word mbig',say:en('Which one is correct about this fraction?'),
+      opts:o,ans:fw(k,n),ok:FR(k,n)+' = <b>'+fw(k,n)+'</b>',okSay:fw(k,n),hint:'อ่านตัวเศษเป็นเลขปกติ (one, two, three) แล้วอ่านตัวส่วนเป็นลำดับที่ (third, fourth, fifth) ถ้าตัวเศษมากกว่า 1 ให้เติม s เช่น two-fifths'};}
+  return {key:'fW'+k+'/'+n,ask:'Choose the fraction. เลือกเศษส่วนให้ตรงกับคำ',html:esc(fw(k,n)),cls:'word',say:en(fw(k,n)),
+    opts:frOpts(k,n,[[n,k],[k,n+1]]),ans:k+'/'+n,ok:'<b>'+fw(k,n)+'</b> = '+FR(k,n),okSay:fw(k,n),hint:'คำแรกคือตัวเศษ (ข้างบน) คำหลังคือตัวส่วน (ข้างล่าง) เช่น two-thirds = เศษ 2 ส่วน 3'};}
+function gFrWhichPic(){var f=frq(),k=f[0],n=Math.min(f[1],10),i;if(k>=n)k=n-1;
+  var c=[[k,n]],seen=[k+'/'+n];function add(a,b){var s=a+'/'+b;if(a<1||a>=b||b<2||b>12||has(seen,s))return;seen.push(s);c.push([a,b]);}
+  add(n-k,n);add(k,n+2);add(k+1,n);add(k,n-1);add(k-1,n);
+  c=c.slice(0,4);var o=[];for(i=0;i<c.length;i++)o.push(O(c[i][0]+'/'+c[i][1],pie(c[i][1],c[i][0],96)));
+  return {key:'fc'+k+'/'+n,ask:'Which figure shows this fraction? รูปไหนแสดงเศษส่วนนี้',html:esc(fw(k,n))+'<br>'+FR(k,n),cls:'word',say:en('Which figure shows '+fw(k,n)+'?'),
+    opts:o,ans:k+'/'+n,grid:true,ok:'ต้องแบ่งทั้งหมด '+n+' ส่วน และระบาย '+k+' ส่วน = '+FR(k,n),hint:'นับก่อนว่าแบ่งทั้งหมดกี่ชิ้น (ต้องได้ '+n+') แล้วนับชิ้นที่ระบาย (ต้องได้ '+k+')'};}
+function gFrCompare(){var big=Math.random()<0.5,sameN=Math.random()<0.3,o=[],i,ans,vals;
+  if(!sameN){var n=ri(5,12),ks=shuffle((function(){var a=[];for(var j=1;j<n;j++)a.push(j);return a;})()).slice(0,4);vals=ks;
+    ans=big?Math.max.apply(null,ks):Math.min.apply(null,ks);for(i=0;i<ks.length;i++)o.push(O(ks[i]+'/'+n,FR(ks[i],n)));
+    return {key:'cp'+n+(big?'g':'s')+ks.join(','),ask:'Which is the '+(big?'greatest':'smallest')+' fraction? เศษส่วนไหน'+(big?'มากที่สุด':'น้อยที่สุด'),html:'<small>'+(big?'greatest = มากที่สุด':'smallest = น้อยที่สุด')+'</small>',cls:'word sent',say:en('Which is the '+(big?'greatest':'smallest')+' fraction?'),
+      opts:o,ans:ans+'/'+n,ok:'ตัวส่วนเท่ากัน ('+n+') ให้ดูตัวเศษ: ตัวเศษ'+(big?'มาก':'น้อย')+'ที่สุดคือ '+FR(ans,n),hint:'ตัวส่วนเท่ากัน → ดูตัวเศษ ตัวเศษมากกว่า = เศษส่วนมากกว่า'};}
+  var k=ri(1,6),ds;
+  ds=shuffle([k+1,k+2,k+3,k+4,k+5,k+6]).slice(0,4);var keep=[];for(i=0;i<ds.length;i++)if(ds[i]<=12)keep.push(ds[i]);ds=keep;if(ds.length<3)ds=[k+1,k+2,k+3];
+  ans=big?Math.min.apply(null,ds):Math.max.apply(null,ds);for(i=0;i<ds.length;i++)o.push(O(k+'/'+ds[i],FR(k,ds[i])));
+  return {key:'cn'+k+(big?'g':'s')+ds.join(','),ask:'Which is the '+(big?'greatest':'smallest')+' fraction? เศษส่วนไหน'+(big?'มากที่สุด':'น้อยที่สุด'),html:'<small>'+(big?'greatest = มากที่สุด':'smallest = น้อยที่สุด')+'</small><br><small>ระวัง! ข้อนี้ตัวเศษเท่ากันนะ</small>',cls:'word sent',say:en('Which is the '+(big?'greatest':'smallest')+' fraction?'),
+    opts:o,ans:k+'/'+ans,ok:'ตัวเศษเท่ากัน ('+k+') ให้ดูตัวส่วน: ตัวส่วน'+(big?'น้อย':'มาก')+'ที่สุด = ชิ้น'+(big?'ใหญ่':'เล็ก')+'ที่สุด → '+FR(k,ans),hint:'ตัวเศษเท่ากัน → ยิ่งแบ่งหลายชิ้น (ตัวส่วนมาก) ชิ้นยิ่งเล็ก เหมือนแบ่งพิซซ่าให้คนเยอะ ๆ ได้ชิ้นเล็กลง'};}
+function gFrLess(){var n=ri(5,12),k=ri(2,n-2),less=Math.random()<0.5,o=[],i,a;
+  if(less){a=ri(k+1,n-1);var w1=shuffle((function(){var r=[];for(var j=1;j<=k;j++)r.push(j);return r;})()).slice(0,2);
+    o.push(O(a+'/'+n,FR(a,n)));for(i=0;i<w1.length;i++)o.push(O(w1[i]+'/'+n,FR(w1[i],n)));
+    return {key:'ls'+k+'/'+n+a,ask:'Fill in the blank. เติมคำตอบ (is less than = น้อยกว่า)',html:FR(k,n)+' is less than ____',cls:'word sent',say:en(fw(k,n)+' is less than what?'),
+      opts:o,ans:a+'/'+n,ok:FR(k,n)+' is less than <b>'+FR(a,n)+'</b> เพราะ '+k+' น้อยกว่า '+a,hint:'is less than = น้อยกว่า → ต้องหาเศษส่วนที่มากกว่า '+FR(k,n)+' (ตัวเศษมากกว่า '+k+')'};}
+  a=ri(1,k-1);var w2=shuffle((function(){var r=[];for(var j=k;j<n;j++)r.push(j);return r;})()).slice(0,2);
+  o.push(O(a+'/'+n,FR(a,n)));for(i=0;i<w2.length;i++)o.push(O(w2[i]+'/'+n,FR(w2[i],n)));
+  return {key:'mr'+k+'/'+n+a,ask:'Fill in the blank. เติมคำตอบ (is more than = มากกว่า)',html:FR(k,n)+' is more than ____',cls:'word sent',say:en(fw(k,n)+' is more than what?'),
+    opts:o,ans:a+'/'+n,ok:FR(k,n)+' is more than <b>'+FR(a,n)+'</b> เพราะ '+k+' มากกว่า '+a,hint:'is more than = มากกว่า → ต้องหาเศษส่วนที่น้อยกว่า '+FR(k,n)+' (ตัวเศษน้อยกว่า '+k+')'};}
+function gFrWhole(){var n=ri(4,12),k=ri(1,n-1),o=[],i,seen=[];
+  function pr(a,b,c,d){var s=a+'/'+b+'+'+c+'/'+d;if(a<1||c<1||has(seen,s))return;seen.push(s);o.push(O(s,FR(a,b)+' and '+FR(c,d)));}
+  pr(k,n,n-k,n);pr(k,n,k,n);if(n-k+1<=n)pr(k,n,n-k+1,n);pr(k,n,n-k-1,n);pr(k,n+1,n-k,n+1);pr(n-k,n,n-k,n);
+  o=[o[0]].concat(shuffle(o.slice(1)).slice(0,3));
+  return {key:'wh'+k+'/'+n,ask:'What pair of fractions makes a whole? คู่ไหนรวมกันได้ 1 วงเต็ม',html:pie(n,0,90,true)+'<br><small>a whole = เต็ม 1 = '+FR(n,n)+'</small>',cls:'word sent',say:en('What pair of the following fractions makes a whole?'),
+    opts:o,ans:o[0].k,ok:FR(k,n)+' + '+FR(n-k,n)+' = '+FR(n,n)+' = 1 whole เพราะ '+k+' + '+(n-k)+' = '+n,hint:'ตัวส่วนต้องเท่ากัน และตัวเศษรวมกันต้องเท่ากับตัวส่วน ('+n+')'};}
+function gFrAdd(){var n=ri(4,12),a=ri(1,n-2),b=ri(1,n-1-a),add=Math.random()<0.55,ans,html,o;
+  if(add){ans=a+b;html=FR(a,n)+' + '+FR(b,n)+' = ?';o=frOpts(ans,n,[[ans,n+n],[ans+1,n],[ans-1,n]]);
+    if(n+n<=12){}else{o=frOpts(ans,n,[[ans+1,n],[ans-1,n],[ans,n+1]]);}
+    return {key:'fa'+a+'+'+b+'/'+n,ask:'Add the fractions. บวกเศษส่วน',html:html,cls:'word mbig',say:en(fw(a,n)+' plus '+fw(b,n)+' equals?'),
+      opts:o,ans:ans+'/'+n,ok:FR(a,n)+' + '+FR(b,n)+' = '+FR(ans,n),hint:'ตัวส่วนเท่ากัน → บวกเฉพาะตัวเศษ ('+a+' + '+b+') ตัวส่วนเหมือนเดิม ('+n+') ห้ามบวกตัวส่วนนะ'};}
+  var x=a+b;ans=x-a;html=FR(x,n)+' − '+FR(a,n)+' = ?';o=frOpts(ans,n,[[ans+1,n],[x,n],[ans-1,n]]);
+  return {key:'fs'+x+'-'+a+'/'+n,ask:'Subtract the fractions. ลบเศษส่วน',html:html,cls:'word mbig',say:en(fw(x,n)+' minus '+fw(a,n)+' equals?'),
+    opts:o,ans:ans+'/'+n,ok:FR(x,n)+' − '+FR(a,n)+' = '+FR(ans,n),hint:'ตัวส่วนเท่ากัน → ลบเฉพาะตัวเศษ ('+x+' − '+a+') ตัวส่วนเหมือนเดิม ('+n+')'};}
+function gFrMatch(){var x=rnd([[1,10],[3,9],[4,7],[5,12],[8,12],[2,3],[5,8],[3,4],[1,2],[6,11],[2,5],[7,10]]),k=x[0],n=x[1];
+  var o=[O(fw(k,n))],c=shuffle([[1,10],[3,9],[4,7],[5,12],[8,12],[2,3],[5,8],[3,4],[6,11],[2,5]]),i;
+  for(i=0;i<c.length&&o.length<4;i++){if(!(c[i][0]===k&&c[i][1]===n))o.push(O(fw(c[i][0],c[i][1])));}
+  return {key:'fm'+k+'/'+n,ask:'Write the correct meaning. ข้อไหนตรงกับเศษส่วนนี้',html:FR(k,n),cls:'word mbig',say:en('What is the meaning of this fraction?'),
+    opts:o,ans:fw(k,n),ok:FR(k,n)+' = <b>'+fw(k,n)+'</b>',okSay:fw(k,n),hint:'ดูตัวส่วนข้างล่างก่อน: 2 = halves, 3 = thirds, 4 = fourths, 5 = fifths ... 10 = tenths, 12 = twelfths'};}
+
+/* ===== 3. Shapes ===== */
+function nameOpts(list,k){var o=[O(k)],s=shuffle(list),i;for(i=0;i<s.length&&o.length<4;i++)if(s[i].k!==k)o.push(O(s[i].k));return o;}
+function gShName(){var d3=Math.random()<0.45,s=rnd(d3?S3:S2);
+  return {key:'sn'+s.k,ask:'What is this shape called? รูปนี้ชื่ออะไร',html:shp(s.k,130,rnd(COLS)),cls:'word',say:en('What is this shape called?'),
+    opts:nameOpts(d3?S3:S2,s.k),ans:s.k,ok:'<b>'+s.k+'</b> = '+s.th+'<br>'+s.e,okSay:s.k,hint:'ลองนับด้าน และดูว่ามีเส้นโค้งไหมนะ'};}
+function gShRiddle(){var d3=Math.random()<0.5,s=rnd(d3?S3:S2);
+  return {key:'sr'+s.k,ask:'Who am I? ฉันคือรูปอะไร',html:esc(s.r)+tw('แปล: '+esc(s.rt)),cls:'word mq',say:en(s.r),
+    opts:nameOpts(d3?S3:S2,s.k),ans:s.k,ok:'<b>'+s.k+'</b> = '+s.th+' '+shp(s.k,48,'#4a8cff'),okSay:s.k,hint:'แปล: '+s.rt};}
+function gShObj(){var s=rnd(S3),e=rnd(s.o);
+  return {key:'so'+s.k+e,ask:'This object looks like which 3-D shape? ของชิ้นนี้เป็นรูปทรงอะไร',html:'<span style="font-size:80px;line-height:1.2">'+e+'</span>',cls:'word',say:en('This object looks like which 3-D shape?'),
+    opts:nameOpts(S3,s.k),ans:s.k,ok:'<b>'+s.k+'</b> ('+s.th+') '+shp(s.k,48,'#4a8cff')+'<br>'+s.e,okSay:s.k,hint:'ดูว่ามีหน้าเรียบกี่หน้า มีผิวโค้งไหม'};}
+function gShFaces(){var s=rnd(S3);
+  return {key:'sf'+s.k,ask:'How many flat faces? มีหน้าเรียบกี่หน้า',html:shp(s.k,110,rnd(COLS))+'<br>How many flat faces does a '+s.k+' have?',cls:'word sent',say:en('How many flat faces does a '+s.k+' have?'),
+    opts:[O(0),O(1),O(2),O(6)],ans:String(s.f),ok:'A '+s.k+' has <b>'+s.f+'</b> flat face'+(s.f===1?'':'s')+'<br>'+s.e,hint:'flat face = หน้าเรียบ (แบน ๆ วางได้) · curved surface = ผิวโค้ง'};}
+function gShPick(){var d3=Math.random()<0.5,L=d3?S3:S2,s=rnd(L),o=[O(s.k,shp(s.k,80,'#4a8cff'))],x=shuffle(L),i;
+  for(i=0;i<x.length&&o.length<4;i++)if(x[i].k!==s.k)o.push(O(x[i].k,shp(x[i].k,80,'#4a8cff')));
+  return {key:'sp'+s.k,ask:'Which figure is a '+s.k+'? รูปไหนคือ '+s.th,html:esc('Which figure is a '+s.k+'?'),cls:'word sent',say:en('Which figure is a '+s.k+'?'),
+    opts:o,ans:s.k,grid:true,ok:'<b>'+s.k+'</b> = '+s.th+'<br>'+s.e,okSay:s.k,hint:s.k+' = '+s.th+': '+s.e};}
+function gShCount(){var kinds=shuffle(['triangle','circle','square','rectangle']).slice(0,3),cnt=[],tot=[],i,j,items=[],ok=false,n=0;
+  while(!ok&&n<50){cnt=[ri(1,6),ri(1,6),ri(1,6)];ok=cnt[0]!==cnt[1]&&cnt[1]!==cnt[2]&&cnt[0]!==cnt[2];n++;}
+  for(i=0;i<3;i++)for(j=0;j<cnt[i];j++)items.push(kinds[i]);items=shuffle(items);
+  var h='';for(i=0;i<items.length;i++)h+=shp(items[i],46,COLS[i%COLS.length]);
+  var t=ri(0,2);
+  if(t===0){var w=ri(0,2);
+    return {key:'sc'+kinds.join('')+cnt.join(''),ask:'How many '+kinds[w]+'s are there? มีรูป '+sFind(kinds[w]).th+' กี่รูป',html:'<div class="prow">'+h+'</div>',cls:'word',say:en('How many '+kinds[w]+'s are there in the picture?'),
+      pad:true,ans:cnt[w],ok:'มี '+kinds[w]+' '+shp(kinds[w],30)+' ทั้งหมด <b>'+cnt[w]+'</b> รูป',hint:'ชี้นิ้วนับทีละรูปนะ นับเฉพาะ '+kinds[w]+' '+shp(kinds[w],30)};}
+  var most=t===1,best=0;for(i=1;i<3;i++)if(most?cnt[i]>cnt[best]:cnt[i]<cnt[best])best=i;
+  var o=[];for(i=0;i<3;i++)o.push(O(kinds[i]));
+  return {key:'sm'+kinds.join('')+cnt.join('')+t,ask:'Which shape has the '+(most?'most':'least')+' number? รูปไหนมี'+(most?'มากที่สุด':'น้อยที่สุด'),html:'<div class="prow">'+h+'</div>',cls:'word',say:en('From the figure shown, which shape has the '+(most?'most':'least')+' number?'),
+    opts:o,ans:kinds[best],ok:kinds[0]+' = '+cnt[0]+', '+kinds[1]+' = '+cnt[1]+', '+kinds[2]+' = '+cnt[2]+'<br>'+(most?'most มากที่สุด':'least น้อยที่สุด')+' คือ <b>'+kinds[best]+'</b>',hint:'นับแต่ละแบบแยกกัน แล้วเทียบกัน · most = มากที่สุด · least = น้อยที่สุด'};}
+
+/* ===== 4. Patterns ===== */
+var EMO=['🍎','🍌','🍇','⭐','🌙','⚽','🐶','🐱','🌸','🚗','🎈','🐟','⚓','☀️'];
+var PSH=['triangle','circle','square','star','heart','diamond','pentagon','hexagon'];
+var CORES=['AB','ABC','AAB','ABB','AABB','ABBC','ABCC','AABC'];
+function symSet(){var i,o=[];if(Math.random()<0.5){var e=shuffle(EMO);for(i=0;i<4;i++)o.push({k:e[i],h:e[i]});}
+  else{var s=shuffle(PSH),c=shuffle(COLS);for(i=0;i<4;i++)o.push({k:s[i],h:shp(s[i],42,c[i])});}return o;}
+function patSeq(core,len){var o=[],i;for(i=0;i<len;i++)o.push(core.charCodeAt(i%core.length)-65);return o;}
+function qbox(){return '<span class="qm">?</span>';}
+function gPatNext(){var core=rnd(CORES),S=symSet(),L=core.length,len=L*2+ri(1,L+1),seq=patSeq(core,len+1),i,h='';
+  for(i=0;i<len;i++)h+=S[seq[i]].h;h+=qbox();var ans=S[seq[len]],o=[],used=[];
+  for(i=0;i<4;i++){if(i<3||core.indexOf('D')<0){o.push(O(S[i].k,S[i].h));}}o=o.slice(0,4);
+  return {key:'pn'+core+S[0].k+len,ask:'What comes next? อะไรมาต่อ',html:'<div class="prow">'+h+'</div>',cls:'word',say:en('What comes next?'),
+    opts:o,ans:ans.k,pic:true,ok:'ชุดที่ซ้ำกันคือ '+(function(){var s='';for(var j=0;j<L;j++)s+=S[seq[j]].h;return '<span class="prow">'+s+'</span>';})()+' ต่อไปจึงเป็น '+ans.h,hint:'หาชุดที่ซ้ำกันก่อน (ดูว่าเริ่มวนกลับมาตรงไหน) แล้วนับต่อไปทีละอัน'};}
+function gPatMiss(){var core=rnd(CORES),S=symSet(),L=core.length,len=L*3,seq=patSeq(core,len),i,h='';
+  var p1=ri(L,len-L-1),p2=ri(p1+2,len-1);if(p2>=len)p2=len-1;
+  for(i=0;i<len;i++)h+=(i===p1||i===p2)?qbox():S[seq[i]].h;
+  var a=seq[p1],b=seq[p2],o=[],seen=[];function add(x,y){var k=x+'-'+y;if(has(seen,k))return;seen.push(k);o.push(O(k,'<span class="prow">'+S[x].h+' '+S[y].h+'</span>'));}
+  add(a,b);add(b,a);for(i=0;i<8&&o.length<4;i++)add(ri(0,2),ri(0,2));
+  return {key:'pm'+core+S[0].k+p1+p2,ask:'What are missing in order? อะไรหายไป (เรียงจากซ้ายไปขวา)',html:'<div class="prow">'+h+'</div>',cls:'word',say:en('What are missing in order?'),
+    opts:o,ans:a+'-'+b,pic:true,ok:'ช่องแรกคือ '+S[a].h+' ช่องที่สองคือ '+S[b].h,hint:'หาชุดที่ซ้ำกันก่อน แล้วไล่ดูทีละตำแหน่งจนถึงช่อง ? นะ'};}
+function gPatNum(){var st=rnd([2,5,10,10,100,100,-10,-100,50,-5]),a,i,len=5,miss=ri(1,4),h=[],ans;
+  a=st>0?ri(100,999-st*5):ri(-st*5+100,980);if(Math.abs(st)>=10)a=a-a%(Math.abs(st)===100?1:1);
+  for(i=0;i<len;i++){var v=a+i*st;if(i===miss){ans=v;h.push('<span style="color:#e2553f">□</span>');}else h.push(v);}
+  return {key:'pu'+a+'s'+st,ask:'What number is missing? เลขอะไรหายไป',html:h.join(', '),cls:'word sent',say:en('What number is missing in the pattern?'),
+    pad:true,ans:ans,ok:'เพิ่ม'.replace('เพิ่ม',st>0?'เพิ่มขึ้นทีละ '+st:'ลดลงทีละ '+(-st))+' → <b>'+ans+'</b>',hint:'ดูว่าเลขแต่ละตัว'+'เพิ่มขึ้นหรือลดลงทีละเท่าไร (ดูหลักหน่วย หลักสิบ หลักร้อย)'};}
+
+var TOPICS={
+ add:[gAdd,gAdd,gSub,gSub,gMissing,gCalc3,gWordSent,gWordSent,gWordSent,gWordPad,gWordPad,gWordPad],
+ frac:[gFrPic,gFrPic,gFrPart,gFrWord,gFrWord,gFrWhichPic,gFrCompare,gFrCompare,gFrLess,gFrWhole,gFrAdd,gFrAdd,gFrMatch],
+ shape:[gShName,gShName,gShRiddle,gShRiddle,gShRiddle,gShObj,gShFaces,gShPick,gShCount,gShCount],
+ pat:[gPatNext,gPatNext,gPatNext,gPatMiss,gPatMiss,gPatNum]
+};
+TOPICS.mix=[].concat(TOPICS.add,TOPICS.frac,TOPICS.shape,TOPICS.pat.slice(0,4));
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
+  while(out.length<20&&n<2000){q=rnd(g)();n++;var tp=q.key.slice(0,2);
+    if(has(keys,q.key))continue;if(tp===lastType&&n<1500)continue;
+    keys.push(q.key);out.push(q);lastType=tp;}
+  return out;}
+APP._mt={build:build,TOPICS:TOPICS};
+
+/* ---- game engine ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,entry='';
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function renderPad(){var h='',k=['1','2','3','4','5','6','7','8','9','d','0','k'],i;
+  for(i=0;i<k.length;i++)h+='<button data-p="'+k[i]+'"'+(k[i]==='k'?' class="ok"':(k[i]==='d'?' class="del"':''))+'>'+(k[i]==='k'?'ตกลง':(k[i]==='d'?'ลบ':k[i]))+'</button>';
+  $('choices').className='mpad';$('choices').innerHTML=h;}
+function showEntry(){$('built').innerHTML=entry?entry:'&nbsp;';}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;entry='';
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.cls||'word';
+  hide($('built'),!cur.pad);
+  var h='',i;
+  if(cur.pad){showEntry();renderPad();}
+  else{var opts=shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice'+(cur.long?' long':'')+(cur.pic?' pic':'')+'" data-w="'+esc(opts[i].k)+'">'+opts[i].h+'</button>';
+    $('choices').className=cur.grid?'picgrid':'';$('choices').innerHTML=h;}
+  speak(cur.say);
+}
+function padTap(btn){if(locked)return;var p=btn.getAttribute('data-p');
+  if(p==='d'){entry=entry.slice(0,-1);showEntry();return;}
+  if(p==='k'){if(!entry)return;if(entry===String(cur.ans)){showEntry();good(null);$('built').innerHTML='<span style="color:#1f9d55">'+entry+' ✓</span>';}
+    else{bad(null);var e0=entry;$('built').innerHTML='<span style="color:#e2553f;text-decoration:line-through">'+e0+'</span>';entry='';}
+    return;}
+  if(entry.length<4){entry+=p;showEntry();}}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  score++;if(!curRetry)firstTry++;
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  var s=[['th',pr]];if(cur.okSay)s.push(['en',cur.okSay]);else if(cur.pad)s.push(['en',String(cur.ans)]);
+  speak(s);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak([['th',o]]);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===String(cur.ans))good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak([['th',t+' ได้ '+n+' ดาว']]);
+}
+
+/* ---- summary ---- */
+function card(body){return '<div class="rule pcard">'+body+'</div>';}
+function sumHTML(){var h='',i,b;
+  h+='<h2 class="grp">1. บวก ลบ และโจทย์ปัญหา</h2>';
+  h+=card('<b>ตั้งหลักให้ตรงกัน</b><br>'+colc(248,255,'+',503)+' &nbsp; '+colc(740,248,'−',492)+'<br><small>บวก: เริ่มจากหลักหน่วย ถ้าเกิน 9 ทด 1 ไปหลักถัดไป<br>ลบ: ถ้าตัวบนน้อยกว่า ยืม 1 จากหลักข้างหน้ามาเป็น 10</small>');
+  h+=card('<b>คำสำคัญในโจทย์ปัญหา</b><table class="mtab">'+
+    '<tr><td><span class="kw">altogether</span><span class="kw">in all</span><span class="kw">total</span></td><td>รวมทั้งหมด → <b>บวก +</b></td></tr>'+
+    '<tr><td><span class="kw">more</span> (sold 95 more)</td><td>มากกว่าอีก → <b>บวก +</b></td></tr>'+
+    '<tr><td><span class="kw">left</span><span class="kw">gave</span><span class="kw">used</span><span class="kw">sold</span></td><td>เหลือ ให้ไป ใช้ไป ขายไป → <b>ลบ −</b></td></tr>'+
+    '<tr><td><span class="kw">how many more ... than</span></td><td>มากกว่ากี่อัน (หาผลต่าง) → <b>ลบ −</b></td></tr>'+
+    '<tr><td><span class="kw">less</span><span class="kw">fewer</span></td><td>น้อยกว่า → <b>ลบ −</b></td></tr>'+
+    '<tr><td><span class="kw">at first</span></td><td>ตอนแรกมีกี่อัน → <b>บวกกลับ</b> ที่ใช้ไป + ที่เหลือ</td></tr></table>');
+  h+=card('<b>วิธีเขียนคำตอบแบบที่โรงเรียน</b><br>Marwin had 515 roses. He gave 208 roses to his friends. He used 175 roses. How many roses does he have now?<br>'+
+    '<small>Number sentence:</small> <b>515 − 208 − 175 = □</b><br><small>คิด:</small> 515 − 208 = 307 แล้ว 307 − 175 = 132<br><small>So,</small> □ = 132<br><small>Answer:</small> <b>He has 132 roses.</b>');
+  h+=card('<b>โจทย์ 2 ขั้น ระวัง!</b><br>"370 in May. This is 127 <u>less</u> than June." → May น้อยกว่า = June มากกว่า<br>June = 370 + 127 = 497 · ทั้งหมด = 370 + 497 = <b>867</b><br><small>Number sentence: 370 + (370 + 127) = □</small>');
+  h+='<h2 class="grp">2. เศษส่วน Fractions</h2>';
+  h+=card('<b>ส่วนต่าง ๆ ของเศษส่วน</b><br>'+pie(7,5,100,true)+' = '+FR(5,7)+'<br><small>ตัวเศษ numerator = 5 (ส่วนที่ระบาย อยู่ข้างบน)<br>ตัวส่วน denominator = 7 (แบ่งเท่า ๆ กันทั้งหมด อยู่ข้างล่าง)</small>');
+  b='<table class="mtab">';var ex=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[5,7],[3,8],[3,9],[1,10],[6,11],[3,12]];
+  for(i=0;i<ex.length;i++)b+='<tr><td class="c">'+FR(ex[i][0],ex[i][1])+'</td><td><b>'+fw(ex[i][0],ex[i][1])+'</b></td><td>'+frTh(ex[i][0],ex[i][1])+'</td></tr>';
+  h+=card('<b>อ่านเศษส่วนเป็นคำภาษาอังกฤษ</b><br><small>ตัวเศษ = เลขปกติ (one, two...) · ตัวส่วน = ลำดับที่ (third, fourth...) · ตัวเศษมากกว่า 1 เติม s</small>'+b+'</table>');
+  h+=card('<b>เปรียบเทียบเศษส่วน</b><br>ตัวส่วนเท่ากัน → ดูตัวเศษ: '+FR(2,7)+' &lt; '+FR(4,7)+' &lt; '+FR(6,7)+'<br>ตัวเศษเท่ากัน → ตัวส่วนน้อย ชิ้นใหญ่กว่า: '+FR(6,8)+' &gt; '+FR(6,9)+' &gt; '+FR(6,12)+'<br><small>is less than = น้อยกว่า · is more than = มากกว่า · smallest = น้อยที่สุด · greatest = มากที่สุด</small>');
+  h+=card('<b>บวก ลบ และครบ 1 วง (a whole)</b><br>'+FR(4,12)+' + '+FR(1,12)+' = '+FR(5,12)+' &nbsp; '+FR(5,9)+' − '+FR(3,9)+' = '+FR(2,9)+'<br><small>บวก/ลบเฉพาะตัวเศษ ตัวส่วนเหมือนเดิม</small><br>'+FR(2,7)+' and '+FR(5,7)+' = '+FR(7,7)+' = 1 whole<br><small>ตัวเศษรวมกันเท่ากับตัวส่วน = เต็ม 1</small>');
+  h+='<h2 class="grp">3. รูปเรขาคณิต Shapes</h2>';
+  b='<table class="mtab">';for(i=0;i<S2.length;i++)b+='<tr><td class="c">'+shp(S2[i].k,52)+'</td><td><b>'+S2[i].k+'</b><br><small>'+S2[i].th+' · '+S2[i].e+'</small></td></tr>';
+  h+=card('<b>2-D shapes (รูปสองมิติ)</b>'+b+'</table>');
+  b='<table class="mtab">';for(i=0;i<S3.length;i++)b+='<tr><td class="c">'+shp(S3[i].k,56,'#ffb800')+'</td><td><b>'+S3[i].k+'</b> '+S3[i].o.join(' ')+'<br><small>'+S3[i].th+' · '+S3[i].e+'</small></td></tr>';
+  h+=card('<b>3-D shapes (รูปสามมิติ)</b><br><small>flat face = หน้าเรียบ · curved surface = ผิวโค้ง</small>'+b+'</table>');
+  h+='<h2 class="grp">4. แบบรูป Patterns</h2>';
+  h+=card('<b>หาชุดที่ซ้ำกัน</b><div class="prow">'+shp('pentagon',36,'#4a8cff')+shp('triangle',36,'#ffb800')+shp('hexagon',36,'#1f9d55')+' | '+shp('pentagon',36,'#4a8cff')+shp('triangle',36,'#ffb800')+shp('hexagon',36,'#1f9d55')+' | '+shp('pentagon',36,'#4a8cff')+qbox()+'</div><small>ชุดซ้ำคือ ห้าเหลี่ยม-สามเหลี่ยม-หกเหลี่ยม ดังนั้น ? = สามเหลี่ยม</small><br><small>What comes next? = อะไรมาต่อ · What are missing in order? = อะไรหายไป (เรียงตามลำดับ)</small>');
+  h+=card('<b>แบบรูปตัวเลข</b><br>120, 130, 140, <b>150</b>, 160 <small>(เพิ่มทีละ 10)</small><br>900, 800, 700, <b>600</b> <small>(ลดทีละ 100)</small>');
+  return h;}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='mt-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mm');
+  if(m==='sum')show('sum');else if(m)start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='mt-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.pad)padTap(t);else answer(t);}});
+APP.mtHome=function(){show('home');};
 })();
 </script>
 </body>
