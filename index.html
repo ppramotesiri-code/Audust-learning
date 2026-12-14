@@ -2672,12 +2672,13 @@ button.rbentry .rbbar i{display:block;height:12px;background:#ffd84d;border-radi
 <script>
 (function(){
 /* ===== ร้าน Robux: แต้มจากผลสอบ (แยกจากดาว) =====
-   คะแนนสอบเต็ม 20: 19-20 = 200, 17-18 = 100
-   ดีขึ้นจากเทอม 1 (สอบเดียวกัน) ทุก 3 คะแนน +100 สูงสุด +200
-   ภารกิจพิเศษ: สอบที่เทอม 1 ได้ 10-11 ถ้าได้ 15 ขึ้นไป +300
-   ฝึกครบ จ-ศ และได้ดาว 100 ดวงในสัปดาห์นั้น +100
+   คะแนนสอบเต็ม 20: 20 = 90, 19 = 50, 18 = 20, 17 = 10
+   ดีขึ้นจากเทอม 1 (สอบเดียวกัน) ทุก 3 คะแนน +10 สูงสุด +20
+   ภารกิจพิเศษ: สอบที่เทอม 1 ได้ 10-11 ถ้าได้ 15 ขึ้นไป +25
+   ฝึกครบ จ-ศ และได้ดาว 200 ดวงในสัปดาห์นั้น +1 (ต้องยากมาก ตามที่คุณพ่อขอ)
+   (ได้ 18 ทุกวิชา = 1,030 แต้ม ≈ 1 แพ็ก, ได้ 20 ทุกวิชา = 3,220 แต้ม = 3 แพ็ก)
    1,000 แต้ม = 400 Robux (คุณพ่อใส่รหัส 4 ตัวยืนยัน) */
-var KEY='augRbx1',PKEY='augPin1',MEM=null,PMEM='',GOAL=1000,RBX=400;
+var KEY='augRbx1',PKEY='augPin1',MEM=null,PMEM='',GOAL=1000,RBX=400,WK=1,WS=200;
 /* คะแนนเทอม 1 ปีการศึกษา 2569 [กลางภาค, ปลายภาค] เต็ม 20 */
 var SUBJ=[
  ['th','ภาษาไทย',10,14],['ma','คณิตศาสตร์',20,11],['sc','วิทยาศาสตร์และเทคโนโลยี',15,18],['so','สังคมศึกษา ศาสนา และวัฒนธรรม',10,14],
@@ -2688,9 +2689,9 @@ var EX=['กลางภาค','ปลายภาค'];
 function sb(k){for(var i=0;i<SUBJ.length;i++)if(SUBJ[i][0]===k)return SUBJ[i];return null;}
 function base(k,e){var s=sb(k);return s?s[2+e]:null;}
 function calc(k,e,score){var b=base(k,e),r={sc:0,im:0,mi:0};
-  if(score>=19)r.sc=200;else if(score>=17)r.sc=100;
-  if(b!==null&&score>b)r.im=Math.min(200,Math.floor((score-b)/3+1e-9)*100);
-  if(b!==null&&b>=10&&b<=11.5&&score>=15)r.mi=300;
+  if(score>=20)r.sc=90;else if(score>=19)r.sc=50;else if(score>=18)r.sc=20;else if(score>=17)r.sc=10;
+  if(b!==null&&score>b)r.im=Math.min(20,Math.floor((score-b)/3+1e-9)*10);
+  if(b!==null&&b>=10&&b<=11.5&&score>=15)r.mi=25;
   r.t=r.sc+r.im+r.mi;return r;}
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function today(){return ds(new Date());}
@@ -2699,8 +2700,8 @@ function weekDays(off){var d=new Date(),g=d.getDay(),back=(g===0?6:g-1)+7*(off||
 function load(){var o=null;try{var r=window.localStorage.getItem(KEY);if(r)o=JSON.parse(r);}catch(e){}
   o=o||MEM||{};if(!o.ex)o.ex=[];if(!o.wk)o.wk={};if(!o.wc)o.wc=[];if(!o.red)o.red=[];MEM=o;return o;}
 function save(o){MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*100;t-=o.red.length*GOAL;return t;}
-function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*100;}
+function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*WK;t-=o.red.length*GOAL;return t;}
+function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*WK;}
 function getPin(){try{return window.localStorage.getItem(PKEY)||PMEM;}catch(e){return PMEM;}}
 function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
 function stars(){try{return APP._stars.load();}catch(e){return {days:[]};}}
@@ -2710,7 +2711,7 @@ APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];
   var ks=[],k;for(k in o.wk)if(o.wk.hasOwnProperty(k))ks.push(k);if(ks.length>12){ks.sort();delete o.wk[ks[0]];}save(o);}catch(e){}return h;};
 function weekState(off){var o=load(),w=weekDays(off),st=stars(),d=0,i;for(i=0;i<5;i++)if((st.days||[]).indexOf(w[i])>=0)d++;
   return {key:w[0],days:d,w:w,stars:o.wk[w[0]]||0,claimed:o.wc.indexOf(w[0])>=0};}
-function claimable(){var r=[],i;for(i=0;i<=1;i++){var s=weekState(i);if(s.days===5&&s.stars>=100&&!s.claimed)r.push(s.key);}return r;}
+function claimable(){var r=[],i;for(i=0;i<=1;i++){var s=weekState(i);if(s.days===5&&s.stars>=WS&&!s.claimed)r.push(s.key);}return r;}
 
 var view='',msg='',form={k:'',e:0,s:''},del=-1;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -2728,22 +2729,24 @@ function pageHTML(){var o=load(),t=total(o),need=Math.max(0,GOAL-t),h='',i,j;
   if(view==='redeem')h+='<div class="rbbox"><h3>🎁 แลก '+RBX+' Robux</h3>ให้คุณพ่อคุณแม่ใส่รหัส 4 ตัว เพื่อยืนยัน แล้วเติม Robux ให้ในแอป Roblox'+pinHTML('rok')+'</div>';
   /* weekly */
   var ws=weekState(0),wk='',cl=claimable();for(i=0;i<5;i++)wk+='<span class="'+((stars().days||[]).indexOf(ws.w[i])>=0?'ok':'')+'">'+['จ','อ','พ','พฤ','ศ'][i]+'</span>';
-  h+='<div class="rbbox"><h3>📅 ภารกิจประจำสัปดาห์ <b style="float:right;color:#14713f">+100</b></h3>ฝึกในแอปครบ จันทร์-ศุกร์ และได้ดาวรวม 100 ดวงในสัปดาห์นั้น'+
+  h+='<div class="rbbox"><h3>📅 ภารกิจประจำสัปดาห์ <b style="float:right;color:#14713f">+'+WK+'</b></h3>ฝึกในแอปครบ จันทร์-ศุกร์ และได้ดาวรวม '+WS+' ดวงในสัปดาห์นั้น (ยากมาก!)'+
     '<div class="rbwk" style="margin-top:6px">'+wk+' <small>'+ws.days+'/5 วัน</small></div>'+
-    '<div class="rbmeter"><i style="width:'+Math.min(100,ws.stars)+'%"></i></div><small>ดาวสัปดาห์นี้ '+ws.stars+' / 100 ดวง'+(ws.claimed?' · รับแต้มสัปดาห์นี้แล้ว ✅':'')+'</small>';
-  if(cl.length)h+='<button data-r="claim" style="margin:10px 0 0;background:#36d07f;color:#fff;font-weight:bold">🎉 รับ +100 แต้ม!</button>';
+    '<div class="rbmeter"><i style="width:'+Math.min(100,ws.stars/WS*100)+'%"></i></div><small>ดาวสัปดาห์นี้ '+ws.stars+' / '+WS+' ดวง'+(ws.claimed?' · รับแต้มสัปดาห์นี้แล้ว ✅':'')+'</small>';
+  if(cl.length)h+='<button data-r="claim" style="margin:10px 0 0;background:#36d07f;color:#fff;font-weight:bold">🎉 รับ +'+WK+' แต้ม!</button>';
   h+='</div>';
   /* missions */
   var mis='';for(i=0;i<SUBJ.length;i++)for(j=0;j<2;j++){var b=SUBJ[i][2+j];if(b<10||b>11.5)continue;var r=find(o,SUBJ[i][0],j),dn=r>=0&&o.ex[r].br.mi>0;
-    mis+='<div class="rbmis'+(dn?' done':'')+'"><div class="t">'+(dn?'✅ ':'🎯 ')+SUBJ[i][1]+' · '+EX[j]+' <b style="float:right">+300</b></div><small>เทอม 1 ได้ '+b+' · เทอมนี้ได้ 15 ขึ้นไป ภารกิจสำเร็จ!'+(r>=0?' (ได้ '+o.ex[r].s+')':'')+'</small></div>';}
+    mis+='<div class="rbmis'+(dn?' done':'')+'"><div class="t">'+(dn?'✅ ':'🎯 ')+SUBJ[i][1]+' · '+EX[j]+' <b style="float:right">+25</b></div><small>เทอม 1 ได้ '+b+' · เทอมนี้ได้ 15 ขึ้นไป ภารกิจสำเร็จ!'+(r>=0?' (ได้ '+o.ex[r].s+')':'')+'</small></div>';}
   h+='<div class="rbbox"><h3>🦸 ภารกิจพิเศษ</h3>'+mis+'</div>';
   /* rules */
   h+='<div class="rbbox"><h3>⭐ ได้แต้มยังไง</h3>'+
-    '<div class="rbrule"><b class="pt">+200</b>สอบได้ 19-20 คะแนน (เต็ม 20)</div>'+
-    '<div class="rbrule"><b class="pt">+100</b>สอบได้ 17-18 คะแนน</div>'+
-    '<div class="rbrule"><b class="pt">+100</b>ดีขึ้นจากเทอม 1 ทุก 3 คะแนน (สูงสุด +200)</div>'+
-    '<div class="rbrule"><b class="pt">+300</b>ภารกิจพิเศษ: วิชาที่เคยได้ 10-11 ได้ 15 ขึ้นไป</div>'+
-    '<div class="rbrule"><b class="pt">+100</b>ฝึกครบ 5 วัน + 100 ดาว ในสัปดาห์</div>'+
+    '<div class="rbrule"><b class="pt">+90</b>สอบได้เต็ม 20 💯</div>'+
+    '<div class="rbrule"><b class="pt">+50</b>สอบได้ 19</div>'+
+    '<div class="rbrule"><b class="pt">+20</b>สอบได้ 18</div>'+
+    '<div class="rbrule"><b class="pt">+10</b>สอบได้ 17</div>'+
+    '<div class="rbrule"><b class="pt">+10</b>ดีขึ้นจากเทอม 1 ทุก 3 คะแนน (สูงสุด +20)</div>'+
+    '<div class="rbrule"><b class="pt">+25</b>ภารกิจพิเศษ: วิชาที่เคยได้ 10-11 ได้ 15 ขึ้นไป</div>'+
+    '<div class="rbrule"><b class="pt">+'+WK+'</b>ฝึกครบ 5 วัน + '+WS+' ดาว ในสัปดาห์</div>'+
     '<div class="rbrule"><b class="pt">'+GOAL.toLocaleString()+'</b>แต้ม = '+RBX+' Robux</div></div>';
   /* goals per subject */
   var gl='';for(i=0;i<SUBJ.length;i++){gl+='<div class="rbsub"><span class="n">'+SUBJ[i][1]+'</span><br>';
@@ -2798,7 +2801,7 @@ pg.addEventListener('click',function(e){var t=e.target;while(t&&t!==pg&&t.tagNam
     view='';if(c.t>0)confetti();}
   else if(r==='dok'){if(!checkPin()){render();return;}o=load();if(o.ex[del])o.ex.splice(del,1);save(o);view='';del=-1;msg='ลบแล้ว';}
   else if(r==='rok'){if(!checkPin()){render();return;}o=load();if(total(o)>=GOAL){o.red.push(stamp());save(o);msg='🎁 แลกแล้ว '+RBX+' Robux! ยินดีด้วยนะออกัส เก่งมาก!';confetti();}view='';}
-  else if(r==='claim'){o=load();var cl=claimable(),i;for(i=0;i<cl.length;i++)o.wc.push(cl[i]);save(o);msg='🎉 ฝึกครบทั้งสัปดาห์! ได้ +'+(cl.length*100)+' แต้ม';confetti();}
+  else if(r==='claim'){o=load();var cl=claimable(),i;for(i=0;i<cl.length;i++)o.wc.push(cl[i]);save(o);msg='🎉 ฝึกครบทั้งสัปดาห์! ได้ +'+(cl.length*WK)+' แต้ม';confetti();}
   render();window.scrollTo(0,0);},false);
 var g0=APP.go;APP.go=function(id){g0(id);pg.className=id==='subj-rb'?'':'hidden';
   if(id==='subj-rb'){var h=document.getElementById('app-home');if(!/hidden/.test(h.className))h.className+=' hidden';document.body.style.background='#bff0d4';document.body.className='';view='';msg='';del=-1;render();window.scrollTo(0,0);}
