@@ -621,7 +621,8 @@ var PRON=[['Mom','she','he'],['Dad','he','she'],['Tom','he','she'],['Mia','she',
 var TW=[['yesterday','เมื่อวานนี้'],['last night','เมื่อคืนนี้'],['last week','สัปดาห์ที่แล้ว'],['last Sunday','วันอาทิตย์ที่แล้ว'],['last month','เดือนที่แล้ว'],['last year','ปีที่แล้ว'],['two days ago','2 วันที่แล้ว'],['an hour ago','1 ชั่วโมงที่แล้ว'],['three years ago','3 ปีที่แล้ว']];
 var FUT=['tomorrow','next week','next month','next year','every day'];
 function rnd(a){return a[Math.floor(Math.random()*a.length)];}
-function rndV(){return Math.random()<0.3?(function(){var f=[],i;for(i=0;i<VB.length;i++){if(has(VFOCUS,VB[i][0]))f.push(VB[i]);}return rnd(f);})():rnd(VB);}
+var USEDV=[];
+function rndV(){var v,n=0;do{v=Math.random()<0.15?(function(){var f=[],i;for(i=0;i<VB.length;i++){if(has(VFOCUS,VB[i][0]))f.push(VB[i]);}return rnd(f);})():rnd(VB);n++;}while(has(USEDV,v[0])&&n<40);USEDV.push(v[0]);return v;}
 function third(b){if(b==='have')return 'has';if(b==='do')return 'does';if(b==='go')return 'goes';var l=b.charAt(b.length-1),p=b.charAt(b.length-2);if(/(s|sh|ch|x|o)$/.test(b))return b+'es';if(l==='y'&&'aeiou'.indexOf(p)<0)return b.slice(0,-1)+'ies';return b+'s';}
 function wrongs(v){var c=[v[0],third(v[0]),regz(v[0]),v[0]+'ed'],o=[],i;for(i=0;i<c.length;i++){if(c[i]!==v[1]&&!has(o,c[i]))o.push(c[i]);}return o.slice(0,2);}
 function sentence(s,verb,v,t){return s+' '+verb+' '+v[2]+' '+t+'.';}
@@ -752,12 +753,22 @@ var TOPICS={
  sent:[genStory,genStory,genOrder,genFix,fromList(SENT,qSent)],
  did:[genDid,genDid,fromList(DID,qDid)],
  was:[genWasPick,genWasFill,genWasFill,genWasNeg,genWasQ,genWasQ],
- rev:[gThere,gThere,gWW,gMus,gMusQ,gRain,gTick,gVanda]
+ rev:[gThere,gWW,gMus,gMusQ,gRain,gTick,gVanda]
 };
 TOPICS.time.push(genTimeGroup,genTimeGroup);
 TOPICS.mix=[].concat(TOPICS.verb,TOPICS.time,TOPICS.sent,TOPICS.did,TOPICS.was,TOPICS.rev);
-function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q;
-  while(out.length<10&&n<200){q=rnd(g)();n++;if(!has(keys,q.key)){keys.push(q.key);out.push(q);}}
+var ENRK='enRecent1',ENMEM=[];
+function enLoad(){try{var r=window.localStorage.getItem(ENRK);return r?r.split('|'):ENMEM;}catch(e){return ENMEM;}}
+function enSave(l){ENMEM=l.slice(-150);try{window.localStorage.setItem(ENRK,ENMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,gi,lastG=-1,recent=enLoad();USEDV=[];
+  while(out.length<10&&n<600){n++;
+    gi=Math.floor(Math.random()*g.length);
+    if(g.length>2&&g[gi]===g[lastG]&&n<400)continue;
+    var before=USEDV.length;q=g[gi]();
+    var dup=has(keys,q.key)||(n<450&&has(recent,q.key));
+    if(dup){USEDV.length=before;continue;}
+    keys.push(q.key);out.push(q);lastG=gi;}
+  enSave(recent.concat(keys));
   return out;}
 
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
@@ -963,7 +974,6 @@ var QB=[
  ['สุนทรภู่ เก่งเรื่องอะไร?','แต่งกลอน',['ชกมวย','ขี่ช้างออกรบ'],'local'],
  ['องค์กรไหนยกย่องสุนทรภู่ ให้เป็นกวีเอกของโลก?','UNESCO',['FIFA','NASA'],'local'],
  ['วันสุนทรภู่ ตรงกับวันที่เท่าไร?','26 มิถุนายน',['6 เมษายน','23 ตุลาคม'],'local'],
- ['นิราศ คือกลอนที่สุนทรภู่แต่งตอนไหน?','ตอนเดินทาง',['ตอนนอนหลับ','ตอนกินข้าว'],'local'],
  ['ตัวละครข้อไหน อยู่ในเรื่องพระอภัยมณี?','นางเงือก',['หนูน้อยหมวกแดง','ซินเดอเรลล่า'],'local'],
  ['อักษรไทย เกิดขึ้นในสมัยไหน?','สุโขทัย',['อยุธยา','ธนบุรี'],'nat'],
  ['พ่อขุนรามคำแหง จารึกเรื่องราวไว้บนอะไร?','แผ่นหิน (ศิลาจารึก)',['กระดาษ','ใบตอง'],'nat'],
@@ -1002,12 +1012,10 @@ var QB=[
  ['วันจักรี อยู่ในเดือนอะไร?','เมษายน',['ตุลาคม','ธันวาคม'],'day'],
  ['วันพ่อขุนรามคำแหงมหาราช อยู่ในเดือนอะไร?','มกราคม',['มิถุนายน','ตุลาคม'],'day'],
  ['วันพ่อแห่งชาติ (5 ธันวาคม) เป็นวันเกิดของใคร?','รัชกาลที่ 9',['รัชกาลที่ 5','รัชกาลที่ 1'],'day'],
- ['วันพ่อแห่งชาติ ออกัสทำอะไรให้คุณพ่อได้?','กราบขอบคุณคุณพ่อ',['ลอยกระทง','สาดน้ำสงกรานต์'],'day']
 ];
 var TFB=[
  ['ท้าวสุรนารี เป็นกวีเอกของไทย',0,'กวีเอกคือสุนทรภู่ ส่วนท้าวสุรนารีเป็นวีรสตรี','local'],
  ['สุนทรภู่ แต่งเรื่องพระอภัยมณี',1,'สุนทรภู่แต่งนิทานเรื่องพระอภัยมณี','local'],
- ['นิราศ คือกลอนที่เล่าเรื่องการเดินทาง',1,'นิราศ คือกลอนเล่าการเดินทาง','local'],
  ['ย่าโม เป็นชื่อที่ชาวเชียงใหม่เรียกท้าวสุรนารี',0,'ชาวโคราชเรียกท่านว่า ย่าโม','local'],
  ['พ่อขุนรามคำแหง ทรงเลิกทาส',0,'รัชกาลที่ 5 ทรงเลิกทาส','nat'],
  ['อักษรไทย เกิดขึ้นในสมัยสุโขทัย',1,'พ่อขุนรามคำแหงประดิษฐ์อักษรไทยในสมัยสุโขทัย','nat'],
@@ -1188,10 +1196,17 @@ var TOPICS={
 };
 TOPICS.sheet=[gSheet,gSheet,gSheet2,gSheet2,gSheet2,gTF2,gTF2,gTF2];
 TOPICS.mix=[].concat(TOPICS.local,TOPICS.nat,TOPICS.day,[function(){return gMatch('deed',P);}]);
-function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='';
-  while(out.length<20&&n<600){var f=rnd(g);q=f();n++;
-    var tp=q.key.slice(0,2);
-    if(!has(keys,q.key)&&(tp!==lastType||n>300)){keys.push(q.key);out.push(q);lastType=tp;}}
+var HRK='hiRecent1',HMEM=[];
+function loadR(){try{var r=window.localStorage.getItem(HRK);return r?r.split('|'):HMEM;}catch(e){return HMEM;}}
+function saveR(l){HMEM=l.slice(-150);try{window.localStorage.setItem(HRK,HMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],cids=[],n=0,q,lastType='',recent=loadR(),i;
+  while(out.length<20&&n<3000){var f=rnd(g);q=f();n++;
+    var tp=q.key.slice(0,2),c=q.key.slice(2);
+    if(has(cids,c))continue;
+    if(tp===lastType&&n<2000)continue;
+    if(n<1500&&has(recent,c))continue;
+    cids.push(c);out.push(q);lastType=tp;}
+  saveR(recent.concat(cids));
   return out;}
 
 /* ---- game engine ---- */
@@ -1560,10 +1575,10 @@ function dateWrong(m,d){var c=[],o=[],i,k;
   for(i=0;i<c.length;i++){k=c[i][0]+'-'+c[i][1];if(c[i][1]>=1&&c[i][1]<=MDAYS[c[i][0]]&&!(c[i][0]===m&&c[i][1]===d)&&!has(o,k))o.push(k);}
   var a=o.slice(0,1).concat(shuffle(o.slice(1))),r=[];for(i=0;i<2;i++){k=a[i].split('-');r.push({m:+k[0],d:+k[1]});}return r;}
 function dateHint(){return 'จำนะ: ภาษาจีนพูด "เดือน" ก่อน แล้วค่อย "วันที่" เช่น 七月十号 = เดือน 7 วันที่ 10 = 10 กรกฎาคม';}
-function gDateRead(){var t=Math.random()<0.4?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
+function gDateRead(){var t=Math.random()<0.15?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
   return {key:'dr'+t.m+'-'+t.d,ask:'วันที่นี้คือวันอะไร?',html:R(p),say:zs(Z(p)),opts:[ot(dateTh(t.m,t.d)),ot(dateTh(x[0].m,x[0].d)),ot(dateTh(x[1].m,x[1].d))],ans:dateTh(t.m,t.d),
     ok:okLine(p,'วันที่ '+dateTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
-function gDateWrite(){var t=Math.random()<0.4?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
+function gDateWrite(){var t=Math.random()<0.15?rnd(DAYS):rDate(),x=dateWrong(t.m,t.d),p=dateW(t.m,t.d);
   return {key:'dw'+t.m+'-'+t.d,ask:'วันที่นี้ภาษาจีนเขียนว่าอะไร?',html:'📅 '+esc(dateTh(t.m,t.d)),th:true,say:[['th',dateTh(t.m,t.d)]],
     opts:[oz(p),oz(dateW(x[0].m,x[0].d)),oz(dateW(x[1].m,x[1].d))],ans:Z(p),zc:true,long:true,
     ok:okLine(p,'วันที่ '+dateTh(t.m,t.d)),okSay:Z(p),hint:dateHint()};}
@@ -1600,7 +1615,7 @@ function gMatchDay(){var s=shuffle(DAYS).slice(0,3),pairs=[],i,zh=Math.random()<
   for(i=0;i<s.length;i++)pairs.push([zh?R(s[i].z):s[i].e+' '+esc(s[i].n),zh?esc(s[i].n):R(dateW(s[i].m,s[i].d)),s[i].n]);
   return matchQ('md'+s[0].n+s[1].n,zh?'จับคู่ ชื่อจีน กับ วันสำคัญ':'จับคู่ วันสำคัญ กับ วันที่',pairs,zh);}
 /* birthdays: me (7/10) or a family member / teacher */
-function bPick(){if(Math.random()<0.35)return {pi:0,m:BIRTH.m,d:BIRTH.d};var t=rDate();t.pi=ri(0,PPL.length-1);return t;}
+function bPick(){if(Math.random()<0.2)return {pi:0,m:BIRTH.m,d:BIRTH.d};var t=rDate();t.pi=ri(0,PPL.length-1);return t;}
 function bKey(t){return t.pi+':'+t.m+'-'+t.d;}
 function otherP(pi){var x;do{x=ri(0,PPL.length-1);}while(x===pi);return x;}
 function bOpts(t){var x=dateWrong(t.m,t.d),q=otherP(t.pi);return [{m:t.m,d:t.d,pi:t.pi},{m:x[0].m,d:x[0].d,pi:t.pi},{m:t.m,d:t.d,pi:q},{m:x[1].m,d:x[1].d,pi:otherP(t.pi)}];}
@@ -1623,7 +1638,7 @@ function gBirthTiles(){var t=bPick(),d=dateW(t.m,t.d),ph=[PPL[t.pi][0],DE,w('生
 function gMatchBirth(){var ps=shuffle([1,2,3,4,5,6,7,8]).slice(0,3),pairs=[],i,t;
   for(i=0;i<3;i++){t=rDate();pairs.push([R(birth(t.m,t.d,ps[i])),esc(birthTh(t.m,t.d,ps[i])),''+ps[i]]);}
   return matchQ('mb'+ps.join(),'จับคู่ วันเกิด ภาษาจีน กับ ภาษาไทย',pairs,true);}
-function gDateTiles(){var t=Math.random()<0.5?rnd(DAYS):rDate(),p=dateW(t.m,t.d),ph=[num(t.m),[YUE],num(t.d),[HAO]];
+function gDateTiles(){var t=Math.random()<0.2?rnd(DAYS):rDate(),p=dateW(t.m,t.d),ph=[num(t.m),[YUE],num(t.d),[HAO]];
   var q=tilesQ('dt'+t.m+'-'+t.d,'เรียงให้เป็นวันที่ภาษาจีน',(t.n?t.e+' '+esc(t.n)+'<br>':'')+'📅 '+esc(dateTh(t.m,t.d)),ph,dateTh(t.m,t.d));
   q.hint=dateHint();return q;}
 function gBWord(){var b=rnd(BWORDS),o=shuffle(BWORDS),x=[],i;for(i=0;i<o.length&&x.length<2;i++)if(o[i][0]!==b[0]&&o[i][2]!==b[2])x.push(o[i][2]);
@@ -1636,20 +1651,21 @@ var TOPICS={
  date:[gDateRead,gDateRead,gDateWrite,gDateWrite,gMonth,gMonth,gDayDate,gDateDay,gDayZhTh,gDayZhTh,gDayThZh,gDayShi,gMatchDay,gBirthTh,gBirthTh,gBirthZh,gBirthFill,gBirthTiles,gMatchBirth,gDateTiles,gBWord]
 };
 TOPICS.mix=[].concat(TOPICS.adj,TOPICS.num,TOPICS.date);
-var RK='zhRecent2',MEMR=[];
+var RK='zhRecent3',MEMR=[];
 function loadRecent(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):[];}catch(e){return MEMR;}}
-function saveRecent(list){MEMR=list.slice(-120);try{window.localStorage.setItem(RK,MEMR.join('|'));}catch(e){}}
-function build(m){var g=TOPICS[m],out=[],cids=[],n=0,q,lastType='',recent=loadRecent(),dayN=0,birthN=0;
+function saveRecent(list){MEMR=list.slice(-300);try{window.localStorage.setItem(RK,MEMR.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],cids=[],n=0,q,lastType='',recent=loadRecent(),dayN=0,birthN=0,askN={},cap=(m==='num'||m==='adj')?3:2;
   while(out.length<20&&n<3000){var f=rnd(g);q=f();n++;
     var tp=q.key.slice(0,2),c=q.key.slice(2),isDay=false,i;
     for(i=0;i<DAYS.length;i++)if(c===DAYS[i].m+'-'+DAYS[i].d||c.indexOf(DAYS[i].n)>=0)isDay=true;
     var isBirth=(c==='0:'+BIRTH.m+'-'+BIRTH.d);
     if(has(cids,c))continue;
     if(tp===lastType&&n<2000)continue;
-    if(n<1500&&!isDay&&!isBirth&&has(recent,c))continue;
-    if(isDay&&dayN>=(m==='date'?5:3)&&n<2500)continue;
-    if(isBirth&&birthN>=(m==='date'?2:1)&&n<2500)continue;
-    if(isDay)dayN++;if(isBirth)birthN++;
+    if((askN[q.ask]||0)>=cap&&n<2200)continue;
+    if(n<1500&&has(recent,c))continue;
+    if(isDay&&dayN>=(m==='date'?3:2)&&n<2500)continue;
+    if(isBirth&&birthN>=1&&n<2500)continue;
+    if(isDay)dayN++;if(isBirth)birthN++;askN[q.ask]=(askN[q.ask]||0)+1;
     cids.push(c);out.push(q);lastType=tp;}
   saveRecent(recent.concat(cids));
   return out;}
