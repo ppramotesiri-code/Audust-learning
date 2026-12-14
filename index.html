@@ -155,6 +155,10 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
 .earn{display:block;margin-top:8px;font-size:20px;font-weight:bold;color:#e09a00}
 .earn small{display:block;font-size:16px;color:#2b2160;font-weight:normal}
 .prow .shp svg{width:36px;height:36px}
+.xfer{margin-top:10px}
+.xbox{margin-top:10px;font-size:15px;line-height:1.45}
+.xbox textarea{display:block;width:100%;font-size:16px;font-family:inherit;border:2px solid #2b2160;border-radius:12px;padding:6px 8px;margin:6px 0 8px;-webkit-appearance:none;word-break:break-all}
+.xmsg{margin-top:8px;font-weight:bold;color:#1f9d55}
 </style>
 </head>
 <body>
@@ -2316,31 +2320,69 @@ APP.mtHome=function(){show('home');};
 </script>
 <script>
 (function(){
-/* ===== ระบบสะสมดาว (ทุกวิชา) ===== */
+/* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง ===== */
 var KEY='augStars1',MEM=null,STEP=30;
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math'};
+var SUBJ=['en','hi','zh','mt'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math'};
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function newId(){var c='abcdefghijkmnpqrstuvwxyz23456789',s='',i;for(i=0;i<4;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s;}
+/* data: {me:id, dev:{id:{t:n,s:{en:n,...}}}, d:'date', dn:n}  (one record per device, so stars are never counted twice) */
 function load(){var o=null;try{var r=window.localStorage.getItem(KEY);if(r)o=JSON.parse(r);}catch(e){}
-  if(!o)o=MEM||{t:0,s:{},d:'',dn:0};if(!o.s)o.s={};return o;}
+  if(!o)o=MEM||{};
+  if(!o.dev){var id=newId(),old=o;o={me:id,dev:{},d:old.d||'',dn:old.dn||0};o.dev[id]={t:old.t||0,s:old.s||{}};save(o);}
+  if(!o.me||!o.dev[o.me]){o.me=o.me||newId();o.dev[o.me]={t:0,s:{}};save(o);}
+  MEM=o;return o;}
 function save(o){MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-function bankHTML(){var o=load(),t=o.t,got=Math.min(STK.length,Math.floor(t/STEP)),nx=STEP-(t%STEP),h='',i,dn=o.d===today()?o.dn:0;
+function sum(o){var t=0,s={},k,j;for(k in o.dev){if(!o.dev.hasOwnProperty(k))continue;t+=o.dev[k].t||0;for(j=0;j<SUBJ.length;j++)s[SUBJ[j]]=(s[SUBJ[j]]||0)+((o.dev[k].s||{})[SUBJ[j]]||0);}return {t:t,s:s};}
+/* code: AUG-id.t.en.hi.zh.mt_id.t.en.hi.zh.mt  (numbers in base 36) */
+function makeCode(o){var a=[],k,j;for(k in o.dev){if(!o.dev.hasOwnProperty(k))continue;var r=o.dev[k],p=[k,(r.t||0).toString(36)];for(j=0;j<SUBJ.length;j++)p.push(((r.s||{})[SUBJ[j]]||0).toString(36));a.push(p.join('.'));}
+  return 'AUG-'+a.join('_');}
+function readCode(c){c=String(c||'').replace(/\s+/g,'');var m=c.match(/AUG-([a-z0-9._]+)/i);if(!m)return null;
+  var parts=m[1].toLowerCase().split('_'),out={},i,j;
+  for(i=0;i<parts.length;i++){var p=parts[i].split('.');if(p.length<2||!/^[a-z0-9]{4}$/.test(p[0]))return null;
+    var r={t:parseInt(p[1],36)||0,s:{}};for(j=0;j<SUBJ.length;j++)r.s[SUBJ[j]]=parseInt(p[j+2]||'0',36)||0;out[p[0]]=r;}
+  return out;}
+function mergeIn(o,devs){var k,before=sum(o).t;for(k in devs){if(!devs.hasOwnProperty(k))continue;
+  if(!o.dev[k]||(devs[k].t||0)>(o.dev[k].t||0))o.dev[k]=devs[k];}
+  save(o);return sum(o).t-before;}
+var open=false,msg='';
+function bankHTML(){var o=load(),S=sum(o),t=S.t,got=Math.min(STK.length,Math.floor(t/STEP)),nx=STEP-(t%STEP),h='',i,dn=o.d===today()?o.dn:0;
   h+='<div class="tot">⭐ ดาวสะสม <b>'+t+'</b> ดวง</div>';
-  h+='<div class="sm">วันนี้ได้ '+dn+' ดวง';var parts=[];for(var k in NAMES)if(o.s[k])parts.push(NAMES[k]+' '+o.s[k]);if(parts.length)h+=' · '+parts.join(' · ');h+='</div>';
-  if(got<STK.length){h+='<div class="bar"><i style="width:'+Math.round((STEP-nx)/STEP*100)+'%"></i></div><div class="sm">อีก '+nx+' ดาว ได้สติกเกอร์ใหม่ '+STK[got]+'</div>';}
+  h+='<div class="sm">วันนี้ได้ '+dn+' ดวง';var parts=[];for(i=0;i<SUBJ.length;i++)if(S.s[SUBJ[i]])parts.push(NAMES[SUBJ[i]]+' '+S.s[SUBJ[i]]);if(parts.length)h+=' · '+parts.join(' · ');h+='</div>';
+  if(got<STK.length){h+='<div class="bar"><i style="width:'+Math.round((STEP-nx)/STEP*100)+'%"></i></div><div class="sm">อีก '+nx+' ดาว ได้สติกเกอร์ใหม่</div>';}
   else h+='<div class="sm">สะสมสติกเกอร์ครบทุกตัวแล้ว สุดยอด!</div>';
   h+='<div class="stk">';for(i=0;i<got;i++)h+='<span class="got">'+STK[i]+'</span>';if(got<STK.length)h+='<span>❔</span>';h+='</div><div class="sm">สติกเกอร์ '+got+' / '+STK.length+' ตัว (ทุก '+STEP+' ดาว ได้ 1 ตัว)</div>';
+  h+='<button class="small xfer" data-b="toggle">'+(open?'ปิด':'ย้ายดาวไปเครื่องอื่น')+'</button>';
+  if(open){h+='<div class="xbox"><b>1. เครื่องนี้:</b> คัดลอกรหัสนี้ แล้วส่งไปเครื่องอื่น (เช่น ทาง LINE)'+
+    '<textarea id="bank-code" readonly rows="2">'+makeCode(o)+'</textarea><button class="small" data-b="copy">คัดลอกรหัส</button>'+
+    '<br><br><b>2. อีกเครื่อง:</b> วางรหัสจากเครื่องอื่นตรงนี้ แล้วกด "รวมดาว"'+
+    '<textarea id="bank-in" rows="2" placeholder="AUG-..."></textarea><button class="small" data-b="merge">รวมดาว</button>'+
+    (msg?'<div class="xmsg">'+msg+'</div>':'')+
+    '<div class="sm">ดาวจะรวมกันโดยไม่นับซ้ำ ทำซ้ำได้ทุกครั้งที่อยากให้ตรงกัน (ทำทั้งสองทาง ดาวจะเท่ากันทั้งสองเครื่อง)</div></div>';}
   return h;}
 function render(){var el=document.getElementById('bank');if(el)el.innerHTML=bankHTML();}
+var bank=document.getElementById('bank');
+if(bank)bank.addEventListener('click',function(e){var t=e.target;while(t&&t!==bank&&t.tagName!=='BUTTON')t=t.parentNode;if(!t||t===bank)return;
+  var b=t.getAttribute('data-b');
+  if(b==='toggle'){open=!open;msg='';render();}
+  else if(b==='copy'){var ta=document.getElementById('bank-code'),keep=document.getElementById('bank-in').value;
+    try{ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,99999);var ok=document.execCommand('copy');ta.setAttribute('readonly','');msg=ok?'คัดลอกแล้ว นำไปวางในอีกเครื่องได้เลย':'กดค้างที่รหัสแล้วเลือก "คัดลอก" นะครับ';}catch(x){msg='กดค้างที่รหัสแล้วเลือก "คัดลอก" นะครับ';}
+    render();document.getElementById('bank-in').value=keep;}
+  else if(b==='merge'){var v=document.getElementById('bank-in').value,d=readCode(v);
+    if(!d)msg='รหัสไม่ถูกต้อง ลองคัดลอกใหม่อีกครั้งนะ (ต้องขึ้นต้นด้วย AUG-)';
+    else{var add=mergeIn(load(),d);msg=add>0?'รวมดาวแล้ว! ได้เพิ่ม '+add+' ดวง':'ดาวในเครื่องนี้ตรงกับรหัสแล้ว';}
+    render();}
+},false);
 /* called by every subject at the end of a round: n = stars earned in the round */
-APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before=Math.floor(o.t/STEP),td=today();
+APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before=Math.floor(sum(o).t/STEP),td=today(),me=o.dev[o.me];
   if(o.d!==td){o.d=td;o.dn=0;}
-  o.t+=n;o.dn+=n;o.s[subj]=(o.s[subj]||0)+n;save(o);
-  var after=Math.floor(o.t/STEP),h='<span class="earn">+'+n+' ดาว เข้ากระปุก! ตอนนี้มี ⭐ '+o.t+' ดวง';
+  me.t=(me.t||0)+n;o.dn+=n;me.s=me.s||{};me.s[subj]=(me.s[subj]||0)+n;save(o);
+  var T=sum(o).t,after=Math.floor(T/STEP),h='<span class="earn">+'+n+' ดาว เข้ากระปุก! ตอนนี้มี ⭐ '+T+' ดวง';
   if(after>before&&before<STK.length){var nw='';for(var i=before;i<Math.min(after,STK.length);i++)nw+=STK[i];h+='<small>ได้สติกเกอร์ใหม่ '+nw+' ไปดูที่หน้าแรกได้เลย!</small>';}
-  else if(after<STK.length)h+='<small>อีก '+(STEP-(o.t%STEP))+' ดาว ได้สติกเกอร์ใหม่</small>';
+  else if(after<STK.length)h+='<small>อีก '+(STEP-(T%STEP))+' ดาว ได้สติกเกอร์ใหม่</small>';
   return h+'</span>';};
-var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home')render();};
+APP._stars={load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum};
+var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home'){open=false;msg='';render();}};
 render();
 })();
 </script>
