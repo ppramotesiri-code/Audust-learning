@@ -159,6 +159,14 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
 .xbox{margin-top:10px;font-size:15px;line-height:1.45}
 .xbox textarea{display:block;width:100%;font-size:16px;font-family:inherit;border:2px solid #2b2160;border-radius:12px;padding:6px 8px;margin:6px 0 8px;-webkit-appearance:none;word-break:break-all}
 .xmsg{margin-top:8px;font-weight:bold;color:#1f9d55}
+.mode.lmode{background:#e9f1ff;text-align:center;font-size:22px}
+.lhide .word,#subj-mt .lhide .ask{display:none}
+.lprompt{font-size:22px;font-weight:bold;color:#4a8cff;margin:6px 0 10px}
+.lprompt small{display:block;font-size:15px;color:#5a4f8f;font-weight:normal}
+.lhide button.small{font-size:24px;min-height:64px;padding:10px 26px;background:#ffd84d}
+button.busy{opacity:.45}
+.cool button,.lwait button{opacity:.45}
+.mpad.cool button,.mpad.lwait button{opacity:.45}
 </style>
 </head>
 <body>
@@ -841,7 +849,7 @@ function tileTap(btn){
 }
 function good(btn){
   var msg=$('msg');locked=true;if(btn)btn.className+=' right';
-  score++;if(!curRetry)firstTry++;
+  if(!curRetry){score++;firstTry++;}
   $('pupGame').innerHTML=pup('happy');
   msg.innerHTML='<b>'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</b><br>'+cur.ok;
   hide($('fb'),false);hide($('next'),false);
@@ -1249,7 +1257,6 @@ function ask(){
   else{var opts=shuffle(cur.opts);
     for(i=0;i<opts.length;i++)h+='<button class="choice th'+(cur.long||opts[i].length>14?' long':'')+'" data-w="'+esc(opts[i])+'">'+esc(opts[i])+'</button>';
     $('choices').className='';$('choices').innerHTML=h;}
-  speak(cur.say);
 }
 function renderTiles(){
   var h='',i,w=[];
@@ -1292,7 +1299,7 @@ function matchTap(btn){
 }
 function good(btn){
   locked=true;if(btn)btn.className+=' right';
-  score++;if(!curRetry)firstTry++;
+  if(!curRetry){score++;firstTry++;}
   var pr=rnd(PRAISE);
   $('pupGame').innerHTML=PUP('happy');
   $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
@@ -1711,7 +1718,6 @@ function ask(){
   else{var opts=shuffle(cur.opts);
     for(i=0;i<opts.length;i++)h+='<button class="choice '+(cur.zc?'zc':'zt')+(cur.long?' long':'')+'" data-w="'+esc(opts[i].k)+'">'+opts[i].h+'</button>';
     $('choices').className='';$('choices').innerHTML=h;}
-  speak(cur.say);
 }
 function renderTiles(){
   var h='',i,w2=[];
@@ -1758,7 +1764,7 @@ function matchTap(btn){
 }
 function good(btn){
   locked=true;if(btn)btn.className+=' right';
-  score++;if(!curRetry)firstTry++;
+  if(!curRetry){score++;firstTry++;}
   var pr=rnd(PRAISE);
   $('pupGame').innerHTML=PUP('happy');
   $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
@@ -2180,6 +2186,10 @@ var TOPICS={
  pat:[gPatNext,gPatNext2,gPatMiss,gPatNum,gPatRule]
 };
 TOPICS.mix=[].concat(TOPICS.add,TOPICS.frac,TOPICS.shape,TOPICS.pat);
+function gFrHear(){var f=frq(),k=f[0],n=f[1];
+  return {key:'fh'+k+'/'+n,ask:'Listen and choose the fraction. ฟังแล้วเลือกเศษส่วน',html:esc(fw(k,n)),cls:'word',say:en(fw(k,n)),
+    opts:frOpts(k,n,[[n,k],[k,n+1],[n-k,n]]),ans:k+'/'+n,ok:'<b>'+fw(k,n)+'</b> = '+FR(k,n),okSay:fw(k,n),hint:'คำแรกคือตัวเศษ (ข้างบน) คำหลังคือตัวส่วน (ข้างล่าง)'};}
+TOPICS.listen=[gWordPad,gWordSent,gOp,gShRiddle,gFrHear,gFrCompare,gFrLess,gShFaces,gShSides,gSh2D3D,gAdd,gSub,gCalc3,gMissing];
 var WT={wp:'ws',ws:'ws',op:'ws',ad:'ad',sb:'ad',fp:'pic',fn:'pic',fc:'pic',cp:'cp',cn:'cp',ls:'ls',mr:'ls',fa:'fa',fs:'fa',fw:'fw',fW:'fw',fm:'fw',sc:'sc',sm:'sc',pn:'pn',p2:'pn'};
 var RK='mtRecent1',MEMR=[];
 function loadRecent(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):MEMR;}catch(e){return MEMR;}}
@@ -2223,7 +2233,6 @@ function ask(){
   else{var opts=shuffle(cur.opts);
     for(i=0;i<opts.length;i++)h+='<button class="choice'+(cur.long?' long':'')+(cur.pic?' pic':'')+'" data-w="'+esc(opts[i].k)+'">'+opts[i].h+'</button>';
     $('choices').className=cur.grid?'picgrid':'';$('choices').innerHTML=h;}
-  speak(cur.say);
 }
 function padTap(btn){if(locked)return;var p=btn.getAttribute('data-p');
   if(p==='d'){entry=entry.slice(0,-1);showEntry();return;}
@@ -2233,7 +2242,7 @@ function padTap(btn){if(locked)return;var p=btn.getAttribute('data-p');
   if(entry.length<4){entry+=p;showEntry();}}
 function good(btn){
   locked=true;if(btn)btn.className+=' right';
-  score++;if(!curRetry)firstTry++;
+  if(!curRetry){score++;firstTry++;}
   var pr=rnd(PRAISE);
   $('pupGame').innerHTML=PUP('happy');
   $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
@@ -2261,7 +2270,6 @@ function finish(){
   var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
   $('endTitle').innerHTML=t;
   $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
-  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'mt');
   $('pupEnd').innerHTML=PUP('happy');
   show('end');speak([['th',t+' ได้ '+n+' ดาว']]);
 }
@@ -2384,6 +2392,65 @@ APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before
 APP._stars={load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum};
 var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home'){open=false;msg='';render();}};
 render();
+})();
+</script>
+<script>
+(function(){
+/* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
+var SUBS=['en','hi','zh','mt'],LISTEN={en:1,zh:1,mt:1};
+var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
+APP.listen='';
+function el(id){return document.getElementById(id);}
+function now(){return new Date().getTime();}
+function isHidden(e){return !e||/\bhidden\b/.test(e.className||'');}
+function speaking(){try{return window.speechSynthesis&&window.speechSynthesis.speaking&&now()-spokeAt<20000;}catch(e){return false;}}
+try{var ss=window.speechSynthesis,sp0=ss.speak;ss.speak=function(u){spokeAt=now();return sp0.call(ss,u);};}catch(e){}
+function up(t,stop){while(t&&t!==document&&t!==stop){if(t.tagName==='BUTTON')return t;t=t.parentNode;}return null;}
+function inside(t,id){while(t&&t!==document){if(t.id===id)return true;t=t.parentNode;}return false;}
+function subjOf(t){while(t&&t!==document){var m=/^subj-(\w\w)$/.exec(t.id||'');if(m)return m[1];t=t.parentNode;}return '';}
+function isListenCtl(t){while(t&&t!==document){var id=t.id||'',c=t.className||'';
+  if(/-say$/.test(id)||(/\bpcard\b/.test(c))||(/\bex\b/.test(c)&&(inside(t,'en-rules')||inside(t,'en-stories'))))return true;t=t.parentNode;}return false;}
+/* mark listen buttons while a sound is playing */
+setInterval(function(){var b=speaking(),i,e;for(i=0;i<SUBS.length;i++){e=el(SUBS[i]+'-say');if(e){var has=/\bbusy\b/.test(e.className);if(b&&!has)e.className+=' busy';else if(!b&&has)e.className=e.className.replace(/\s*busy/g,'');}}
+  if(heardWait&&!b&&now()-spokeAt>400){heardWait=false;needHear=false;var s=APP.listen;if(s){unlock[s]=now()+200;var c=el(s+'-choices');if(c)c.className=c.className.replace(/\s*lwait/g,'');}}},150);
+
+var starting=false;
+document.addEventListener('click',function(e){if(starting)return;var t=e.target,s=subjOf(t);if(!s)return;
+  /* 1. sounds play one at a time */
+  if(isListenCtl(t)){if(speaking()){e.stopPropagation();e.preventDefault();return;}
+    if(/-say$/.test((up(t)||{}).id||'')&&APP.listen===s&&needHear){heardWait=true;spokeAt=now();setTimeout(function(){if(heardWait&&!speaking()&&now()-spokeAt>2500){heardWait=false;needHear=false;var c=el(s+'-choices');if(c)c.className=c.className.replace(/\s*lwait/g,'');unlock[s]=now();}},2600);}
+    return;}
+  var b=up(t);if(!b)return;
+  /* 2. listening mode on/off from the subject home */
+  if(inside(b,s+'-home')){var l=b.getAttribute('data-listen');
+    if(l){APP.listen=s;if(s!=='mt'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
+    APP.listen='';return;}
+  /* 3. no rushing: answer buttons wait a moment after a new question and after a wrong answer */
+  if(inside(b,s+'-choices')){var c=el(s+'-choices');
+    if(now()<(unlock[s]||0)||(APP.listen===s&&needHear)){e.stopPropagation();e.preventDefault();return;}
+    if(/\b(tile|mbtn)\b/.test(b.className)||/\bmpad\b/.test(c.className)&&b.getAttribute('data-p')!=='k')return;
+    var m=el(s+'-msg'),before=m?m.innerHTML:'';
+    setTimeout(function(){var fb=el(s+'-fb');if(!isHidden(fb)&&isHidden(el(s+'-next'))&&m&&m.innerHTML!==before){unlock[s]=now()+COOL;c.className+=' cool';setTimeout(function(){c.className=c.className.replace(/\s*cool/g,'');},COOL);}},0);
+    return;}
+  if(b.id===s+'-next'&&now()<(nextAt[s]||0)){e.stopPropagation();e.preventDefault();}
+},true);
+
+/* watch each game: new question / answer shown */
+function watch(s){var w=el(s+'-word'),n=el(s+'-next');if(!w||!n||!window.MutationObserver)return;
+  new MutationObserver(function(){unlock[s]=now()+900;var card=w.parentNode,say=el(s+'-say'),c=el(s+'-choices');
+    var L=APP.listen===s&&!isHidden(say);
+    card.className=card.className.replace(/\s*lhide/g,'')+(L?' lhide':'');
+    needHear=L;heardWait=false;if(c)c.className=c.className.replace(/\s*(lwait|cool)/g,'')+(L?' lwait':'');
+    var p=el(s+'-lp');if(!p){p=document.createElement('div');p.id=s+'-lp';p.className='lprompt';card.insertBefore(p,say);}
+    p.innerHTML=L?'🎧 Listening test<br><small>กดฟังโจทย์ให้จบก่อน แล้วค่อยเลือกคำตอบนะ</small>':'';}).observe(w,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(){if(!isHidden(n)){nextAt[s]=now()+NEXTW;var card=w.parentNode;card.className=card.className.replace(/\s*lhide/g,'');var p=el(s+'-lp');if(p)p.innerHTML='';needHear=false;}}).observe(n,{attributes:true,attributeFilter:['class']});}
+for(var i=0;i<SUBS.length;i++)watch(SUBS[i]);
+/* listening buttons on language subjects */
+for(var k in LISTEN){var h=el(k+'-home');if(!h)continue;var big=h.querySelector('.mode.big');if(!big||h.querySelector('[data-listen]'))continue;
+  var nb=document.createElement('button');nb.className='mode lmode';nb.setAttribute('data-listen',k);if(k==='mt')nb.setAttribute('data-mm','listen');
+  nb.innerHTML='🎧 Listening test<small>ไม่เห็นโจทย์ ต้องฟังเสียงแล้วเลือกคำตอบ เหมือนสอบฟังที่โรงเรียน</small>';
+  big.parentNode.insertBefore(nb,big.nextSibling);}
+var g0=APP.go;APP.go=function(id){APP.listen='';g0(id);};
 })();
 </script>
 </body>
