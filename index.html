@@ -621,7 +621,8 @@ var PRON=[['Mom','she','he'],['Dad','he','she'],['Tom','he','she'],['Mia','she',
 var TW=[['yesterday','เมื่อวานนี้'],['last night','เมื่อคืนนี้'],['last week','สัปดาห์ที่แล้ว'],['last Sunday','วันอาทิตย์ที่แล้ว'],['last month','เดือนที่แล้ว'],['last year','ปีที่แล้ว'],['two days ago','2 วันที่แล้ว'],['an hour ago','1 ชั่วโมงที่แล้ว'],['three years ago','3 ปีที่แล้ว']];
 var FUT=['tomorrow','next week','next month','next year','every day'];
 function rnd(a){return a[Math.floor(Math.random()*a.length)];}
-function rndV(){return Math.random()<0.3?(function(){var f=[],i;for(i=0;i<VB.length;i++){if(has(VFOCUS,VB[i][0]))f.push(VB[i]);}return rnd(f);})():rnd(VB);}
+var USEDV=[];
+function rndV(){var v,n=0;do{v=Math.random()<0.15?(function(){var f=[],i;for(i=0;i<VB.length;i++){if(has(VFOCUS,VB[i][0]))f.push(VB[i]);}return rnd(f);})():rnd(VB);n++;}while(has(USEDV,v[0])&&n<40);USEDV.push(v[0]);return v;}
 function third(b){if(b==='have')return 'has';if(b==='do')return 'does';if(b==='go')return 'goes';var l=b.charAt(b.length-1),p=b.charAt(b.length-2);if(/(s|sh|ch|x|o)$/.test(b))return b+'es';if(l==='y'&&'aeiou'.indexOf(p)<0)return b.slice(0,-1)+'ies';return b+'s';}
 function wrongs(v){var c=[v[0],third(v[0]),regz(v[0]),v[0]+'ed'],o=[],i;for(i=0;i<c.length;i++){if(c[i]!==v[1]&&!has(o,c[i]))o.push(c[i]);}return o.slice(0,2);}
 function sentence(s,verb,v,t){return s+' '+verb+' '+v[2]+' '+t+'.';}
@@ -752,12 +753,22 @@ var TOPICS={
  sent:[genStory,genStory,genOrder,genFix,fromList(SENT,qSent)],
  did:[genDid,genDid,fromList(DID,qDid)],
  was:[genWasPick,genWasFill,genWasFill,genWasNeg,genWasQ,genWasQ],
- rev:[gThere,gThere,gWW,gMus,gMusQ,gRain,gTick,gVanda]
+ rev:[gThere,gWW,gMus,gMusQ,gRain,gTick,gVanda]
 };
 TOPICS.time.push(genTimeGroup,genTimeGroup);
 TOPICS.mix=[].concat(TOPICS.verb,TOPICS.time,TOPICS.sent,TOPICS.did,TOPICS.was,TOPICS.rev);
-function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q;
-  while(out.length<10&&n<200){q=rnd(g)();n++;if(!has(keys,q.key)){keys.push(q.key);out.push(q);}}
+var ENRK='enRecent1',ENMEM=[];
+function enLoad(){try{var r=window.localStorage.getItem(ENRK);return r?r.split('|'):ENMEM;}catch(e){return ENMEM;}}
+function enSave(l){ENMEM=l.slice(-150);try{window.localStorage.setItem(ENRK,ENMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,gi,lastG=-1,recent=enLoad();USEDV=[];
+  while(out.length<10&&n<600){n++;
+    gi=Math.floor(Math.random()*g.length);
+    if(g.length>2&&g[gi]===g[lastG]&&n<400)continue;
+    var before=USEDV.length;q=g[gi]();
+    var dup=has(keys,q.key)||(n<450&&has(recent,q.key));
+    if(dup){USEDV.length=before;continue;}
+    keys.push(q.key);out.push(q);lastG=gi;}
+  enSave(recent.concat(keys));
   return out;}
 
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
