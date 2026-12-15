@@ -245,6 +245,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 .mode:nth-of-type(5n+2){border-left-color:#4a8cff}.mode:nth-of-type(5n+3){border-left-color:#ff9f1c}.mode:nth-of-type(5n+4){border-left-color:#1fb36b}.mode:nth-of-type(5n+5){border-left-color:#a66bff}.mode:nth-of-type(5n+6){border-left-color:#ff5d5d}
 .mode.big,.mode.lmode{border-left-width:3px;border-left-color:#2b2160}
 @media (prefers-reduced-motion:reduce){*{-webkit-animation:none!important;animation:none!important}}
+.subj.sst{background:#e3dcff}.tiles4 .subj.sst{background:#6c5ce7}#ss-choices.tiles{text-align:center}
 </style>
 </head>
 <body class="onhome">
@@ -264,12 +265,13 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
   <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
   <button class="subj mt" data-subj="subj-mt"><span class="em">➗</span><span class="tx">Math คณิตศาสตร์<small>บวก ลบ โจทย์ปัญหา, เศษส่วน, รูปเรขาคณิต, แบบรูป</small></span></button>
+  <button class="subj sst" data-subj="subj-ss"><span class="em">🗺️</span><span class="tx">Social Studies<small>Needs and Wants, Producer Distributor Consumer</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -368,6 +370,56 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div class="top"><button class="small" id="mt-home3">หน้าแรก</button></div>
   <h1>สรุปบทเรียน</h1>
   <div id="mt-sumBody"></div>
+</div>
+
+</div>
+
+<div id="subj-ss" class="hidden">
+
+<div id="ss-home">
+  <div class="top"><button class="small" id="ss-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="ss-pupHome"></div>
+  <h1>Social Studies</h1>
+  <p>ออกัส มาทบทวน Social Studies กันนะ! โจทย์เป็นภาษาอังกฤษเหมือนใบงานที่โรงเรียน ตอบแล้วมีคำแปลภาษาไทย กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-sm="mix">เล่นเลย!<small>สุ่มข้อจากเรื่องที่ 1 และ 2</small></button>
+  <button class="mode lmode" data-listen="ss" data-sm="listen">🎧 Listening test<small>ไม่เห็นโจทย์ ต้องฟังเสียงแล้วเลือกคำตอบ เหมือนสอบฟังที่โรงเรียน (9 ข้อ)</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-sm="nw">1. Needs and Wants<small>สิ่งที่จำเป็น และสิ่งที่อยากได้: food, water, clothing, shelter, medicine</small></button>
+  <button class="mode" data-sm="ec">2. Economic System<small>Producer, Distributor, Consumer, goods, services, market</small></button>
+  <div class="row"><button class="small" data-sm="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทุกข้อมาจากใบงาน Social Studies คาบปกติ (Unit 1 Needs and Wants, Unit 2 Elements of an Economic System, Review Test และ Listening Test) กด "ฟังโจทย์" เพื่อฟังภาษาอังกฤษ ได้ดาวเฉพาะข้อที่ตอบถูกครั้งแรก</p>
+</div>
+
+<div id="ss-game" class="hidden">
+  <div class="top"><button class="small" id="ss-home1">หน้าแรก</button><span class="score" id="ss-score">0 ดาว</span></div>
+  <div class="bar"><i id="ss-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="ss-ask"></div>
+    <div class="word" id="ss-word"></div>
+    <button class="small" id="ss-say">ฟังโจทย์</button>
+  </div>
+  <div class="built hidden" id="ss-built"></div>
+  <div id="ss-choices"></div>
+  <div class="fb hidden" id="ss-fb"><div class="pupbox" id="ss-pupGame"></div><div class="msg" id="ss-msg"></div></div>
+  <button class="next hidden" id="ss-next">ข้อต่อไป</button>
+</div>
+
+<div id="ss-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="ss-pupEnd"></div>
+    <h1 id="ss-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="ss-stars"></div>
+    <p id="ss-endText"></p>
+  </div>
+  <button class="next" id="ss-again">เล่นอีกรอบ</button>
+  <button id="ss-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="ss-sum" class="hidden">
+  <div class="top"><button class="small" id="ss-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงภาษาอังกฤษ</p>
+  <div id="ss-sumBody"></div>
 </div>
 
 </div>
@@ -604,7 +656,7 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
@@ -612,6 +664,7 @@ function PUP(mood){
     if(id==='subj-so'&&APP.soHome)APP.soHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
+    if(id==='subj-ss'&&APP.ssHome)APP.ssHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
   document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
@@ -2465,6 +2518,297 @@ APP.mtHome=function(){show('home');};
 </script>
 <script>
 (function(){
+/* ===== Social Studies (IEP, ป.2): Needs and Wants, Economic System, Listening test =====
+   ทุกข้อมาจากใบงาน "Social Studies_คาบปกติ" (8 หน้า) เท่านั้น */
+function $(id){return document.getElementById('ss-'+id);}
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---- voices: English for questions, Thai for praise; sentences play one after another ---- */
+var EV=null,TV=null,SEQ=0;
+function pickEn(){try{var vs=window.speechSynthesis.getVoices()||[],i,j,pref=['Samantha','Alex','Ava','Allison','Susan','Karen','Daniel','Google US English','Microsoft Aria','Microsoft Zira'];
+  for(j=0;j<pref.length;j++){for(i=0;i<vs.length;i++){if(vs[i].name.indexOf(pref[j])===0&&/^en/i.test(vs[i].lang))return vs[i];}}
+  for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{EV=pickEn();TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}EV=pickEn();TV=pickTh();};}}catch(e){}
+function utt(t,lang){var u=new SpeechSynthesisUtterance(t);if(lang==='en'){if(!EV)EV=pickEn();u.lang=EV?EV.lang:'en-US';if(EV)u.voice=EV;u.rate=0.85;}else{if(!TV)TV=pickTh();u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;}return u;}
+/* split into sentences and chain them, so a long story is read in short pieces */
+function speak(list){try{window.speechSynthesis.cancel();var my=++SEQ,parts=[],i,j,ss;
+  for(i=0;i<list.length;i++){if(!list[i][1])continue;ss=String(list[i][1]).match(/[^.?!]+[.?!]*/g)||[list[i][1]];
+    for(j=0;j<ss.length;j++){var t=ss[j].replace(/^\s+|\s+$/g,'');if(t)parts.push([list[i][0],t]);}}
+  var k=0;function go(){if(my!==SEQ||k>=parts.length)return;var u=utt(parts[k][1],parts[k][0]);k++;
+    var done=false;u.onend=u.onerror=function(){if(done)return;done=true;setTimeout(go,120);};window.speechSynthesis.speak(u);}
+  go();}catch(e){}}
+
+/* ---- question bank (from the worksheets only) ---- */
+var NW=[],EC=[],LS=[];
+function opts(arr){var o=[];for(var i=0;i<arr.length;i++)o.push({k:arr[i],h:esc(arr[i])});return o;}
+function gapS(s){return esc(s).replace('___','<span class="gap">_____</span>');}
+function sayS(s){return s.replace('___','blank');}
+/* multiple choice */
+function mc(bank,q){q.opts=opts(q.choices);q.long=q.long||false;bank.push(q);}
+
+/* 1. Needs and Wants: picture / word sort (หน้า 3 Activity A, หน้า 5 ข้อ 1-8) */
+var NWPIC=[
+  ['💧','clean water','น้ำสะอาด',1,'p3,p5'],['🤖','toy robot','หุ่นยนต์ของเล่น',0,'p3'],['🥗','healthy food','อาหารที่มีประโยชน์',1,'p3,p5'],
+  ['🎮','video game','วิดีโอเกม',0,'p3,p5'],['👕','clothing','เสื้อผ้า',1,'p3,p5'],['📺','television','โทรทัศน์',0,'p3,p5'],
+  ['🧸','teddy bear','ตุ๊กตาหมี',0,'p5'],['🚗','car','รถยนต์',0,'p5'],['🏠','house','บ้าน ที่อยู่อาศัย (shelter)',1,'p5']];
+(function(){for(var i=0;i<NWPIC.length;i++){var p=NWPIC[i],need=p[3]===1;
+  mc(NW,{key:'nwp'+i,ask:'Is it a NEED or a WANT? (สิ่งที่จำเป็น หรือ สิ่งที่อยากได้)',html:'<span style="font-size:64px">'+p[0]+'</span><span class="cue">'+esc(p[1])+'</span>',cls:'word',
+    say:p[1]+'. Is it a need or a want?',choices:['NEED','WANT'],ans:need?'NEED':'WANT',
+    ok:p[0]+' <b>'+esc(p[1])+'</b> = '+p[2]+' เป็น <b>'+(need?'NEED':'WANT')+'</b><br>'+(need?'ต้องมีเพื่อให้มีชีวิตอยู่ได้':'อยากได้ แต่ไม่มีก็ยังมีชีวิตอยู่ได้'),
+    hint:'NEED = สิ่งที่ต้องมีเพื่อมีชีวิตอยู่ (อาหาร น้ำ เสื้อผ้า ที่อยู่อาศัย ยา)<br>WANT = สิ่งที่อยากได้ แต่ไม่มีก็อยู่ได้'});}})();
+
+/* หน้า 3 Activity B ข้อ 7-10 */
+var B3=['medicine','shelter','needs','wants'];
+var F3=[['Food and water are basic ___ that help us survive.','needs','อาหารและน้ำเป็น<b>สิ่งจำเป็น</b>พื้นฐานที่ช่วยให้เรามีชีวิตอยู่',''],
+  ['Toys and video games are examples of ___.','wants','ของเล่นและวิดีโอเกมเป็นตัวอย่างของ<b>สิ่งที่อยากได้</b>','want'],
+  ['We take ___ to help treat illnesses.','medicine','เรากิน<b>ยา</b>เพื่อช่วยรักษาอาการป่วย','med'],
+  ['A house gives us ___ from rain and bad weather.','shelter','บ้านให้<b>ที่พักพิง</b>กันฝนและอากาศไม่ดี','shel']];
+/* หน้า 5 ข้อ 9-13 */
+var B5=['video game','medicine','water','shelter','food'];
+var F5=[['We need ___ to keep our bodies healthy and strong.','food','เราต้องการ<b>อาหาร</b>เพื่อให้ร่างกายแข็งแรง',''],
+  ['A ___ protects us from danger and bad weather.','shelter','<b>ที่พักพิง</b>ปกป้องเราจากอันตรายและอากาศไม่ดี','shel'],
+  ['We drink ___ to stay alive.','water','เราดื่ม<b>น้ำ</b>เพื่อมีชีวิตอยู่',''],
+  ['A ___ can help us when we are sick.','medicine','<b>ยา</b>ช่วยเราได้เวลาไม่สบาย','med'],
+  ['A ___ is an example of a want.','video game','<b>วิดีโอเกม</b>เป็นตัวอย่างของสิ่งที่อยากได้ (want)','want']];
+function fills(bank,pre,F,B,ask,grpPre){for(var i=0;i<F.length;i++){var f=F[i];
+  mc(bank,{key:pre+i,grp:f[3]?grpPre+f[3]:'',ask:ask,html:gapS(f[0]),cls:'word sent',say:sayS(f[0]),choices:B,ans:f[1],okSay:f[0].replace('___',f[1]),
+    ok:esc(f[0].replace('___',f[1]))+'<br>'+f[2],hint:'อ่านประโยคทั้งประโยค แล้วลองใส่คำทีละคำดูนะ'});}}
+fills(NW,'nwf3',F3,B3,'Choose the correct word. (เลือกคำที่ถูกต้อง)','g');
+fills(NW,'nwf5',F5,B5,'Complete the sentence. (เติมคำให้ถูก)','g');
+
+/* หน้า 3 Activity C ข้อ 11-15 */
+var TH=[['Ben has money to buy a toy or a healthy lunch. He is hungry. What should Ben buy first?',['Toy','Healthy lunch'],'Healthy lunch','เบนหิว ควรซื้อ<b>อาหารกลางวันที่มีประโยชน์</b>ก่อน เพราะอาหารเป็น need'],
+  ['Anna already has shoes, but she wants another pair because it has her favorite cartoon character. What is Anna\'s new pair of shoes?',['Need','Want'],'Want','แอนนามีรองเท้าแล้ว คู่ใหม่ลายการ์ตูนจึงเป็น <b>Want</b> (อยากได้)'],
+  ['It is raining heavily. Tom needs a safe place to stay. What does Tom need?',['Shelter','Television'],'Shelter','ฝนตกหนัก ทอมต้องการ<b>ที่พักพิง (Shelter)</b> ที่ปลอดภัย'],
+  ['Mia wants to buy a doll, but she also needs food for dinner. Which should Mia buy first?',['Food','Doll'],'Food','มีอาต้องซื้อ<b>อาหาร</b>ก่อน เพราะอาหารเป็น need ตุ๊กตาเป็น want'],
+  ['A family buys drinking water before buying a new television. Why should they buy water first? Because water is ...',['Important for survival','More fun to use'],'Important for survival','ซื้อน้ำก่อนเพราะน้ำ<b>สำคัญต่อการมีชีวิตอยู่</b>']];
+(function(){for(var i=0;i<TH.length;i++){var t=TH[i];
+  mc(NW,{key:'nwt'+i,ask:'Think and answer. (อ่านเรื่องแล้วตอบ)',html:esc(t[0]),cls:'word sent',say:t[0],choices:t[1],ans:t[2],long:true,ok:t[3],hint:'ถามตัวเองว่า อะไรต้องมีเพื่อมีชีวิตอยู่ (need) อะไรแค่อยากได้ (want)'});}})();
+
+/* หน้า 6 TRUE / FALSE ข้อ 14-20 */
+var TF=[['Water is a basic need because we need it to survive.',1,'น้ำเป็นสิ่งจำเป็นพื้นฐาน เพราะเราต้องใช้น้ำเพื่อมีชีวิตอยู่',''],
+  ['Toys are more important than food.',0,'ไม่จริง อาหารสำคัญกว่าของเล่น (อาหาร = need ของเล่น = want)',''],
+  ['A shelter protects us from danger and bad weather.',1,'ที่พักพิงปกป้องเราจากอันตรายและอากาศไม่ดี','shel'],
+  ['Wants are things we must have to stay alive.',0,'ไม่จริง สิ่งที่ต้องมีเพื่อมีชีวิตอยู่คือ <b>Needs</b> ไม่ใช่ Wants',''],
+  ['Medicine can help us when we are sick.',1,'ยาช่วยเราได้เวลาไม่สบาย','med'],
+  ['Food, clothing, and shelter are examples of basic needs.',1,'อาหาร เสื้อผ้า ที่พักพิง เป็นสิ่งจำเป็นพื้นฐาน',''],
+  ['We should buy our wants before our needs.',0,'ไม่จริง ต้องซื้อ<b>สิ่งจำเป็น (needs)</b>ก่อนสิ่งที่อยากได้','']];
+(function(){for(var i=0;i<TF.length;i++){var t=TF[i],a=t[1]?'TRUE':'FALSE';
+  mc(NW,{key:'nwtf'+i,grp:t[3]?'g'+t[3]:'',ask:'TRUE or FALSE? (ถูก หรือ ผิด)',html:esc(t[0]),cls:'word sent',say:t[0]+' True or false?',choices:['TRUE','FALSE'],ans:a,
+    ok:'<b>'+a+'</b> · '+t[2],hint:'อ่านช้า ๆ แล้วคิดว่าประโยคนี้ถูกจริงไหม'});}})();
+
+/* หน้า 6 เรียงตัวอักษร ข้อ 21-25 (ตัวอักษรเรียงตามใบงาน) */
+var SP=[['Things we must have to stay alive.','DEEN','NEED','สิ่งที่ต้องมีเพื่อมีชีวิตอยู่ = <b>NEED</b>',''],
+  ['Things we would like to have but do not really need.','TNAWS','WANTS','สิ่งที่อยากได้แต่ไม่จำเป็นจริง ๆ = <b>WANTS</b>',''],
+  ['A place that protects us from danger and bad weather.','HETSLER','SHELTER','ที่ที่ปกป้องเราจากอันตรายและอากาศไม่ดี = <b>SHELTER</b> ที่พักพิง','shel'],
+  ['Something used to treat illnesses.','CIDEMINE','MEDICINE','สิ่งที่ใช้รักษาอาการป่วย = <b>MEDICINE</b> ยา','med'],
+  ['A need that is very important for our survival.','CISABDEEN','BASIC NEED','สิ่งจำเป็นที่สำคัญมากต่อการมีชีวิตอยู่ = <b>BASIC NEED</b> สิ่งจำเป็นพื้นฐาน','']];
+(function(){for(var i=0;i<SP.length;i++){var s=SP[i];
+  NW.push({key:'nwsp'+i,grp:s[4]?'g'+s[4]:'',ask:'Spell the word. แตะตัวอักษรเรียงเป็นคำ',html:esc(s[0])+'<span class="cue">'+s[1].split('').join(' - ')+'</span>',cls:'word sent',
+    say:s[0],spell:s[1].split(''),ans:s[2],okSay:s[2].toLowerCase(),ok:s[3],hint:'คำนี้มี '+s[2].replace(/ /g,'').length+' ตัวอักษร ลองอ่านความหมายอีกทีนะ'});}})();
+
+/* 2. Economic system */
+var ECPIC=[['🏭👷','a worker in a factory','คนงานในโรงงาน ผลิตสินค้า','Producer','p1'],
+  ['🚚📦','a delivery man with boxes','คนขับรถส่งของ ขนสินค้าไปร้าน','Distributor','p1,p4'],
+  ['👨‍👩‍👦🛍️','a family shopping','ครอบครัวซื้อของ ใช้สินค้า','Consumer','p1'],
+  ['🧑‍🌾🌱','a farmer in the field','ชาวนาชาวไร่ ปลูกพืช','Producer','p4'],
+  ['🏪🍎','a shop selling goods','ร้าน/แผงขายของ ส่งต่อสินค้าให้คนซื้อ','Distributor','p4'],
+  ['🧒💵','a child buying at a shop','เด็กซื้อของที่ร้าน','Consumer','p4'],
+  ['🧑‍🍳🍞','a baker making bread','คนทำขนมปัง','Producer','p4']];
+(function(){for(var i=0;i<ECPIC.length;i++){var p=ECPIC[i];
+  mc(EC,{key:'ecp'+i,grp:i===3?'efarm':'',ask:'Who is this? PRODUCER, DISTRIBUTOR or CONSUMER?',html:'<span style="font-size:60px">'+p[0]+'</span><span class="cue">'+esc(p[1])+'</span>',cls:'word',
+    say:p[1]+'. Is this a producer, a distributor or a consumer?',choices:['Producer','Distributor','Consumer'],ans:p[3],
+    ok:p[0]+' '+p[2]+' = <b>'+p[3]+'</b>',hint:'Producer = ผู้ผลิต (ทำ/ปลูก) · Distributor = ผู้จัดจำหน่าย (ขนส่ง/ขายต่อ) · Consumer = ผู้บริโภค (ซื้อ/ใช้)'});}})();
+/* หน้า 1 ลำดับในระบบเศรษฐกิจ */
+mc(EC,{key:'ecord',ask:'Put the Economic System in order. (เรียงลำดับให้ถูก)',html:'🏭 → 🚚 → 🛍️',cls:'word',say:'What is the correct order in an economic system?',
+  choices:['Producer → Distributor → Consumer','Consumer → Producer → Distributor','Distributor → Consumer → Producer'],ans:'Producer → Distributor → Consumer',long:true,
+  ok:'ผลิตที่โรงงาน (Producer) → รถส่งของไปร้าน (Distributor) → ครอบครัวซื้อไปใช้ (Consumer)',hint:'ของต้องถูก<b>ผลิต</b>ก่อน แล้วค่อย<b>ส่ง</b>ไปร้าน แล้วคนถึง<b>ซื้อ</b>ได้'});
+/* หน้า 2 วงคำที่ถูก ข้อ 1-5 */
+var CI=[['A farmer is a ___.',['producer','consumer'],'producer','ชาวนาเป็น<b>ผู้ผลิต</b> เพราะปลูกพืช'],
+  ['The shopkeeper is a ___.',['producer','distributor'],'distributor','เจ้าของร้านเป็น<b>ผู้จัดจำหน่าย</b> ขายสินค้าต่อให้คนซื้อ'],
+  ['A doctor gives ___ to people.',['goods','services'],'services','หมอให้<b>บริการ</b> (services) ไม่ได้ขายของ'],
+  ['We buy chocolate from the ___.',['producer','market'],'market','เราซื้อช็อกโกแลตที่<b>ตลาด/ร้านค้า</b> (market)'],
+  ['A hairdresser offers a ___.',['good','service'],'service','ช่างตัดผมให้<b>บริการ</b> (service)']];
+(function(){for(var i=0;i<CI.length;i++){var c=CI[i];
+  mc(EC,{key:'ecc'+i,grp:i===0?'efarm':'',ask:'Choose the correct word. (เลือกคำที่ถูกต้อง)',html:gapS(c[0]),cls:'word sent',say:sayS(c[0]),choices:c[1],ans:c[2],okSay:c[0].replace('___',c[2]),
+    ok:esc(c[0].replace('___',c[2]))+'<br>'+c[3],hint:'goods = สินค้า (จับต้องได้) · services = บริการ (ทำให้คนอื่น)'});}})();
+/* หน้า 2 เติมคำ ข้อ 1-5 */
+var B2=['goods','consumer','producer','distributor','market'];
+var D2=[['Grows or makes goods or offers services.','producer','ปลูกหรือทำสินค้า หรือให้บริการ = <b>producer</b> ผู้ผลิต','pro'],
+  ['Brings goods to shops for people to buy.','distributor','นำสินค้าไปส่งร้านให้คนซื้อ = <b>distributor</b> ผู้จัดจำหน่าย','dis'],
+  ['Buys or uses goods and services.','consumer','ซื้อหรือใช้สินค้าและบริการ = <b>consumer</b> ผู้บริโภค','con'],
+  ['Things that we can buy, like toys or food.','goods','สิ่งของที่ซื้อได้ เช่น ของเล่น อาหาร = <b>goods</b> สินค้า',''],
+  ['A place where people buy and sell goods.','market','ที่ที่คนซื้อขายสินค้า = <b>market</b> ตลาด','']];
+(function(){for(var i=0;i<D2.length;i++){var d=D2[i];
+  mc(EC,{key:'ecd'+i,grp:d[3]?'e'+d[3]:'',ask:'Which word is it? (คำนี้คืออะไร)',html:esc(d[0]),cls:'word sent',say:d[0],choices:B2,ans:d[1],okSay:d[1],ok:d[2],hint:'อ่านคำสำคัญ: grows/makes = ทำ, brings = ส่ง, buys/uses = ซื้อ/ใช้'});}})();
+/* หน้า 4 Activity B ข้อ 21-25 */
+var B4=['producer','distributor','consumer','economic system','public safety service'];
+var F4=[['A person who makes or grows goods is called a ___.','producer','คนที่ทำหรือปลูกสินค้า เรียกว่า <b>producer</b> ผู้ผลิต','pro'],
+  ['A person who buys or uses goods and services is called a ___.','consumer','คนที่ซื้อหรือใช้สินค้าและบริการ เรียกว่า <b>consumer</b> ผู้บริโภค','con'],
+  ['A person or business that moves goods from producers to shops is called a ___.','distributor','คนหรือบริษัทที่ขนสินค้าจากผู้ผลิตไปร้าน เรียกว่า <b>distributor</b>','dis'],
+  ['The production, distribution, and consumption of goods and services are parts of an ___.','economic system','การผลิต การจัดจำหน่าย และการบริโภค เป็นส่วนของ<b>ระบบเศรษฐกิจ</b> (economic system)',''],
+  ['Police officers and firefighters provide a ___.','public safety service','ตำรวจและนักดับเพลิงให้<b>บริการความปลอดภัยสาธารณะ</b> (public safety service)','saf']];
+(function(){for(var i=0;i<F4.length;i++){var f=F4[i];
+  mc(EC,{key:'ecf'+i,grp:f[3]?'e'+f[3]:'',ask:'Complete the sentence. (เติมคำให้ถูก)',html:gapS(f[0]),cls:'word sent',say:sayS(f[0]),choices:B4,ans:f[1],okSay:f[0].replace('___',f[1]),long:true,
+    ok:esc(f[0].replace('___',f[1]))+'<br>'+f[2],hint:'อ่านประโยคทั้งประโยค แล้วลองใส่คำทีละคำดูนะ'});}})();
+/* หน้า 4 Activity C ข้อ 26-30 */
+var B4C=['Consumer','Public safety service','Producer','Distribution','Distributor'];
+var M4=[['A person who grows vegetables and fruits.','Producer','คนที่ปลูกผักและผลไม้ = <b>Producer</b> ผู้ผลิต','pro'],
+  ['A person who buys food from a market.','Consumer','คนที่ซื้ออาหารจากตลาด = <b>Consumer</b> ผู้บริโภค','con'],
+  ['A person who delivers goods to shops.','Distributor','คนที่ส่งสินค้าไปร้าน = <b>Distributor</b> ผู้จัดจำหน่าย','dis'],
+  ['A service that protects people from danger.','Public safety service','บริการที่ปกป้องผู้คนจากอันตราย = <b>Public safety service</b>','saf'],
+  ['The process of moving goods to shops and markets.','Distribution','<b>การ</b>ขนส่งสินค้าไปร้านและตลาด = <b>Distribution</b> การจัดจำหน่าย<br><small>ระวัง! Distributor = <u>คน</u>ที่ส่งของ · Distribution = <u>การ</u>ส่งของ</small>','']];
+(function(){for(var i=0;i<M4.length;i++){var m=M4[i];
+  mc(EC,{key:'ecm'+i,grp:m[3]?'e'+m[3]:'',ask:'Match the correct meaning. (จับคู่ความหมาย)',html:esc(m[0]),cls:'word sent',say:m[0],choices:B4C,ans:m[1],okSay:m[1],long:true,ok:m[2],
+    hint:'A person = คน · A service = บริการ · The process = การ/ขั้นตอน'});}})();
+
+/* 3. Listening test (หน้า 8 = โจทย์ที่ได้ยิน, หน้า 7 = ตัวเลือก A-D) */
+var STORY='Mr. Jo works at a toy factory. He makes many colorful toys, such as toy cars, dolls, and robots. Mr. Paris puts the toys in his truck and takes them to a toy shop at the shopping mall. On Sunday, Win goes to the shopping mall with his family. His mother buys a toy robot for him. Win is very happy.';
+var STORYTH='มิสเตอร์โจทำงานที่โรงงานของเล่น เขาทำของเล่นสีสวยมากมาย เช่น รถของเล่น ตุ๊กตา และหุ่นยนต์ มิสเตอร์ปารีสเอาของเล่นใส่รถบรรทุกไปส่งร้านของเล่นที่ห้างสรรพสินค้า วันอาทิตย์ วินไปห้างกับครอบครัว แม่ซื้อหุ่นยนต์ของเล่นให้วิน วินดีใจมาก';
+var LQ=[['Which of these is a want?',['Shelter','Clothes','Toys','Medicine'],'Toys','ข้อไหนเป็นสิ่งที่อยากได้ → <b>Toys</b> ของเล่น'],
+  ['What do we need to get energy?',['Air','Football','Healthy food','Television'],'Healthy food','เราต้องการอะไรเพื่อให้มีแรง → <b>Healthy food</b> อาหารที่มีประโยชน์'],
+  ['Which of these is a basic need?',['Chocolate','Novel','Clean water','Ice cream'],'Clean water','ข้อไหนเป็นสิ่งจำเป็นพื้นฐาน → <b>Clean water</b> น้ำสะอาด'],
+  ['Which of these people provides a service?',['Farmer','Factory worker','Waiter','Customer'],'Waiter','ใครให้บริการ → <b>Waiter</b> พนักงานเสิร์ฟ'],
+  ['What do we call a person who buys goods with money?',['A producer','A factory worker','A distributor','A consumer'],'A consumer','คนที่ใช้เงินซื้อสินค้าเรียกว่าอะไร → <b>A consumer</b> ผู้บริโภค'],
+  ['What does Mr. Jo make at the factory?',['Clothes','Toys','Food','Shoes'],'Toys','มิสเตอร์โจทำอะไรที่โรงงาน → <b>Toys</b> ของเล่น'],
+  ['Who is the distributor in the story?',['Mr. Jo','Mr. Paris','Win','Win\'s mother'],'Mr. Paris','ใครเป็นผู้จัดจำหน่าย → <b>Mr. Paris</b> (ขนของเล่นไปส่งร้าน)'],
+  ['Where does Mr. Paris take the toys?',['To the shopping mall','To the hospital','To the school','To the farm'],'To the shopping mall','มิสเตอร์ปารีสเอาของเล่นไปที่ไหน → <b>To the shopping mall</b> ห้างสรรพสินค้า'],
+  ['Who is the consumer in the story?',['Win\'s mother','Win','Mr. Paris','Mr. Jo'],'Win\'s mother','ใครเป็นผู้บริโภค → <b>Win\'s mother</b> แม่ของวิน (เป็นคนซื้อหุ่นยนต์)']];
+(function(){var L='ABCD';for(var i=0;i<LQ.length;i++){var q=LQ[i],o=[],j,st=i>=5;
+  for(j=0;j<q[1].length;j++)o.push({k:q[1][j],h:L.charAt(j)+'. '+esc(q[1][j])});
+  LS.push({key:'ls'+i,fixed:true,opts:o,ans:q[2],long:true,
+    ask:'Listening · Part '+(st?'2 (ฟังนิทาน)':'1')+' · ข้อ '+(i+1),
+    html:(st?'<span class="cue">📖 '+esc(STORY)+'</span>':'')+esc(q[0]),cls:'word sent',
+    say:(st?'Listen to the story. '+STORY+' ':'')+'Number '+(i+1)+'. '+q[0],okSay:q[0]+' '+q[2],
+    ok:q[3]+(st?'<br><small>นิทาน: '+STORYTH+'</small>':''),hint:st?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังอีกครั้งนะ'});}})();
+
+/* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
+var RK='ssRecent1';
+function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
+function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-40)));}catch(e){}}
+function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
+  pool=shuffle(pool);for(i=0;i<pool.length;i++)(has(r,pool[i].key)?b:a).push(pool[i]);
+  var all=a.concat(b);
+  for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
+  return out;}
+function build(m){var qs;
+  if(m==='listen')return LS.slice();
+  if(m==='nw')qs=pick(NW,20);else if(m==='ec')qs=pick(EC,20);else qs=pick(NW.concat(EC),20);
+  var k=[];for(var i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
+APP._ss={build:build,NW:NW,EC:EC,LS:LS};
+
+/* ---- game engine ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,got=[];
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function spelled(){var t=cur.ans,h='',j=0,i;for(i=0;i<t.length;i++){if(t.charAt(i)===' '){h+=' ';continue;}h+=j<got.length?cur.spell[got[j]]:'_';j++;}return h;}
+function renderTiles(){var h='',i;for(i=0;i<cur.spell.length;i++)h+='<button class="tile"'+(has(got,i)?' disabled style="opacity:.3"':'')+' data-t="'+i+'">'+cur.spell[i]+'</button>';
+  h+='<button class="tile undo" data-t="u">ลบ</button>';$('choices').className='tiles';$('choices').innerHTML=h;$('built').innerHTML=esc(spelled()).replace(/ /g,'&nbsp;');}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;got=[];
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.cls||'word';
+  hide($('built'),!cur.spell);
+  if(cur.spell){renderTiles();return;}
+  var o=cur.fixed?cur.opts:shuffle(cur.opts),h='',i;
+  for(i=0;i<o.length;i++)h+='<button class="choice'+(cur.long?' long':'')+'" data-w="'+esc(o[i].k)+'">'+o[i].h+'</button>';
+  $('choices').className='';$('choices').innerHTML=h;
+}
+function tileTap(btn){if(locked)return;var t=btn.getAttribute('data-t');
+  if(t==='u'){got.pop();renderTiles();return;}
+  t=+t;if(has(got,t))return;got.push(t);renderTiles();
+  if(got.length===cur.spell.length){var w=spelled();
+    if(w===cur.ans){good(null);$('built').innerHTML='<span style="color:#1f9d55">'+esc(w)+' ✓</span>';}
+    else{bad(null);$('built').innerHTML='<span style="color:#e2553f;text-decoration:line-through">'+esc(w)+'</span>';got=[];
+      var bt=$('choices').querySelectorAll('.tile');for(var i=0;i<bt.length;i++){bt[i].disabled=false;bt[i].style.opacity='';}}}}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  var s=[['th',pr]];if(cur.okSay)s.push(['en',cur.okSay]);else s.push(['en',cur.ans]);
+  speak(s);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak([['th',o]]);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===String(cur.ans))good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'ss');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak([['th',t+' ได้ '+n+' ดาว']]);
+}
+
+/* ---- summary ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function sumHTML(){var h='';
+  h+='<h2 class="grp">1. Needs and Wants</h2>';
+  h+=card('Needs are things we must have to stay alive.','<b>NEEDS</b> = สิ่งที่จำเป็น ต้องมีเพื่อมีชีวิตอยู่<br>🥗 food · 💧 water · 👕 clothing · 🏠 shelter · 💊 medicine<br><small>basic needs = สิ่งจำเป็นพื้นฐาน · survive = มีชีวิตรอด</small>');
+  h+=card('Wants are things we would like to have but do not really need.','<b>WANTS</b> = สิ่งที่อยากได้ แต่ไม่มีก็อยู่ได้<br>🧸 toys · 🎮 video game · 📺 television · 🚗 car · 🍫 chocolate');
+  h+=card('Buy needs before wants.','<b>ซื้อ needs ก่อน wants เสมอ</b><br><small>หิว → ซื้ออาหารก่อนของเล่น · ฝนตก → ต้องการ shelter</small>');
+  h+=card('Shelter. Medicine.','<b>shelter</b> = ที่พักพิง ปกป้องจากอันตรายและอากาศไม่ดี<br><b>medicine</b> = ยา ใช้รักษาอาการป่วย');
+  h+='<h2 class="grp">2. Economic System</h2>';
+  h+=card('Producer, distributor, consumer.','🏭 <b>Producer</b> ผู้ผลิต: grows or makes goods (farmer, baker, factory worker)<br>🚚 <b>Distributor</b> ผู้จัดจำหน่าย: brings goods to shops (delivery man, shopkeeper)<br>🛍️ <b>Consumer</b> ผู้บริโภค: buys or uses goods and services<br><small>ลำดับ: Producer → Distributor → Consumer</small>');
+  h+=card('Goods and services.','<b>goods</b> = สินค้า ของที่ซื้อได้ (toys, food)<br><b>services</b> = บริการ (doctor, hairdresser, waiter)<br><b>market</b> = ตลาด ที่ซื้อขายสินค้า');
+  h+=card('Distributor. Distribution.','<b>Distributor</b> = <u>คน</u>ที่ส่งของ · <b>Distribution</b> = <u>การ</u>ส่งของไปร้าน');
+  h+=card('Economic system. Public safety service.','<b>economic system</b> = ระบบเศรษฐกิจ (ผลิต → จัดจำหน่าย → บริโภค)<br><b>public safety service</b> = บริการความปลอดภัยสาธารณะ 👮 police officers 🧑‍🚒 firefighters');
+  return h;}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{SEQ++;window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('sumBody').addEventListener('click',function(e){var t=e.target;while(t&&t.id!=='ss-sumBody'){if(t.getAttribute&&t.getAttribute('data-say')){speak([['en',t.getAttribute('data-say')]]);return;}t=t.parentNode;}},false);
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='ss-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-sm');
+  if(m==='sum')show('sum');else if(m)start(m);
+},false);
+on('back',function(){try{SEQ++;window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak([['en',cur.say]]);});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='ss-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.spell)tileTap(t);else answer(t);}});
+APP.ssHome=function(){show('home');};
+})();
+</script>
+<script>
+(function(){
 /* ===== สังคมศึกษา: ทบทวนคาบปกติ (ใบงาน ภาคเรียน 2/2569) — ใช้เฉพาะเนื้อหาในใบงาน ===== */
 /* ตอนที่ 1 ปัจจัยการผลิต */
 var FN=['ทุน','ที่ดิน','แรงงาน','ผู้ประกอบการ'];
@@ -2719,7 +3063,7 @@ APP._soCur=function(){return cur;};
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','so'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',so:'สังคมศึกษา'};
+var SUBJ=['en','hi','zh','mt','so','ss'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',so:'สังคมศึกษา',ss:'Social Studies'};
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function today(){return ds(new Date());}
@@ -2869,7 +3213,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','so'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','so','ss'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
@@ -2895,7 +3239,7 @@ document.addEventListener('click',function(e){if(starting)return;var t=e.target,
   var b=up(t);if(!b)return;
   /* 2. listening mode on/off from the subject home */
   if(inside(b,s+'-home')){var l=b.getAttribute('data-listen');
-    if(l){APP.listen=s;if(s!=='mt'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
+    if(l){APP.listen=s;if(s!=='mt'&&s!=='ss'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
     APP.listen='';return;}
   /* 3. no rushing: answer buttons wait a moment after a new question and after a wrong answer */
   if(inside(b,s+'-choices')){var c=el(s+'-choices');
