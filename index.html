@@ -246,6 +246,9 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 .mode.big,.mode.lmode{border-left-width:3px;border-left-color:#2b2160}
 @media (prefers-reduced-motion:reduce){*{-webkit-animation:none!important;animation:none!important}}
 .subj.sst{background:#e3dcff}.tiles4 .subj.sst{background:#6c5ce7}#ss-choices.tiles{text-align:center}
+.subj.kt{background:#dcefff}
+.psym{display:inline-block;min-width:38px;text-align:center;font-size:32px;line-height:1.3;color:#2b2160}
+.choice .psym{font-size:36px}
 </style>
 </head>
 <body class="onhome">
@@ -270,8 +273,9 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
+  <button class="subj kt" data-subj="subj-kt"><span class="em">📏</span><span class="tx">คณิตศาสตร์<small>ความยาว เครื่องมือวัด, รูปเรขาคณิต แบบรูป, ลำดับการคำนวณ, โจทย์ปัญหา</small></span></button>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -420,6 +424,56 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h1>สรุปบทเรียน</h1>
   <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงภาษาอังกฤษ</p>
   <div id="ss-sumBody"></div>
+</div>
+
+</div>
+
+<div id="subj-kt" class="hidden">
+
+<div id="kt-home">
+  <div class="top"><button class="small" id="kt-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="kt-pupHome"></div>
+  <h1>คณิตศาสตร์</h1>
+  <p>ออกัส มาทบทวนคณิตศาสตร์ก่อนสอบกลางภาคกันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-km="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-km="len">1. ความยาว และเครื่องมือวัด<small>หน่วย มม. ซม. ม. กม., แปลงหน่วย, วัดด้วยไม้บรรทัด, เลือกเครื่องมือวัด</small></button>
+  <button class="mode" data-km="shp">2. รูปเรขาคณิต และแบบรูป<small>ชื่อรูป ห้าเหลี่ยม ลูกบาศก์ ทรงกลม ..., รูปที่หายไป</small></button>
+  <button class="mode" data-km="calc">3. ลำดับการคำนวณ<small>ทำในวงเล็บก่อน เช่น 30 − (12 ÷ 3)</small></button>
+  <button class="mode" data-km="wp">4. โจทย์ปัญหา<small>ประโยคสัญลักษณ์, คูณ หาร, เมตร เซนติเมตร, คำตอบพร้อมหน่วย</small></button>
+  <div class="row"><button class="small" data-km="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบทบทวนกลางภาค 2/2569 (คณิตศาสตร์ ภาษาไทย) ตัวเลขสุ่มใหม่ทุกรอบ รอบละ 20 ข้อ ข้อคิดเลขให้กดตัวเลขตอบเอง ตอบผิดจะมีวิธีคิดให้ และวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="kt-game" class="hidden">
+  <div class="top"><button class="small" id="kt-home1">หน้าแรก</button><span class="score" id="kt-score">0 ดาว</span></div>
+  <div class="bar"><i id="kt-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="kt-ask"></div>
+    <div class="word" id="kt-word"></div>
+    <button class="small" id="kt-say">ฟังเสียง</button>
+  </div>
+  <div class="mbuilt hidden" id="kt-built"></div>
+  <div id="kt-choices"></div>
+  <div class="fb hidden" id="kt-fb"><div class="pupbox" id="kt-pupGame"></div><div class="msg" id="kt-msg"></div></div>
+  <button class="next hidden" id="kt-next">ข้อต่อไป</button>
+</div>
+
+<div id="kt-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="kt-pupEnd"></div>
+    <h1 id="kt-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="kt-stars"></div>
+    <p id="kt-endText"></p>
+  </div>
+  <button class="next" id="kt-again">เล่นอีกรอบ</button>
+  <button id="kt-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="kt-sum" class="hidden">
+  <div class="top"><button class="small" id="kt-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <div id="kt-sumBody"></div>
 </div>
 
 </div>
@@ -656,7 +710,7 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
@@ -664,6 +718,7 @@ function PUP(mood){
     if(id==='subj-so'&&APP.soHome)APP.soHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
+    if(id==='subj-kt'&&APP.ktHome)APP.ktHome();
     if(id==='subj-ss'&&APP.ssHome)APP.ssHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
@@ -2460,6 +2515,7 @@ function finish(){
   var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
   $('endTitle').innerHTML=t;
   $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'mt');
   $('pupEnd').innerHTML=PUP('happy');
   show('end');speak([['th',t+' ได้ '+n+' ดาว']]);
 }
@@ -3059,11 +3115,318 @@ APP._soCur=function(){return cur;};
 </script>
 <script>
 (function(){
+/* ===== คณิตศาสตร์ (ภาษาไทย ป.2): ความยาว เครื่องมือวัด รูปเรขาคณิต แบบรูป ลำดับการคำนวณ โจทย์ปัญหา ===== */
+function $(id){return document.getElementById('kt-'+id);}
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)&&/Kanya|Narisa|Premwadee|Google/i.test(vs[i].name))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}TV=pickTh();};}}catch(e){}
+function sayTh(t){return String(t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/□|_{2,}|\.{3,}/g,' เท่าไร ').replace(/÷/g,' หาร ').replace(/×/g,' คูณ ').replace(/−/g,' ลบ ').replace(/\+/g,' บวก ').replace(/=/g,' เท่ากับ ').replace(/\(/g,' ').replace(/\)/g,' ').replace(/ม\.(?=\s|$)/g,'เมตร').replace(/ซม\./g,'เซนติเมตร').replace(/มม\./g,'มิลลิเมตร').replace(/กม\./g,'กิโลเมตร').replace(/\s+/g,' ');}
+function speak(t){try{if(!t)return;if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(sayTh(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+function O(k,h){return {k:String(k),h:h===undefined?esc(k):h};}
+function numOpts(ans,cands){var o=[ans],i;cands=shuffle(cands);for(i=0;i<cands.length&&o.length<4;i++){var c=cands[i];if(c>=0&&!has(o,c))o.push(c);}
+  var r=[];for(i=0;i<o.length;i++)r.push(O(o[i]));return r;}
+function txtOpts(ans,pool){var o=[O(ans)],p=shuffle(pool),i;for(i=0;i<p.length&&o.length<4;i++)if(p[i]!==ans){var dup=false;for(var j=0;j<o.length;j++)if(o[j].k===p[i])dup=true;if(!dup)o.push(O(p[i]));}return o;}
+var INK='#2b2160';
+var COLS=['#4a8cff','#ffb800','#1f9d55','#ff6f91','#9b6bff','#ff8a3d'];
+/* 2D and 3D shapes */
+function shp(name,s,col){s=s||80;col=col||'#4a8cff';var a='fill="'+col+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"',b='';
+  var u=1;function P(pts){var o=[],i;for(i=0;i<pts.length;i+=2)o.push((pts[i]*u).toFixed(1)+','+(pts[i+1]*u).toFixed(1));return o.join(' ');}
+  function d(str){return str;}
+  var lite='fill="#ffffff" fill-opacity=".35" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"';
+  switch(name){
+  case 'triangle':b='<polygon points="'+P([50,8,94,90,6,90])+'" '+a+'/>';break;
+  case 'square':b='<rect x="'+(12*u)+'" y="'+(12*u)+'" width="'+(76*u)+'" height="'+(76*u)+'" '+a+'/>';break;
+  case 'rectangle':b='<rect x="'+(4*u)+'" y="'+(26*u)+'" width="'+(92*u)+'" height="'+(50*u)+'" '+a+'/>';break;
+  case 'circle':b='<circle cx="'+(50*u)+'" cy="'+(50*u)+'" r="'+(42*u)+'" '+a+'/>';break;
+  case 'semicircle':b='<path d="'+d('M6 72 A44 44 0 0 1 94 72 Z')+'" '+a+'/>';break;
+  case 'quarter circle':b='<path d="'+d('M14 88 L14 12 A76 76 0 0 1 90 88 Z')+'" '+a+'/>';break;
+  case 'pentagon':b='<polygon points="'+P([50,6,94,38,77,92,23,92,6,38])+'" '+a+'/>';break;
+  case 'hexagon':b='<polygon points="'+P([28,8,72,8,94,50,72,92,28,92,6,50])+'" '+a+'/>';break;
+  case 'cube':b='<polygon points="'+P([8,30,62,30,62,92,8,92])+'" '+a+'/><polygon points="'+P([8,30,32,8,88,8,62,30])+'" '+lite+' fill="'+col+'"/><polygon points="'+P([62,30,88,8,88,70,62,92])+'" '+a+'/><polygon points="'+P([62,30,88,8,88,70,62,92])+'" fill="#000" fill-opacity=".18" stroke="none"/><polygon points="'+P([8,30,32,8,88,8,62,30])+'" fill="#fff" fill-opacity=".35" stroke="none"/>';break;
+  case 'cuboid':b='<polygon points="'+P([4,40,70,40,70,90,4,90])+'" '+a+'/><polygon points="'+P([4,40,26,20,96,20,70,40])+'" '+a+'/><polygon points="'+P([4,40,26,20,96,20,70,40])+'" fill="#fff" fill-opacity=".35" stroke="none"/><polygon points="'+P([70,40,96,20,96,70,70,90])+'" '+a+'/><polygon points="'+P([70,40,96,20,96,70,70,90])+'" fill="#000" fill-opacity=".18" stroke="none"/>';break;
+  case 'cylinder':b='<path d="'+d('M18 20 L18 80 A32 12 0 0 0 82 80 L82 20')+'" '+a+'/><ellipse cx="'+(50*u)+'" cy="'+(20*u)+'" rx="'+(32*u)+'" ry="'+(12*u)+'" '+a+'/><ellipse cx="'+(50*u)+'" cy="'+(20*u)+'" rx="'+(32*u)+'" ry="'+(12*u)+'" fill="#fff" fill-opacity=".35" stroke="none"/>';break;
+  case 'cone':b='<path d="'+d('M50 6 L84 80 A34 12 0 0 1 16 80 Z')+'" '+a+'/><path d="'+d('M16 80 A34 12 0 0 1 84 80')+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5,4"/>';break;
+  case 'sphere':b='<circle cx="'+(50*u)+'" cy="'+(50*u)+'" r="'+(42*u)+'" '+a+'/><path d="'+d('M8 50 A42 13 0 0 0 92 50')+'" fill="none" stroke="'+INK+'" stroke-width="2"/><path d="'+d('M8 50 A42 13 0 0 1 92 50')+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5,4"/><circle cx="'+(34*u)+'" cy="'+(32*u)+'" r="'+(9*u)+'" fill="#fff" fill-opacity=".6"/>';break;
+  case 'star':b='<polygon points="'+P([50,5,61,38,96,38,68,59,79,93,50,72,21,93,32,59,4,38,39,38])+'" '+a+'/>';break;
+  case 'heart':b='<path d="'+d('M50 90 C20 68 4 50 6 30 C8 12 32 4 50 24 C68 4 92 12 94 30 C96 50 80 68 50 90 Z')+'" '+a+'/>';break;
+  case 'diamond':b='<polygon points="'+P([50,4,90,50,50,96,10,50])+'" '+a+'/>';break;
+  }
+  return '<span class="shp"><svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+b+'</svg></span>';}
+
+/* ===== 1. หน่วยความยาว ===== */
+var UN=['มิลลิเมตร','เซนติเมตร','เมตร','กิโลเมตร'];
+var UITEMS=[['โอภาสสูง 165',1],['ถนนเส้นนี้ยาว 365',3],['ความสูงของกำแพงบ้าน 2',2],['บ้านหลังนี้สูง 4',2],['ความสูงของตึก 3 ชั้น เท่ากับ 15',2],
+ ['ดินสอแท่งนี้ยาว 18',1],['มดตัวนี้ยาว 5',0],['ยางลบยาว 4',1],['ห้องเรียนยาว 8',2],['ระยะทางจากกรุงเทพฯ ถึงพัทยา 147',3],['เหรียญบาทหนา 2',0],
+ ['ไม้บรรทัดยาว 30',1],['สนามฟุตบอลยาว 100',2],['แม่น้ำเจ้าพระยายาว 372',3],['ต้นมะม่วงสูง 6',2],['ออกัสสูง 125',1],['ระยะทางจากบ้านไปโรงเรียน 5',3],
+ ['รองเท้ายาว 20',1],['ประตูห้องสูง 2',2],['รถยนต์ยาว 4',2],['เล็บนิ้วโป้งยาว 15',0],['ยางลบหนา 8',0],['สมุดกว้าง 21',1],['เชือกกระโดดยาว 3',2],['ภูเขาลูกนี้สูง 2',3],['เมล็ดข้าวยาว 6',0],['ปากกายาว 14',1],['สะพานยาว 250',2]];
+var UNH='มิลลิเมตร = สั้นมาก ๆ (มด เมล็ดข้าว ความหนาเหรียญ) · เซนติเมตร = ของชิ้นเล็ก ๆ ถึงความสูงคน · เมตร = ห้อง บ้าน ต้นไม้ ตึก · กิโลเมตร = ระยะทางไกล ๆ ถนน แม่น้ำ';
+function gUnit(){var x=rnd(UITEMS),a=UN[x[1]];
+  return {key:'un'+x[0],ask:'เลือกหน่วยที่เหมาะสม',html:esc(x[0])+' <span class="gap">______</span>',cls:'word th sent',say:x[0]+' หน่วยอะไร',
+    opts:[O(UN[0]),O(UN[1]),O(UN[2]),O(UN[3])],ans:a,ok:esc(x[0])+' <b>'+a+'</b>',okSay:x[0]+' '+a,hint:UNH};}
+var CONVH='จำไว้: 10 มม. = 1 ซม. · 100 ซม. = 1 ม. · 1,000 ม. = 1 กม.';
+function fmt(n){return n>=1000?String(n).replace(/(\d)(\d{3})$/,'$1,$2'):String(n);}
+function gConv(){var t=ri(0,7),a,b,q,ans,h;
+  if(t===0){a=ri(1,9);b=ri(10,95);q=a+' เมตร '+b+' เซนติเมตร = ____ เซนติเมตร';ans=a*100+b;h=a+' ม. = '+(a*100)+' ซม. แล้วบวก '+b+' ซม. = '+ans+' ซม.';}
+  else if(t===1){a=ri(1,9);b=ri(1,9);q=a+' เมตร '+b+' เซนติเมตร = ____ เซนติเมตร';ans=a*100+b;h='ระวัง! '+a+' ม. = '+(a*100)+' ซม. แล้วบวก '+b+' ซม. = '+ans+' (ไม่ใช่ '+a+b+')';}
+  else if(t===2){a=ri(1,9);q=a+' เมตรครึ่ง = ____ เซนติเมตร';ans=a*100+50;h='ครึ่งเมตร = 50 ซม. ดังนั้น '+a+' เมตรครึ่ง = '+(a*100)+' + 50 = '+ans+' ซม.';}
+  else if(t===3){a=ri(1,9);q=fmt(a*1000)+' เมตร = ____ กิโลเมตร';ans=a;h='1,000 ม. = 1 กม. ดังนั้น '+fmt(a*1000)+' ม. = '+a+' กม.';}
+  else if(t===4){a=ri(1,5);b=rnd([ri(100,900),ri(10,90),ri(1,9)]);q=a+' กิโลเมตร '+b+' เมตร = ____ เมตร';ans=a*1000+b;h=a+' กม. = '+fmt(a*1000)+' ม. แล้วบวก '+b+' ม. = '+fmt(ans)+' ม.';}
+  else if(t===5){a=ri(1,30);q=a+' เซนติเมตร = ____ มิลลิเมตร';ans=a*10;h='1 ซม. = 10 มม. ดังนั้น '+a+' ซม. = '+ans+' มม.';}
+  else if(t===6){a=ri(1,20);b=ri(1,9);q=a+' เซนติเมตร '+b+' มิลลิเมตร = ____ มิลลิเมตร';ans=a*10+b;h=a+' ซม. = '+(a*10)+' มม. แล้วบวก '+b+' มม. = '+ans+' มม.';}
+  else{a=ri(1,9);q=(a*100)+' เซนติเมตร = ____ เมตร';ans=a;h='100 ซม. = 1 ม. ดังนั้น '+(a*100)+' ซม. = '+a+' ม.';}
+  return {key:'cv'+q,ask:'เติมคำตอบให้ถูกต้อง แล้วกดตัวเลขตอบ',html:esc(q).replace('____','<span class="gap">____</span>'),cls:'word th sent',say:q,pad:true,ans:ans,
+    ok:esc(q).replace('____','<b>'+fmt(ans)+'</b>'),hint:h+'<br><small>'+CONVH+'</small>'};}
+function gConvBack(){var a=ri(1,9),b=ri(1,99),cm=a*100+b,ans=a+' ม. '+b+' ซม.',o=[O(ans)],c=[(a)+' ม. '+(b+10)+' ซม.',(a*10)+' ม. '+b+' ซม.',(b)+' ม. '+a+' ซม.',(a+1)+' ม. '+b+' ซม.'],i;
+  for(i=0;i<c.length&&o.length<4;i++)if(c[i]!==ans)o.push(O(c[i]));
+  return {key:'cb'+cm,ask:'ข้อไหนเท่ากัน',html:cm+' เซนติเมตร = ?',cls:'word th sent',say:cm+' เซนติเมตร เท่ากับเท่าไร',opts:o,ans:ans,ok:cm+' ซม. = <b>'+ans+'</b>',hint:'100 ซม. = 1 ม. แยก '+cm+' เป็น '+(a*100)+' กับ '+b};}
+var TOOLS=['ไม้บรรทัด','ไม้เมตร','สายวัดตัว','สายวัดชนิดตลับ'];
+var TITEMS=[['ความยาวของดินสอ',0],['ความยาวของยางลบ',0],['ความกว้างของสมุด',0],['ความยาวของกล่องดินสอ',0],['ความยาวของนิ้วมือ',0],
+ ['ความสูงของรั้วบ้าน',3],['ความยาวสนามตะกร้อ',3],['ความยาวห้องเรียน',3],['ความยาวสระว่ายน้ำ',3],['ความกว้างของถนนหน้าบ้าน',3],['ความสูงของต้นไม้',3],
+ ['ความสูงของโต๊ะนักเรียน',1],['ความกว้างของประตู',1],['ความยาวของกระดานดำ',1],['ความสูงของเก้าอี้',1],
+ ['ความยาวรอบเอว',2],['ความยาวรอบศีรษะ',2],['ความยาวรอบแขน',2],['ความยาวรอบอก',2],['ความยาวรอบลูกบอล',2]];
+var TOOLH='ไม้บรรทัด = ของเล็ก ๆ บนโต๊ะ · ไม้เมตร = ยาวประมาณ 1 เมตร เช่น โต๊ะ ประตู · สายวัดตัว = วัดรอบ ๆ ของที่โค้ง เช่น รอบเอว · สายวัดชนิดตลับ = ของที่ยาวมาก ๆ หลายเมตร เช่น รั้ว สนาม';
+function gTool(){var x=rnd(TITEMS),a=TOOLS[x[1]];
+  return {key:'tl'+x[0],ask:'เลือกเครื่องมือวัดที่เหมาะสมที่สุด',html:'อุปกรณ์ที่ใช้วัด'+esc(x[0])+' คือ <span class="gap">______</span>',cls:'word th sent',say:'อุปกรณ์ที่ใช้วัด'+x[0]+' คืออะไร',
+    opts:[O(TOOLS[0]),O(TOOLS[1]),O(TOOLS[2]),O(TOOLS[3])],ans:a,ok:'วัด'+esc(x[0])+' ใช้ <b>'+a+'</b>',okSay:'วัด'+x[0]+' ใช้'+a,hint:TOOLH};}
+
+/* ===== 2. วัดความยาวด้วยไม้บรรทัด ===== */
+var OBJ=[['ริบบิ้น','#ff6f91'],['ยางลบ','#4a8cff'],['ดินสอ','#ffb800'],['กรรไกร','#9b6bff'],['ปากกา','#1f9d55'],['คลิปหนีบกระดาษ','#ff8a3d'],['หลอดดูด','#e2553f'],['ไส้ดินสอ','#5a4f8f']];
+function ruler(a,b,col){var u=21,x0=12,w=x0*2+15*u,h=86,s='',i;
+  s+='<rect x="'+(x0+a*u)+'" y="8" width="'+((b-a)*u)+'" height="26" rx="8" fill="'+col+'" stroke="'+INK+'" stroke-width="2"/>';
+  s+='<line x1="'+(x0+a*u)+'" y1="4" x2="'+(x0+a*u)+'" y2="44" stroke="#e2553f" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="'+(x0+b*u)+'" y1="4" x2="'+(x0+b*u)+'" y2="44" stroke="#e2553f" stroke-width="1.5" stroke-dasharray="3,2"/>';
+  s+='<rect x="2" y="42" width="'+(w-4)+'" height="40" rx="5" fill="#fff3c4" stroke="'+INK+'" stroke-width="2"/>';
+  for(i=0;i<=150;i++){var x=x0+i*u/10,L=i%10===0?14:(i%5===0?9:5);s+='<line x1="'+x.toFixed(1)+'" y1="42" x2="'+x.toFixed(1)+'" y2="'+(42+L)+'" stroke="'+INK+'" stroke-width="'+(i%10===0?1.5:0.8)+'"/>';
+    if(i%10===0)s+='<text x="'+x.toFixed(1)+'" y="74" font-size="11" text-anchor="middle" fill="'+INK+'">'+(i/10)+'</text>';}
+  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" style="max-width:360px">'+s+'</svg>';}
+function gRuler(){var o=rnd(OBJ),st=Math.random()<0.45?ri(1,4):0,len=ri(3,15-st),en=st+len,mm=Math.random()<0.2;
+  var ans=mm?len*10:len,u=mm?'มิลลิเมตร':'เซนติเมตร';
+  return {key:'ru'+o[0]+st+'-'+en+mm,ask:'วัดความยาว แล้วกดตัวเลขตอบ',html:ruler(st,en,o[1])+'<br>'+o[0]+'ยาว <span class="gap">____</span> '+u,cls:'word th sent',say:o[0]+'ยาวกี่'+u,pad:true,ans:ans,
+    ok:o[0]+'ยาว <b>'+ans+'</b> '+u+(st?'<br><small>เริ่มที่ '+st+' จบที่ '+en+' → '+en+' − '+st+' = '+len+' ซม.</small>':'')+(mm?'<br><small>'+len+' ซม. = '+ans+' มม.</small>':''),
+    hint:(st?'ระวัง! ของไม่ได้เริ่มที่ 0 นะ ให้เอาเลขที่ปลายลบเลขที่ต้น ('+en+' − '+st+')':'ดูว่าปลายของอยู่ตรงเลขอะไรบนไม้บรรทัด')+(mm?'<br>แล้วเปลี่ยนเป็นมิลลิเมตร: 1 ซม. = 10 มม.':'')};}
+
+/* ===== 3. รูปเรขาคณิต ===== */
+var SH2=[['triangle','รูปสามเหลี่ยม'],['square','รูปสี่เหลี่ยมจัตุรัส'],['rectangle','รูปสี่เหลี่ยมผืนผ้า'],['circle','รูปวงกลม'],['pentagon','รูปห้าเหลี่ยม'],['hexagon','รูปหกเหลี่ยม']];
+var SH3=[['cube','ลูกบาศก์'],['cuboid','ทรงสี่เหลี่ยมมุมฉาก'],['sphere','ทรงกลม'],['cylinder','ทรงกระบอก'],['cone','กรวย']];
+function shOpts(L,x){var o=[O(x[1])],s=shuffle(L),i;for(i=0;i<s.length&&o.length<4;i++){if(s[i][0]===x[0])continue;if(x[0]==='cube'&&s[i][0]==='cuboid')continue;o.push(O(s[i][1]));}return o;}
+function gShName(){var d3=Math.random()<0.45,L=d3?SH3:SH2,x=rnd(L);
+  return {key:'sn'+x[0],ask:'รูปนี้ชื่ออะไร',html:shp(x[0],120,rnd(COLS)),cls:'word',say:'รูปนี้ชื่ออะไร',opts:shOpts(L,x),ans:x[1],ok:'<b>'+x[1]+'</b>'+(x[0]==='cube'?'<br><small>ลูกบาศก์ทุกหน้าเป็นสี่เหลี่ยมจัตุรัสเท่ากัน</small>':''),okSay:x[1],
+    hint:'นับด้านดูนะ: 3 ด้าน = สามเหลี่ยม, 5 ด้าน = ห้าเหลี่ยม, 6 ด้าน = หกเหลี่ยม · ถ้าเป็นรูปทรงมีความหนา ให้ดูว่าเหมือนกล่อง ลูกเต๋า ลูกบอล กระป๋อง หรือกรวยไอศกรีม'};}
+function gShPick(){var d3=Math.random()<0.5,L=d3?SH3:SH2,x=rnd(L),o=[O(x[0],shp(x[0],80,'#4a8cff'))],s=shuffle(L),i;
+  for(i=0;i<s.length&&o.length<4;i++){if(s[i][0]===x[0])continue;if(x[0]==='cuboid'&&s[i][0]==='cube')continue;o.push(O(s[i][0],shp(s[i][0],80,'#4a8cff')));}
+  return {key:'sp'+x[0],ask:'รูปไหนคือ '+x[1],html:esc(x[1]),cls:'word th',say:'รูปไหนคือ'+x[1],opts:o,ans:x[0],grid:true,ok:'<b>'+x[1]+'</b> '+shp(x[0],48,'#4a8cff'),okSay:x[1],hint:'ลองนับด้าน หรือนึกถึงของจริงที่หน้าตาเหมือนรูปนี้นะ'};}
+function gShSides(){var L=[['triangle',3,'สามเหลี่ยม'],['square',4,'สี่เหลี่ยมจัตุรัส'],['rectangle',4,'สี่เหลี่ยมผืนผ้า'],['pentagon',5,'ห้าเหลี่ยม'],['hexagon',6,'หกเหลี่ยม']],x=rnd(L),c=Math.random()<0.5;
+  return {key:'sd'+x[0]+c,ask:'มี'+(c?'มุม':'ด้าน')+'กี่'+(c?'มุม':'ด้าน'),html:shp(x[0],110,rnd(COLS))+'<br>รูป'+x[2]+'มี'+(c?'มุม':'ด้าน')+'กี่'+(c?'มุม':'ด้าน'),cls:'word th sent',say:'รูป'+x[2]+'มี'+(c?'มุม':'ด้าน')+'กี่'+(c?'มุม':'ด้าน'),
+    opts:numOpts(x[1],[3,4,5,6,8]),ans:String(x[1]),ok:'รูป'+x[2]+'มี <b>'+x[1]+'</b> '+(c?'มุม':'ด้าน'),hint:'ชี้นิ้วนับทีละ'+(c?'มุม':'ด้าน')+'นะ'};}
+var OBJ3=[['⚽','ทรงกลม'],['🏀','ทรงกลม'],['🍊','ทรงกลม'],['🎲','ลูกบาศก์'],['📦','ทรงสี่เหลี่ยมมุมฉาก'],['🎁','ทรงสี่เหลี่ยมมุมฉาก'],['🔋','ทรงกระบอก'],['🥁','ทรงกระบอก'],['🍦','กรวย'],['🎉','กรวย']];
+function gShObj(){var x=rnd(OBJ3),o=[O(x[1])],s=shuffle(['ทรงกลม','ลูกบาศก์','ทรงสี่เหลี่ยมมุมฉาก','ทรงกระบอก','กรวย']),i;
+  for(i=0;i<s.length&&o.length<4;i++){if(s[i]===x[1])continue;if(x[0]==='🎲'&&s[i]==='ทรงสี่เหลี่ยมมุมฉาก')continue;o.push(O(s[i]));}
+  return {key:'so'+x[0],ask:'ของชิ้นนี้มีรูปร่างเป็นรูปเรขาคณิตอะไร',html:'<span style="font-size:80px;line-height:1.2">'+x[0]+'</span>',cls:'word',say:'ของชิ้นนี้มีรูปร่างเป็นรูปเรขาคณิตอะไร',opts:o,ans:x[1],ok:'<b>'+x[1]+'</b>',okSay:x[1],hint:'ลูกบอล = ทรงกลม · ลูกเต๋า = ลูกบาศก์ · กล่อง = ทรงสี่เหลี่ยมมุมฉาก · กระป๋อง = ทรงกระบอก · โคนไอศกรีม = กรวย'};}
+
+/* ===== 4. แบบรูป ===== */
+var SYMS=[['▲','■','●','◆','★'],['➡','⬇','⬆','⬅','↗'],['⊘','☻','○','♥','◎'],['✦','★','☾','✚','✿'],['+','×','÷','=','−']];
+var KCORES=['AAB','ABC','ABB','AABB','ABCD','ABCB','AABC','ABCDE','ABACA'];
+function sym(c){return '<span class="psym">'+c+'</span>';}
+function kpat(){var core=rnd(KCORES),set=shuffle(rnd(SYMS)),L=core.length,n=0,i,u=[];for(i=0;i<L;i++)if(u.indexOf(core.charAt(i))<0)u.push(core.charAt(i));
+  var map={};for(i=0;i<u.length;i++)map[u[i]]=set[i];return {core:core,map:map,set:set.slice(0,u.length),L:L};}
+function pseq(P,len,off){var o=[],i;for(i=0;i<len;i++)o.push(P.map[P.core.charAt((i+off)%P.L)]);return o;}
+function gPatNext(){var P=kpat(),off=ri(0,P.L-1),len=P.L*2+ri(0,P.L-1),q=pseq(P,len+1,off),h='',i;for(i=0;i<len;i++)h+=sym(q[i]);
+  var o=[];for(i=0;i<P.set.length;i++)o.push(O(P.set[i],sym(P.set[i])));if(o.length<3){var ex=rnd(SYMS);for(i=0;i<ex.length&&o.length<3;i++){var dup=false;for(var j=0;j<o.length;j++)if(o[j].k===ex[i])dup=true;if(!dup)o.push(O(ex[i],sym(ex[i])));}}
+  return {key:'pn'+P.core+q.join('')+len,ask:'รูปต่อไปคืออะไร',html:'<div class="prow">'+h+'<span class="qm">?</span></div>',cls:'word',say:'รูปต่อไปคืออะไร',opts:o,ans:q[len],pic:true,
+    ok:'ชุดที่ซ้ำกันคือ '+pseq(P,P.L,off).map(sym).join('')+' ต่อไปจึงเป็น '+sym(q[len]),hint:'หาชุดที่ซ้ำกันก่อน ดูว่าเริ่มวนกลับมาตรงไหน แล้วนับต่อไปทีละรูป'};}
+function gPatMiss(){var P=kpat(),off=ri(0,P.L-1),len=P.L*3,q=pseq(P,len,off),p=ri(P.L,len-2),h='',i;
+  for(i=0;i<len;i++)h+=i===p?'<span class="qm">?</span>':sym(q[i]);
+  var o=[];for(i=0;i<P.set.length;i++)o.push(O(P.set[i],sym(P.set[i])));
+  return {key:'pm'+P.core+q.join('')+p,ask:'รูปที่หายไปคืออะไร',html:'<div class="prow">'+h+'</div>',cls:'word',say:'รูปที่หายไปคืออะไร',opts:o,ans:q[p],pic:true,
+    ok:'ชุดที่ซ้ำกันคือ '+pseq(P,P.L,off).map(sym).join('')+' ช่องที่หายไปคือ '+sym(q[p]),hint:'หาชุดที่ซ้ำกันก่อน แล้วไล่ดูทีละตำแหน่งจนถึงช่อง ?'};}
+
+/* ===== 5. ลำดับการคำนวณ (ทำในวงเล็บก่อน) ===== */
+function oq(){var t=ri(0,7),a,b,c,d,q,ex,ans,inner,inv;
+  if(t===0){c=ri(2,9);q=ri(2,9);b=c*q;a=q+ri(5,60);ex=a+' − ('+b+' ÷ '+c+')';inner=b+' ÷ '+c+' = '+q;ans=a-q;}
+  else if(t===1){d=ri(2,10);c=ri(2,5);b=ri(1,30);a=b+d;ex='('+a+' − '+b+') × '+c;inner=a+' − '+b+' = '+d;ans=d*c;}
+  else if(t===2){b=ri(2,9);c=ri(2,5);a=b*c+ri(1,50);ex=a+' − ('+b+' × '+c+')';inner=b+' × '+c+' = '+(b*c);ans=a-b*c;}
+  else if(t===3){b=ri(2,9);q=ri(2,9);a=b*q;c=ri(1,40);ex='('+a+' ÷ '+b+') + '+c;inner=a+' ÷ '+b+' = '+q;ans=q+c;}
+  else if(t===4){d=ri(2,10);b=ri(1,d-1);c=d-b;q=ri(2,10);a=d*q;ex=a+' ÷ ('+b+' + '+c+')';inner=b+' + '+c+' = '+d;ans=q;}
+  else if(t===5){d=ri(3,10);a=ri(1,d-1);b=d-a;c=ri(2,5);ex='('+a+' + '+b+') × '+c;inner=a+' + '+b+' = '+d;ans=d*c;}
+  else if(t===6){a=ri(2,9);b=ri(2,5);c=ri(1,a*b-1);ex='('+a+' × '+b+') − '+c;inner=a+' × '+b+' = '+(a*b);ans=a*b-c;}
+  else{b=ri(2,9);c=ri(2,5);a=ri(1,50);ex=a+' + ('+b+' × '+c+')';inner=b+' × '+c+' = '+(b*c);ans=a+b*c;}
+  return {ex:ex,inner:inner,ans:ans,t:t};}
+var ORDH='ทำในวงเล็บ ( ) ก่อนเสมอ แล้วค่อยคิดส่วนที่เหลือ';
+function gOrder(){var x=oq();
+  return {key:'or'+x.ex,ask:'หาคำตอบ แล้วกดตัวเลขตอบ',html:esc(x.ex)+' = <span class="gap">□</span>',cls:'word mbig',say:x.ex+' เท่ากับเท่าไร',pad:true,ans:x.ans,
+    ok:'ขั้นที่ 1 (ในวงเล็บ): '+esc(x.inner)+'<br>ขั้นที่ 2: '+esc(x.ex)+' = <b>'+x.ans+'</b>',hint:ORDH+'<br>ในวงเล็บคือ '+esc(x.inner.split(' = ')[0])};}
+function gOrderFirst(){var x=oq(),inn=x.inner.split(' = ')[0],m=x.ex.replace(/\([^)]*\)/,'').replace(/\s+/g,' ').replace(/^\s*[−+×÷]\s*|\s*[−+×÷]\s*$/g,'').trim(),o=[O(inn)],i;
+  var parts=x.ex.replace(/[()]/g,'').split(' '),alt=parts[0]+' '+parts[1]+' '+parts[2],alt2=parts[2]+' '+parts[3]+' '+parts[4];
+  if(alt!==inn)o.push(O(alt));if(alt2!==inn&&alt2!==alt)o.push(O(alt2));
+  return {key:'of'+x.ex,ask:'ข้อนี้ต้องคิดส่วนไหนก่อน',html:esc(x.ex),cls:'word mbig',say:x.ex+' ต้องคิดส่วนไหนก่อน',opts:o,ans:inn,ok:'คิด <b>'+esc(inn)+'</b> ก่อน เพราะอยู่ในวงเล็บ<br>'+esc(x.inner)+' แล้ว '+esc(x.ex)+' = '+x.ans,hint:ORDH};}
+
+/* ===== 6. โจทย์ปัญหา ===== */
+var KIDS=['ออกัส','มะลิ','ต้นกล้า','น้ำฝน','ภูผา','ใบเตย','คุณแม่','คุณยาย','คุณพ่อ','คุณครู'];
+var WPS=[
+ function(){var a=ri(1,4),b=ri(5,95),c=ri(30,99);if(a*100+b-c<10)c=ri(10,a*100+b-10);return {q:'เชือกเส้นหนึ่งยาว '+a+' เมตร '+b+' เซนติเมตร ตัดออกไปใช้ '+c+' เซนติเมตร เหลือเชือกกี่เซนติเมตร',s:'('+a+' × 100 + '+b+') − '+c+' = □',e:(a*100+b)+' − '+c,ans:a*100+b-c,u:'เซนติเมตร',w:[(a*100+b)+' + '+c,a+b+' − '+c],st:a+' ม. '+b+' ซม. = '+(a*100+b)+' ซม. แล้วลบ '+c+' ซม.'};},
+ function(){var a=ri(1,3),b=ri(10,90),c=ri(20,90);return {q:'ผ้าผืนแรกยาว '+a+' เมตร '+b+' เซนติเมตร ผืนที่สองยาว '+c+' เซนติเมตร นำมาต่อกัน จะยาวกี่เซนติเมตร',s:'('+a+' × 100 + '+b+') + '+c+' = □',e:(a*100+b)+' + '+c,ans:a*100+b+c,u:'เซนติเมตร',w:[(a*100+b)+' − '+c,(a+b)+' + '+c],st:a+' ม. '+b+' ซม. = '+(a*100+b)+' ซม. แล้วบวก '+c+' ซม.'};},
+ function(){var a=ri(8,18),b=ri(5,45),n=rnd(KIDS);return {q:'ดินสอของ'+n+'ยาว '+a+' เซนติเมตร ปากกายาวกว่าดินสอ '+b+' มิลลิเมตร ปากกายาวกี่มิลลิเมตร',s:'('+a+' × 10) + '+b+' = □',e:(a*10)+' + '+b,ans:a*10+b,u:'มิลลิเมตร',w:[a+' + '+b,(a*10)+' − '+b],st:a+' ซม. = '+(a*10)+' มม. (1 ซม. = 10 มม.) แล้วบวก '+b+' มม.'};},
+ function(){var n=ri(2,9),k=ri(12,30),m=ri(10,n*k-10),w=rnd(KIDS);return {q:w+'ซื้อน้ำผลไม้มา '+n+' แพ็ก แพ็กละ '+k+' กล่อง แจกเด็กไป '+m+' กล่อง '+w+'เหลือน้ำผลไม้กี่กล่อง',s:'('+n+' × '+k+') − '+m+' = □',e:(n*k)+' − '+m,ans:n*k-m,u:'กล่อง',uw:['แพ็ก','ขวด','คน'],w:['('+n+' + '+k+') − '+m,'('+n+' × '+k+') + '+m],st:n+' × '+k+' = '+(n*k)+' กล่อง แล้วลบที่แจกไป '+m+' กล่อง'};},
+ function(){var d=rnd([2,3,4,5]),n=ri(2,9),k=d*ri(3,12),w=rnd(['คุณยาย','คุณแม่','ป้าสมใจ']);return {q:w+'เก็บไข่ไก่ได้ '+n+' ตะกร้า ตะกร้าละ '+k+' ฟอง นำไปจัดใส่ถุง ถุงละ '+d+' ฟอง จะได้ไข่ไก่ทั้งหมดกี่ถุง',s:'('+n+' × '+k+') ÷ '+d+' = □',e:(n*k)+' ÷ '+d,ans:n*k/d,u:'ถุง',uw:['ฟอง','ตะกร้า','กล่อง'],w:['('+n+' + '+k+') ÷ '+d,'('+n+' × '+k+') × '+d],st:n+' × '+k+' = '+(n*k)+' ฟอง แล้วแบ่งใส่ถุงละ '+d+' → '+(n*k)+' ÷ '+d};},
+ function(){var n=ri(2,6),p=ri(5,15),w=rnd(KIDS);while(n*p>=100)p--;return {q:w+'ซื้อสมุด '+n+' เล่ม ราคาเล่มละ '+p+' บาท จ่ายเงิน 100 บาท จะได้เงินทอนกี่บาท',s:'100 − ('+n+' × '+p+') = □',e:'100 − '+(n*p),ans:100-n*p,u:'บาท',uw:['เล่ม','เหรียญ','คน'],w:['100 + ('+n+' × '+p+')','100 − ('+n+' + '+p+')'],st:'ราคาสมุด '+n+' × '+p+' = '+(n*p)+' บาท แล้วเอา 100 ลบ'};},
+ function(){var c=ri(2,9),q=ri(3,12),w=rnd(KIDS);return {q:w+'มีลูกอม '+(c*q)+' เม็ด แบ่งให้เพื่อน '+c+' คน คนละเท่า ๆ กัน เพื่อนจะได้ลูกอมคนละกี่เม็ด',s:(c*q)+' ÷ '+c+' = □',e:(c*q)+' ÷ '+c,ans:q,u:'เม็ด',uw:['คน','ถุง','กล่อง'],w:[(c*q)+' × '+c,(c*q)+' − '+c],st:'แบ่งเท่า ๆ กัน ใช้การหาร '+(c*q)+' ÷ '+c};},
+ function(){var a=ri(2,9),b=ri(11,40),c=ri(10,60);return {q:'ในห้องสมุดมีชั้นหนังสือ '+a+' ชั้น ชั้นละ '+b+' เล่ม ครูนำหนังสือมาเพิ่มอีก '+c+' เล่ม มีหนังสือทั้งหมดกี่เล่ม',s:'('+a+' × '+b+') + '+c+' = □',e:(a*b)+' + '+c,ans:a*b+c,u:'เล่ม',uw:['ชั้น','คน','กล่อง'],w:['('+a+' + '+b+') + '+c,'('+a+' × '+b+') − '+c],st:a+' × '+b+' = '+(a*b)+' เล่ม แล้วบวกที่เพิ่มมา '+c+' เล่ม'};}
+];
+function wpOk(x){return 'ประโยคสัญลักษณ์: '+esc(x.s)+'<br>วิธีทำ: '+esc(x.st)+'<br>'+esc(x.e)+' = '+x.ans+'<br>ตอบ <b>'+x.ans+' '+x.u+'</b>';}
+function gWPSent(){var x=rnd(WPS)(),o=[O(x.s)],i;for(i=0;i<x.w.length;i++){var s=x.w[i]+' = □';if(s!==x.s)o.push(O(s));}
+  return {key:'ws'+x.q.slice(0,24),ask:'ประโยคสัญลักษณ์ข้อไหนถูก',html:esc(x.q),cls:'word th sent',say:x.q,opts:o,ans:x.s,long:true,ok:wpOk(x),hint:esc(x.st)};}
+function gWPPad(){var x=rnd(WPS)();
+  return {key:'wp'+x.q.slice(0,24),ask:'คิดคำตอบ แล้วกดตัวเลขตอบ ('+x.u+')',html:esc(x.q),cls:'word th sent',say:x.q,pad:true,ans:x.ans,ok:wpOk(x),hint:esc(x.st)+'<br>ประโยคสัญลักษณ์: '+esc(x.s)};}
+function gWPUnit(){var x,n=0;do{x=rnd(WPS)();n++;}while(!x.uw&&n<20);
+  return {key:'wu'+x.q.slice(0,24),ask:'คำตอบต้องมีหน่วยเป็นอะไร',html:esc(x.q),cls:'word th sent',say:x.q+' คำตอบมีหน่วยเป็นอะไร',opts:txtOpts(x.u,x.uw||['ชิ้น','คน','บาท']),ans:x.u,ok:'ตอบ '+x.ans+' <b>'+x.u+'</b>',hint:'อ่านคำถามท้ายโจทย์ดี ๆ ว่าถาม "กี่อะไร" (เช่น ได้กี่ถุง → ตอบเป็นถุง ไม่ใช่ฟอง)'};}
+
+var TOPICS={
+ len:[gUnit,gConv,gConvBack,gTool,gRuler],
+ shp:[gShName,gShPick,gShSides,gShObj,gPatNext,gPatMiss],
+ calc:[gOrder,gOrderFirst],
+ wp:[gWPSent,gWPPad,gWPUnit]
+};
+TOPICS.mix=[].concat(TOPICS.len,TOPICS.shp,TOPICS.calc,TOPICS.wp);
+var WT={ws:'wp',wp:'wp',wu:'wp',or:'or',of:'or',pn:'pa',pm:'pa',cv:'cv',cb:'cv'};
+var RK='ktRecent1',MEMR=[];
+function loadRecent(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):MEMR;}catch(e){return MEMR;}}
+function saveRecent(list){MEMR=list.slice(-200);try{window.localStorage.setItem(RK,MEMR.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],cnt={},fcnt={},n=0,q,lastType='',lastF=-1,recent=loadRecent();
+  var capF=m==='mix'?2:Math.ceil(20/g.length)+1;
+  while(out.length<20&&n<4000){var fi=Math.floor(Math.random()*g.length);q=g[fi]();n++;
+    var tp=q.key.slice(0,2),grp=WT[tp]||tp,lim=m==='mix'?3:capF+2;
+    if(has(keys,q.key))continue;
+    if(n<3000&&(fi===lastF||grp===lastType))continue;
+    if(n<3000&&(fcnt[fi]||0)>=capF)continue;
+    if(n<3000&&(cnt[grp]||0)>=lim)continue;
+    if(n<2000&&has(recent,q.key))continue;
+    keys.push(q.key);out.push(q);lastType=grp;lastF=fi;cnt[grp]=(cnt[grp]||0)+1;fcnt[fi]=(fcnt[fi]||0)+1;}
+  saveRecent(recent.concat(keys));
+  return out;}
+APP._kt={build:build,TOPICS:TOPICS};
+
+/* ---- game engine ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,entry='';
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function renderPad(){var h='',k=['1','2','3','4','5','6','7','8','9','d','0','k'],i;
+  for(i=0;i<k.length;i++)h+='<button data-p="'+k[i]+'"'+(k[i]==='k'?' class="ok"':(k[i]==='d'?' class="del"':''))+'>'+(k[i]==='k'?'ตกลง':(k[i]==='d'?'ลบ':k[i]))+'</button>';
+  $('choices').className='mpad';$('choices').innerHTML=h;}
+function showEntry(){$('built').innerHTML=entry?entry:'&nbsp;';}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;entry='';
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.cls||'word';
+  hide($('built'),!cur.pad);
+  var h='',i;
+  if(cur.pad){showEntry();renderPad();}
+  else{var opts=shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice th'+(cur.long?' long':'')+(cur.pic?' pic':'')+'" data-w="'+esc(opts[i].k)+'">'+opts[i].h+'</button>';
+    $('choices').className=cur.grid?'picgrid':'';$('choices').innerHTML=h;}
+}
+function padTap(btn){if(locked)return;var p=btn.getAttribute('data-p');
+  if(p==='d'){entry=entry.slice(0,-1);showEntry();return;}
+  if(p==='k'){if(!entry)return;if(entry===String(cur.ans)){showEntry();good(null);$('built').innerHTML='<span style="color:#1f9d55">'+entry+' ✓</span>';}
+    else{bad(null);$('built').innerHTML='<span style="color:#e2553f;text-decoration:line-through">'+entry+'</span>';entry='';}
+    return;}
+  if(entry.length<5){entry+=p;showEntry();}}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+(cur.okSay||(cur.pad?String(cur.ans):cur.ans)));
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===String(cur.ans))good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'kt');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function sumHTML(){var h='',i,b;
+  h+='<h2 class="grp">1. ความยาว และเครื่องมือวัด</h2>';
+  h+=card('หน่วยความยาว มิลลิเมตร เซนติเมตร เมตร กิโลเมตร','<b>หน่วยความยาว (จากสั้นไปยาว)</b><table class="mtab"><tr><td>มิลลิเมตร (มม.)</td><td>สั้นมาก: มด เมล็ดข้าว ความหนาเหรียญ</td></tr><tr><td>เซนติเมตร (ซม.)</td><td>ดินสอ ยางลบ สมุด ความสูงคน</td></tr><tr><td>เมตร (ม.)</td><td>ห้อง บ้าน ต้นไม้ ตึก กำแพง</td></tr><tr><td>กิโลเมตร (กม.)</td><td>ระยะทางไกล ๆ ถนน แม่น้ำ</td></tr></table>');
+  h+=card('10 มิลลิเมตร เท่ากับ 1 เซนติเมตร. 100 เซนติเมตร เท่ากับ 1 เมตร. 1000 เมตร เท่ากับ 1 กิโลเมตร','<b>ความสัมพันธ์ของหน่วย</b><br>10 มม. = 1 ซม.<br>100 ซม. = 1 ม.<br>1,000 ม. = 1 กม.<br><small>ตัวอย่าง: 3 ม. 80 ซม. = 380 ซม. · 3 ม. 9 ซม. = <b>309</b> ซม. (ระวัง ไม่ใช่ 39) · 2 เมตรครึ่ง = 250 ซม. · 3,000 ม. = 3 กม. · 1 กม. 300 ม. = 1,300 ม.</small>');
+  h+=card('ไม้บรรทัด ไม้เมตร สายวัดตัว สายวัดชนิดตลับ','<b>เครื่องมือวัด</b><table class="mtab"><tr><td>ไม้บรรทัด</td><td>ของเล็ก ๆ: ดินสอ ยางลบ สมุด</td></tr><tr><td>ไม้เมตร</td><td>ยาวประมาณ 1 เมตร: โต๊ะ ประตู กระดาน</td></tr><tr><td>สายวัดตัว</td><td>วัดรอบ ๆ ของโค้ง: รอบเอว รอบศีรษะ</td></tr><tr><td>สายวัดชนิดตลับ</td><td>ยาวมาก ๆ หลายเมตร: รั้วบ้าน สนามตะกร้อ</td></tr></table>');
+  h+=card('วัดความยาวด้วยไม้บรรทัด','<b>วัดด้วยไม้บรรทัด</b>'+ruler(2,9,'#ff6f91')+'<small>ถ้าของไม่ได้เริ่มที่ 0 ให้เอาเลขที่ปลาย ลบ เลขที่ต้น: 9 − 2 = 7 ซม.</small>');
+  h+='<h2 class="grp">2. รูปเรขาคณิต และแบบรูป</h2>';
+  b='<table class="mtab">';for(i=0;i<SH2.length;i++)b+='<tr><td class="c">'+shp(SH2[i][0],48)+'</td><td><b>'+SH2[i][1]+'</b></td></tr>';for(i=0;i<SH3.length;i++)b+='<tr><td class="c">'+shp(SH3[i][0],52,'#ffb800')+'</td><td><b>'+SH3[i][1]+'</b></td></tr>';
+  h+=card('รูปสามเหลี่ยม สี่เหลี่ยมจัตุรัส สี่เหลี่ยมผืนผ้า วงกลม ห้าเหลี่ยม หกเหลี่ยม ลูกบาศก์ ทรงสี่เหลี่ยมมุมฉาก ทรงกลม ทรงกระบอก กรวย','<b>ชื่อรูปเรขาคณิต</b>'+b+'</table>');
+  h+=card('แบบรูป หาชุดที่ซ้ำกัน','<b>แบบรูป</b><div class="prow">'+sym('▲')+sym('▲')+sym('■')+' | '+sym('▲')+sym('▲')+sym('■')+' | '+sym('▲')+sym('▲')+'<span class="qm">?</span></div><small>หาชุดที่ซ้ำกันก่อน (▲▲■) แล้วนับต่อไป → ? = ■</small>');
+  h+='<h2 class="grp">3. ลำดับการคำนวณ</h2>';
+  h+=card('ทำในวงเล็บก่อนเสมอ','<b>ทำในวงเล็บ ( ) ก่อนเสมอ</b><br>30 − (12 ÷ 3) → 12 ÷ 3 = 4 → 30 − 4 = <b>26</b><br>(14 − 6) × 3 → 14 − 6 = 8 → 8 × 3 = <b>24</b><br>40 ÷ (5 + 5) → 5 + 5 = 10 → 40 ÷ 10 = <b>4</b>');
+  h+='<h2 class="grp">4. โจทย์ปัญหา</h2>';
+  h+=card('เขียนประโยคสัญลักษณ์ วิธีทำ และคำตอบพร้อมหน่วย','<b>เขียนให้ครบ 3 อย่าง</b><br>ยายเก็บไข่ไก่ได้ 7 ตะกร้า ตะกร้าละ 45 ฟอง จัดใส่ถุงละ 5 ฟอง ได้กี่ถุง<br><small>ประโยคสัญลักษณ์:</small> (7 × 45) ÷ 5 = □<br><small>วิธีทำ:</small> 7 × 45 = 315 ฟอง, 315 ÷ 5 = 63<br><small>ตอบ</small> <b>63 ถุง</b> <small>(ระวัง! ถามว่ากี่ถุง ต้องตอบเป็นถุง ไม่ใช่ฟอง)</small>');
+  h+=card('คำในโจทย์','<b>คำในโจทย์บอกวิธีคิด</b><br><span class="kw">รวม ทั้งหมด เพิ่ม ต่อกัน</span> → บวก<br><span class="kw">เหลือ ตัดออก แจกไป ทอน</span> → ลบ<br><span class="kw">… ละ … (แพ็กละ ตะกร้าละ)</span> → คูณ<br><span class="kw">แบ่งเท่า ๆ กัน ใส่ถุงละ</span> → หาร<br><small>ถ้าหน่วยไม่เหมือนกัน (ม. กับ ซม.) ให้เปลี่ยนเป็นหน่วยเดียวกันก่อน</small>');
+  return h;}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='kt-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-km');
+  if(m==='sum')show('sum');else if(m)start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='kt-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='kt-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='kt-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.pad)padTap(t);else answer(t);}});
+APP.ktHome=function(){show('home');};
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','so','ss'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',so:'สังคมศึกษา',ss:'Social Studies'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social',so:'สังคมศึกษา'};
+var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function today(){return ds(new Date());}
@@ -3089,13 +3452,16 @@ function bonusLeft(o){return weekend()&&practiced(o)===5&&o.bw!==weekKey()?BONUS
 function usedToday(o){return o.rd===today()?(o.rm||0):0;}
 function canRedeem(o){var S=sum(o),byStars=Math.floor(S.a/RATE)*MINS;return weekend()?Math.min(byStars,Math.max(0,CAP-usedToday(o))):0;}
 /* ---- transfer code: AUG-id.t.en.hi.zh.mt.u_...~day.day ---- */
-function makeCode(o){var a=[],k,j,dd=[];for(k in o.dev){if(!o.dev.hasOwnProperty(k))continue;var r=o.dev[k],p=[k,(r.t||0).toString(36)];for(j=0;j<SUBJ.length;j++)p.push(((r.s||{})[SUBJ[j]]||0).toString(36));p.push((r.u||0).toString(36));a.push(p.join('.'));}
+function makeCode(o){var a=[],k,j,dd=[];for(k in o.dev){if(!o.dev.hasOwnProperty(k))continue;var r=o.dev[k],p=[k,(r.t||0).toString(36),(r.u||0).toString(36)];for(j=0;j<SUBJ.length;j++)p.push(((r.s||{})[SUBJ[j]]||0).toString(36));a.push(p.join('.'));}
   for(j=Math.max(0,o.days.length-10);j<o.days.length;j++)dd.push(dnum(o.days[j]).toString(36));
-  return 'AUG-'+a.join('_')+(dd.length?'~'+dd.join('.'):'');}
-function readCode(c){c=String(c||'').replace(/\s+/g,'');var m=c.match(/AUG-([a-z0-9._]+)(~([a-z0-9.]+))?/i);if(!m)return null;
-  var parts=m[1].toLowerCase().split('_'),out={dev:{},days:[]},i,j;
+  return 'AUG2-'+a.join('_')+(dd.length?'~'+dd.join('.'):'');}
+function readCode(c){c=String(c||'').replace(/\s+/g,'');var m=c.match(/AUG(2?)-([a-z0-9._]+)(~([a-z0-9.]+))?/i);if(!m)return null;
+  var v2=m[1]==='2',parts=m[2].toLowerCase().split('_'),out={dev:{},days:[]},i,j;m=[m[0],m[2],m[3],m[4]];
   for(i=0;i<parts.length;i++){var p=parts[i].split('.');if(p.length<2||!/^[a-z0-9]{4}$/.test(p[0]))return null;
-    var r={t:parseInt(p[1],36)||0,s:{},u:parseInt(p[SUBJ.length+2]||'0',36)||0};for(j=0;j<SUBJ.length;j++)r.s[SUBJ[j]]=parseInt(p[j+2]||'0',36)||0;out.dev[p[0]]=r;}
+    var r={t:parseInt(p[1],36)||0,s:{},u:0};
+    if(v2){r.u=parseInt(p[2]||'0',36)||0;for(j=0;j<SUBJ.length;j++)r.s[SUBJ[j]]=parseInt(p[j+3]||'0',36)||0;}
+    else{r.u=parseInt(p[SUBJ1.length+2]||'0',36)||0;for(j=0;j<SUBJ1.length;j++)r.s[SUBJ1[j]]=parseInt(p[j+2]||'0',36)||0;}
+    out.dev[p[0]]=r;}
   if(m[3]){var q=m[3].toLowerCase().split('.');for(i=0;i<q.length;i++){var n=parseInt(q[i],36);if(n>20000000)out.days.push(Math.floor(n/10000)+'-'+(Math.floor(n/100)%100)+'-'+(n%100));}}
   return out;}
 function mergeIn(o,d){var k,before=sum(o).t,i;for(k in d.dev){if(!d.dev.hasOwnProperty(k))continue;var r=d.dev[k],c=o.dev[k];
@@ -3163,7 +3529,7 @@ if(bank)bank.addEventListener('click',function(e){var t=e.target;while(t&&t!==ba
     try{ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,99999);var ok=document.execCommand('copy');ta.setAttribute('readonly','');msg=ok?'คัดลอกแล้ว นำไปวางในอีกเครื่องได้เลย':'กดค้างที่รหัสแล้วเลือก "คัดลอก" นะครับ';}catch(x){msg='กดค้างที่รหัสแล้วเลือก "คัดลอก" นะครับ';}
     render();document.getElementById('bank-in').value=keep;}
   else if(b==='merge'){var v2=document.getElementById('bank-in').value,d=readCode(v2);
-    if(!d)msg='รหัสไม่ถูกต้อง ลองคัดลอกใหม่อีกครั้งนะ (ต้องขึ้นต้นด้วย AUG-)';
+    if(!d)msg='รหัสไม่ถูกต้อง ลองคัดลอกใหม่อีกครั้งนะ (ต้องขึ้นต้นด้วย AUG)';
     else{var add=mergeIn(load(),d);msg=add>0?'รวมดาวแล้ว! ได้เพิ่ม '+add+' ดวง':'รวมข้อมูลแล้ว ดาวในเครื่องนี้ตรงกับรหัส';}
     render();}
 },false);
@@ -3178,7 +3544,7 @@ APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before
   else if(after<STK.length)h+='<small>อีก '+(STEP-(T%STEP))+' ดาว ได้สติกเกอร์ใหม่</small>';
   h+='<small>🎮 เก็บเวลาเล่นเกมได้แล้ว '+(Math.floor(S.a/RATE)*MINS)+' นาที</small>';
   return h+'</span>';};
-APP._stars={RATE:RATE,MINS:MINS,load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
+APP._stars={load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
 var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home'){open='';msg='';pick=0;render();}};
 render();
 })();
@@ -3213,7 +3579,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','so','ss'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
@@ -3239,7 +3605,7 @@ document.addEventListener('click',function(e){if(starting)return;var t=e.target,
   var b=up(t);if(!b)return;
   /* 2. listening mode on/off from the subject home */
   if(inside(b,s+'-home')){var l=b.getAttribute('data-listen');
-    if(l){APP.listen=s;if(s!=='mt'&&s!=='ss'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
+    if(l){APP.listen=s;if(s!=='mt'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
     APP.listen='';return;}
   /* 3. no rushing: answer buttons wait a moment after a new question and after a wrong answer */
   if(inside(b,s+'-choices')){var c=el(s+'-choices');
