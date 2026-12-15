@@ -3425,7 +3425,7 @@ APP.ktHome=function(){show('home');};
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','kt','ss','so'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social',so:'สังคมศึกษา'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา'};
 var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -3460,7 +3460,10 @@ function readCode(c){c=String(c||'').replace(/\s+/g,'');var m=c.match(/AUG(2?)-(
   for(i=0;i<parts.length;i++){var p=parts[i].split('.');if(p.length<2||!/^[a-z0-9]{4}$/.test(p[0]))return null;
     var r={t:parseInt(p[1],36)||0,s:{},u:0};
     if(v2){r.u=parseInt(p[2]||'0',36)||0;for(j=0;j<SUBJ.length;j++)r.s[SUBJ[j]]=parseInt(p[j+3]||'0',36)||0;}
-    else{r.u=parseInt(p[SUBJ1.length+2]||'0',36)||0;for(j=0;j<SUBJ1.length;j++)r.s[SUBJ1[j]]=parseInt(p[j+2]||'0',36)||0;}
+    else{/* old AUG- codes: id.t.<subjects>[.u]. Field count tells the version: <=6 = en hi zh mt, no u (first release);
+         7 = 4 subjects + u; 8 = +so + u; 9 = +so ss + u. u is always the last field when present. */
+      var hasU=p.length>=7,oldS=hasU?SUBJ1.concat(['so','ss']).slice(0,p.length-3):SUBJ1;
+      r.u=hasU?(parseInt(p[p.length-1]||'0',36)||0):0;for(j=0;j<oldS.length;j++)r.s[oldS[j]]=parseInt(p[j+2]||'0',36)||0;}
     out.dev[p[0]]=r;}
   if(m[3]){var q=m[3].toLowerCase().split('.');for(i=0;i<q.length;i++){var n=parseInt(q[i],36);if(n>20000000)out.days.push(Math.floor(n/10000)+'-'+(Math.floor(n/100)%100)+'-'+(n%100));}}
   return out;}
