@@ -3456,5 +3456,72 @@ APP._rbx={calc:calc,load:load,total:total};
 })();
 </script>
 
+<style>
+/* ===== ตั้งค่าผู้ปกครอง: เปิด/ปิดวิชา ===== */
+.tiles4 .subj.off{background:#b9b6c6 !important;-webkit-filter:grayscale(1);filter:grayscale(1);opacity:.75;-webkit-animation:none;animation:none}
+.tiles4 .subj.off .em{position:relative}
+.tiles4 .subj .lk{display:none}
+.tiles4 .subj.off .lk{display:block;position:absolute;right:-8px;top:-8px;width:34px;height:34px;line-height:30px;font-size:20px;background:#fff;border:2px solid #2b2160;border-radius:17px}
+.tiles4 .subj.offh{display:none}
+button.pset{display:inline-block;width:auto;min-height:40px;padding:4px 14px;font-size:15px;margin:22px 0 10px;background:#fffdf5;opacity:.85}
+.pmask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(43,33,96,.55);z-index:90;overflow:auto;-webkit-overflow-scrolling:touch}
+.pbox{background:#fffdf5;border:3px solid #2b2160;border-radius:22px;margin:40px 14px;padding:14px;font-size:17px}
+.pbox h3{margin:0 0 8px;font-size:21px}
+.pbox input{display:block;width:160px;font-size:24px;letter-spacing:6px;text-align:center;border:2px solid #2b2160;border-radius:12px;padding:6px;margin:8px 0;-webkit-appearance:none}
+.prow{overflow:hidden;border-bottom:2px dashed #e6dfc8;padding:8px 0;font-size:18px;line-height:44px}
+.prow button{float:right;width:110px;min-height:44px;padding:4px 8px;margin:0;font-weight:bold}
+.prow button.on{background:#36d07f;color:#fff}.prow button.of{background:#b9b6c6;color:#2b2160}
+.pmsg{color:#e2553f;font-weight:bold;margin:4px 0}
+.ptoast{position:fixed;left:16px;right:16px;bottom:30px;z-index:95;background:#2b2160;color:#fff;border-radius:18px;padding:14px;text-align:center;font-size:19px;font-weight:bold}
+</style>
+<script>
+(function(){
+var KEY='augOff1',PKEY='augPin1',MEM=[],PMEM='',MODE='grey'; /* grey = โชว์สีเทาติดกุญแจ, hide = ซ่อน */
+function getOff(){try{var r=window.localStorage.getItem(KEY);return r?r.split('|'):MEM;}catch(e){return MEM;}}
+function setOff(a){MEM=a;try{window.localStorage.setItem(KEY,a.join('|'));}catch(e){}}
+function isOff(id){return getOff().indexOf(id)>=0;}
+function getPin(){try{return window.localStorage.getItem(PKEY)||PMEM;}catch(e){return PMEM;}}
+function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
+var home=document.getElementById('app-home');
+function tiles(){return home.querySelectorAll('.tiles4 .subj');}
+function name(b){var t=b.querySelector('.tx'),s=t?t.firstChild:null;return s&&s.nodeType===3?s.nodeValue:(t?t.textContent:'');}
+function apply(){var b=tiles(),i,n=0;for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id),em=b[i].querySelector('.em');
+    if(em&&!em.querySelector('.lk')){var l=document.createElement('span');l.className='lk';l.innerHTML='🔒';em.appendChild(l);}
+    b[i].className=b[i].className.replace(/\s*\b(off|offh)\b/g,'')+(off?(MODE==='hide'?' offh':' off'):'');
+    /* keep the 2-column layout when some tiles are hidden */
+    if(MODE==='hide'&&off){continue;}
+    if(MODE==='hide'){var L=n%2===0;b[i].style.cssFloat=b[i].style.styleFloat=L?'left':'right';b[i].style.clear=L?'left':'none';b[i].style.marginRight=L?'4%':'0';n++;}}}
+var tt=null;
+function toast(m){var d=document.createElement('div');d.className='ptoast';d.innerHTML=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},2200);}
+/* block closed subjects */
+home.addEventListener('click',function(e){var t=e.target;while(t&&t!==home&&t.tagName!=='BUTTON')t=t.parentNode;if(!t||t===home)return;
+  var id=t.getAttribute('data-subj');if(id&&isOff(id)){e.stopPropagation();e.preventDefault();toast('🔒 คุณพ่อปิดวิชานี้ไว้ก่อนนะ ไปเล่นวิชาอื่นกัน!');}},true);
+var g0=APP.go;APP.go=function(id){if(isOff(id))id='app-home';g0(id);if(id==='app-home')apply();};
+/* parent settings */
+var pb=document.createElement('button');pb.className='pset';pb.innerHTML='⚙️ ตั้งค่าผู้ปกครอง';home.appendChild(pb);
+var mask=null,ok=false,msg='';
+function panel(){var h='<div class="pbox">',b=tiles(),i;
+  if(!ok){var has=!!getPin();h+='<h3>⚙️ ตั้งค่าผู้ปกครอง</h3>'+(has?'ใส่รหัส 4 ตัวของคุณพ่อคุณแม่':'ครั้งแรก: ตั้งรหัส 4 ตัว (ใช้กับการแลกเวลาเล่นเกมและ Robux ด้วย)')+
+    '<input id="p-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="รหัส 4 ตัว">'+(msg?'<div class="pmsg">'+msg+'</div>':'')+
+    '<button class="small" data-p="ok">ยืนยัน</button> <button class="small" data-p="x">ปิด</button>';}
+  else{h+='<h3>เปิด / ปิดวิชา</h3><small>วิชาที่ปิด ออกัสจะกดเข้าไปเล่นไม่ได้ ดาวและแต้มที่ได้แล้วยังอยู่ครบ</small>';
+    for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id);
+      h+='<div class="prow">'+name(b[i])+'<button class="'+(off?'of':'on')+'" data-p="t" data-id="'+id+'">'+(off?'🔒 ปิดอยู่':'✅ เปิดอยู่')+'</button></div>';}
+    h+='<button data-p="x" style="margin:14px 0 0">เสร็จแล้ว</button>';}
+  return h+'</div>';}
+function draw(){if(mask)mask.innerHTML=panel();}
+pb.addEventListener('click',function(){ok=false;msg='';mask=document.createElement('div');mask.className='pmask';document.body.appendChild(mask);draw();
+  mask.addEventListener('click',function(e){var t=e.target;if(t===mask){close();return;}while(t&&t!==mask&&t.tagName!=='BUTTON')t=t.parentNode;if(!t||t===mask)return;
+    var p=t.getAttribute('data-p');
+    if(p==='x'){close();return;}
+    if(p==='ok'){var v=(document.getElementById('p-pin').value||'').replace(/\D/g,''),pin=getPin();
+      if(v.length!==4){msg='ใส่รหัสให้ครบ 4 ตัวนะครับ';}else{if(!pin){setPin(v);pin=v;}if(v!==pin)msg='รหัสไม่ถูกต้อง';else{ok=true;msg='';}}draw();return;}
+    if(p==='t'){var id=t.getAttribute('data-id'),a=getOff().slice(),k=a.indexOf(id);if(k>=0)a.splice(k,1);else a.push(id);setOff(a);apply();draw();}},false);},false);
+function close(){if(mask&&mask.parentNode)mask.parentNode.removeChild(mask);mask=null;ok=false;}
+apply();
+APP._lock={isOff:isOff,getOff:getOff};
+})();
+</script>
+
 </body>
 </html>
