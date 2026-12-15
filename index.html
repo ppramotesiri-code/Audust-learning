@@ -111,7 +111,7 @@ rt{font-size:.42em;font-weight:normal;color:#e2553f;line-height:1.1}
 .ztab{overflow:hidden}
 .ztab span{float:left;width:20%;text-align:center;font-size:24px;line-height:1.6;padding:2px 0}
 .ztab span i{display:block;font-style:normal;font-size:14px;color:#5a4f8f}
-.subj.mt{background:#d8f5e3}
+.subj.mt{background:#d8f5e3}.subj.so{background:#d2f3f6}
 .word.mq{font-size:22px;line-height:1.45;color:#2b2160;text-align:left}
 .word.mq .th1{display:block;font-size:16px;line-height:1.4;color:#5a4f8f;font-weight:normal;margin-top:8px;border-top:2px dashed #c9c2e8;padding-top:6px}
 .word.mbig{font-size:40px;line-height:1.3;color:#2b2160}
@@ -223,7 +223,7 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
-.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}
 .tiles4 .subj:nth-child(5n+5){background:#a66bff}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
@@ -264,11 +264,12 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
   <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
   <button class="subj mt" data-subj="subj-mt"><span class="em">➗</span><span class="tx">Math คณิตศาสตร์<small>บวก ลบ โจทย์ปัญหา, เศษส่วน, รูปเรขาคณิต, แบบรูป</small></span></button>
+  <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="สังคมศึกษา"><span class="em2">🌏</span>สังคมศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="คณิตศาสตร์"><span class="em2">🔢</span>คณิตศาสตร์</button><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button><button class="sbtn" data-subj="subj-soon" data-name="Social"><span class="em2">🗺️</span>Social</button><button class="sbtn" data-subj="subj-soon" data-name="Science"><span class="em2">🔬</span>Science</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -484,6 +485,55 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 
 </div>
 
+<div id="subj-so" class="hidden">
+
+<div id="so-home">
+  <div class="top"><button class="small" id="so-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="so-pupHome"></div>
+  <h1>สังคมศึกษา</h1>
+  <p>ออกัส มาทบทวนสังคมศึกษากับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mode="fac">1. ปัจจัยการผลิต<small>นมวัว และไข่ไก่: ทุน ที่ดิน แรงงาน ผู้ประกอบการ</small></button>
+  <button class="mode" data-mode="job">2. อาชีพ<small>ชื่ออาชีพ และประเภทของอาชีพ</small></button>
+  <button class="mode" data-mode="mon">3. เงิน ตลาด การซื้อขาย<small>ผู้ซื้อ ผู้ขาย รายได้ รายจ่าย เงินออม หนี้สิน</small></button>
+  <div class="row"><button class="small" data-mode="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบงาน "ทบทวนสังคมศึกษา คาบเรียนปกติ" (ภาคเรียนที่ 2/2569) ใช้เฉพาะเนื้อหาในใบงาน 3 ตอน โจทย์สุ่มใหม่ทุกรอบ รอบละ 20 ข้อ กด "ฟังเสียง" ให้อ่านโจทย์เป็นภาษาไทย ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="so-game" class="hidden">
+  <div class="top"><button class="small" id="so-home1">หน้าแรก</button><span class="score" id="so-score">0 ดาว</span></div>
+  <div class="bar"><i id="so-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="so-ask"></div>
+    <div class="word th" id="so-word"></div>
+    <button class="small" id="so-say">ฟังเสียง</button>
+  </div>
+  <div id="so-choices"></div>
+  <div class="fb hidden" id="so-fb"><div class="pupbox" id="so-pupGame"></div><div class="msg" id="so-msg"></div></div>
+  <button class="next hidden" id="so-next">ข้อต่อไป</button>
+</div>
+
+<div id="so-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="so-pupEnd"></div>
+    <h1 id="so-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="so-stars"></div>
+    <p id="so-endText"></p>
+  </div>
+  <button class="next" id="so-again">เล่นอีกรอบ</button>
+  <button id="so-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="so-sum" class="hidden">
+  <div class="top"><button class="small" id="so-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงอ่าน</p>
+  <div id="so-sumBody"></div>
+</div>
+
+</div>
+
 <div id="subj-hi" class="hidden">
 
 <div id="hi-home">
@@ -554,11 +604,12 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-soon'],BG={'app-home':'','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-mt','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
+    if(id==='subj-so'&&APP.soHome)APP.soHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
     window.scrollTo(0,0);};
@@ -2414,11 +2465,261 @@ APP.mtHome=function(){show('home');};
 </script>
 <script>
 (function(){
+/* ===== สังคมศึกษา: ทบทวนคาบปกติ (ใบงาน ภาคเรียน 2/2569) — ใช้เฉพาะเนื้อหาในใบงาน ===== */
+/* ตอนที่ 1 ปัจจัยการผลิต */
+var FN=['ทุน','ที่ดิน','แรงงาน','ผู้ประกอบการ'];
+var PROD=[
+ {id:'milk',icon:'🥛🐄',pic:'กล่องนมวัว',name:'นมวัว',not:['วัว','ฟาร์มโคนม'],
+  f:['เงินซื้อแม่วัว อาหารวัว และเครื่องรีดนม','ฟาร์มเลี้ยงวัว','คนเลี้ยงวัวและคนรีดนม','เจ้าของฟาร์มโคนม']},
+ {id:'egg',icon:'🥚🐔',pic:'ถาดไข่ไก่',name:'ไข่ไก่',not:['แม่ไก่','ฟาร์มไก่'],
+  f:['เงินซื้อแม่ไก่ อาหารไก่ และกรงไก่','ฟาร์มเลี้ยงไก่','คนเลี้ยงไก่และคนเก็บไข่','เจ้าของฟาร์มไก่']}
+];
+/* ตอนที่ 2 อาชีพ: [ชื่อ, รูป, คำบรรยายรูป, ตัวเลือกประเภท 2 ตัวตามใบงาน, เฉลย] */
+var JOBS=[
+ ['นักบิน','✈️','ใส่หมวกมีรูปเครื่องบิน อยู่บนฟ้ากับก้อนเมฆ',['ค้าขาย','บริการ'],'บริการ'],
+ ['นักร้อง','🎤🎸','ถือไมโครโฟน และเล่นกีตาร์',['ค้าขาย','บริการ'],'บริการ'],
+ ['ครู','👩‍🏫','ยืนสอนหนังสือหน้ากระดาน',['หัตถกรรม','บริการ'],'บริการ'],
+ ['ชาวประมง','🎣🚤','ลงเรือ ใช้แหจับปลา',['เกษตรกรรม','หัตถกรรม'],'เกษตรกรรม'],
+ ['ผู้พิพากษา','⚖️','นั่งบัลลังก์ ถือค้อนตัดสินคดี',['รับราชการ','บริการ'],'รับราชการ'],
+ ['ช่างทอผ้า','🧵','นั่งทำงานที่กี่ ใช้ด้ายทำเป็นผืนผ้า',['เกษตรกรรม','หัตถกรรม'],'หัตถกรรม']
+];
+/* ตอนที่ 3 คลังคำ (11 คำตามใบงาน) และข้อความ 10 ข้อ */
+var WB=['รายจ่าย','รายได้','เงินออม','หนี้สิน','การแลกเปลี่ยน','เงิน','การบริการ','สินค้า','ตลาด','ผู้ซื้อ','ผู้ขาย'];
+var MON=[
+ ['ผู้ที่นำเงินมาแลกกับสิ่งของ','ผู้ซื้อ'],
+ ['ผู้ที่นำสิ่งของมาแลกกับเงิน','ผู้ขาย'],
+ ['การนำสิ่งของมาแลกกับสิ่งของ','การแลกเปลี่ยน'],
+ ['สถานที่สำหรับซื้อขายสินค้า','ตลาด'],
+ ['สิ่งของต่าง ๆ ที่พ่อค้าแม่ค้านำมาขาย','สินค้า'],
+ ['เงินที่ใช้สำหรับซื้อสิ่งต่าง ๆ ในชีวิตประจำวัน','รายจ่าย'],
+ ['เงินที่เก็บไว้ใช้ในยามจำเป็น','เงินออม'],
+ ['ถ้ารายจ่ายมากกว่ารายได้ ทำให้เกิด','หนี้สิน'],
+ ['เงินที่ได้จากการประกอบอาชีพ','รายได้'],
+ ['สื่อกลางในการแลกเปลี่ยนสินค้าและบริการ','เงิน']
+];
+var PAIRS=[['ผู้ซื้อ','ผู้ขาย'],['รายได้','รายจ่าย'],['เงินออม','หนี้สิน'],['รายจ่าย','เงินออม'],['ตลาด','สินค้า'],['การแลกเปลี่ยน','เงิน']];
+
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('so-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function others(list,x,n){var o=[],s=shuffle(list),i;for(i=0;i<s.length&&o.length<n;i++)if(s[i]!==x&&!has(o,s[i]))o.push(s[i]);return o;}
+
+/* ---- Thai voice ---- */
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i,b=null;for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)){if(!b||/premium|enhanced|kanya|narisa/i.test(vs[i].name))b=vs[i];}}return b;}catch(e){return null;}}
+try{TV=pickTh();if(window.speechSynthesis&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',function(){TV=pickTh();});}catch(e){}
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/_{2,}/g,' ว่างไว้ ').replace(/[^฀-๿0-9A-Za-z ,.]/g,' ').replace(/\s+/g,' ');}
+function speak(t){try{if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(clean(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- question makers ----
+   q = {key, ask, html, say, opts, ans, ok, okSay, hint, tf, match, long} */
+var GAP=' <span class="gap">____</span>';
+function prodCard(p){return '<span class="ic">'+p.icon+'</span>'+esc(p.pic);}
+/* ตอน 1 */
+function gProd(){var p=rnd(PROD);
+  return {key:'pp'+p.id,ask:'ใบงานตอน 1: ผลผลิตในรูปนี้คืออะไร?',html:prodCard(p),say:'ผลผลิตในรูป'+p.pic+' คืออะไร',opts:[p.name].concat(p.not),ans:p.name,
+    ok:'ผลผลิต คือ <b>'+esc(p.name)+'</b>',okSay:'ผลผลิต คือ '+p.name,hint:'ผลผลิต คือของที่ได้ออกมาแล้วนำไปขาย ไม่ใช่สัตว์หรือสถานที่นะ'};}
+function gFacAns(){var p=rnd(PROD),k=Math.floor(Math.random()*4);
+  return {key:'fa'+p.id+k,ask:'ใบงานตอน 1: การผลิต'+p.name,html:prodCard(p)+'<br>'+esc(FN[k])+' ='+GAP,sent:true,say:'การผลิต'+p.name+' '+FN[k]+' คืออะไร',opts:shuffle(p.f),ans:p.f[k],long:true,
+    ok:esc(FN[k])+' = <b>'+esc(p.f[k])+'</b>',okSay:FN[k]+' คือ '+p.f[k],hint:'จำนะ ทุน = เงินและของที่ซื้อมาใช้ผลิต, ที่ดิน = สถานที่, แรงงาน = คนทำงาน, ผู้ประกอบการ = เจ้าของ'};}
+function gFacName(){var p=rnd(PROD),k=Math.floor(Math.random()*4);
+  return {key:'fn'+p.id+k,ask:'การผลิต'+p.name+': ข้อนี้เป็นปัจจัยการผลิตอะไร?',html:esc(p.f[k]),sent:true,say:p.f[k]+' เป็นปัจจัยการผลิตอะไร',opts:FN.slice(),ans:FN[k],
+    ok:esc(p.f[k])+' คือ <b>'+esc(FN[k])+'</b>',okSay:p.f[k]+' คือ '+FN[k],hint:'ทุน = เงินและของที่ซื้อมาใช้ผลิต, ที่ดิน = สถานที่, แรงงาน = คนทำงาน, ผู้ประกอบการ = เจ้าของ'};}
+function ab(a,b){return Math.random()<0.5?[a,b]:[b,a];}
+function abHTML(pre,o){return esc(pre)+'<br><span class="gap2">'+esc(o[0])+'</span> หรือ <span class="gap2">'+esc(o[1])+'</span>';}
+function gFacAB(){var p=rnd(PROD),k=Math.floor(Math.random()*4),j=rnd(others([0,1,2,3],k,1)),o=ab(p.f[k],p.f[j]),pre='การผลิต'+p.name+' '+FN[k]+' คือ';
+  return {key:'fb'+p.id+k,ask:'เลือกคำตอบที่ถูก',html:abHTML(pre,o),sent:true,say:pre+' '+o[0]+' หรือ '+o[1],opts:o,keep:true,ans:p.f[k],long:true,
+    ok:esc(FN[k])+' คือ <b>'+esc(p.f[k])+'</b>',okSay:FN[k]+' คือ '+p.f[k],hint:'ทุน = เงินและของที่ซื้อมาใช้ผลิต, ที่ดิน = สถานที่, แรงงาน = คนทำงาน, ผู้ประกอบการ = เจ้าของ'};}
+function gFacMatch(){var p=rnd(PROD),pairs=[],i,s=[];
+  for(i=0;i<4;i++){pairs.push([FN[i],p.f[i]]);s.push(FN[i]+' '+p.f[i]);}
+  return {key:'fm'+p.id,ask:'จับคู่ปัจจัยการผลิต'+p.name,html:prodCard(p)+'<br><small>แตะคำทางซ้าย แล้วแตะคำตอบทางขวา</small>',sent:true,say:'จับคู่ปัจจัยการผลิต'+p.name,match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:s.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+function mkey(pairs){var k=[],i;for(i=0;i<pairs.length;i++)k.push(pairs[i][0]);return k.sort().join('|');}
+/* ตอน 2 */
+function jobCard(j){return '<span class="ic">'+j[1]+'</span>'+esc(j[2]);}
+function jobNames(j){var o=[],i;for(i=0;i<JOBS.length;i++)o.push(JOBS[i][0]);return [j[0]].concat(others(o,j[0],2));}
+function gJobName(){var j=rnd(JOBS);
+  return {key:'jn'+j[0],ask:'ใบงานตอน 2: ดูรูปแล้วบอกว่า อาชีพอะไร?',html:jobCard(j),sent:true,say:j[2]+' เป็นอาชีพอะไร',opts:jobNames(j),ans:j[0],
+    ok:'อาชีพ <b>'+esc(j[0])+'</b>',okSay:'อาชีพ'+j[0],hint:'อ่านคำบอกใต้รูปอีกครั้งนะ'};}
+function gJobType(){var j=rnd(JOBS),pre='อาชีพ'+j[0]+' เป็นอาชีพประเภท';
+  return {key:'jt'+j[0],ask:'ใบงานตอน 2: เลือกประเภทของอาชีพ',html:'<span class="ic">'+j[1]+'</span>'+abHTML(pre,j[3]),sent:true,say:pre+' '+j[3][0]+' หรือ '+j[3][1],opts:j[3].slice(),keep:true,ans:j[4],
+    ok:esc(j[0])+' เป็นอาชีพประเภท<b>'+esc(j[4])+'</b>',okSay:j[0]+' เป็นอาชีพประเภท'+j[4],hint:'คำใบ้: '+esc(j[0])+' '+esc(j[2])};}
+function gJobAB(){var j=rnd(JOBS),w=rnd(others(JOBS,j,1)),o=ab(j[0],w[0]),pre=j[2]+' เป็นอาชีพ';
+  return {key:'jb'+j[0],ask:'ใบงานตอน 2: ดูรูปแล้วเลือกอาชีพ',html:'<span class="ic">'+j[1]+'</span>'+abHTML(pre,o),sent:true,say:pre+' '+o[0]+' หรือ '+o[1],opts:o,keep:true,ans:j[0],
+    ok:'อาชีพ <b>'+esc(j[0])+'</b>',okSay:'อาชีพ'+j[0],hint:'อ่านคำบอกข้างรูปอีกครั้งนะ'};}
+function gJobMatch(){var s=shuffle(JOBS),pairs=[],used=[],i,say=[];
+  for(i=0;i<s.length&&pairs.length<3;i++)if(!has(used,s[i][4])){used.push(s[i][4]);pairs.push([s[i][0],s[i][4]]);say.push(s[i][0]+' '+s[i][4]);}
+  return {key:'jm'+mkey(pairs),ask:'จับคู่ อาชีพ กับ ประเภทของอาชีพ',html:'แตะอาชีพทางซ้าย แล้วแตะประเภททางขวา',sent:true,say:'จับคู่ อาชีพ กับ ประเภทของอาชีพ',match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:say.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+/* ตอน 3 */
+function bankHTML(){var bh='<span class="wbank">',i;for(i=0;i<WB.length;i++)bh+='<i>'+esc(WB[i])+'</i>';return bh+'</span>';}
+function gMon(){var q=rnd(MON);
+  return {key:'mw'+q[1],ask:'ใบงานตอน 3: เลือกคำจากคลังคำมาตอบ',html:esc(q[0])+GAP+bankHTML(),sent:true,say:q[0],opts:[q[1]].concat(others(WB,q[1],2)),ans:q[1],long:true,
+    ok:esc(q[0])+' → <b>'+esc(q[1])+'</b>',okSay:q[0]+' คือ '+q[1],hint:'ลองอ่านข้อความอีกครั้ง แล้วดูคำในคลังคำนะ'};}
+function gMonRev(){var q=rnd(MON),o=others(MON,q,2);
+  return {key:'mr'+q[1],ask:'คำนี้หมายถึงอะไร?',html:esc(q[1]),say:q[1]+' หมายถึงอะไร',opts:[q[0],o[0][0],o[1][0]],ans:q[0],long:true,
+    ok:'<b>'+esc(q[1])+'</b> คือ '+esc(q[0]),okSay:q[1]+' คือ '+q[0],hint:'ลองนึกถึงความหมายของคำว่า '+esc(q[1])+' นะ'};}
+function gMonAB(){var q=rnd(MON),w='',i;
+  for(i=0;i<PAIRS.length;i++){if(PAIRS[i][0]===q[1]&&Math.random()<0.7){w=PAIRS[i][1];break;}if(PAIRS[i][1]===q[1]&&Math.random()<0.7){w=PAIRS[i][0];break;}}
+  if(!w)w=others(WB,q[1],1)[0];var o=ab(q[1],w),pre=q[0]+' คือ';
+  return {key:'mb'+q[1],ask:'เลือกคำตอบที่ถูก',html:abHTML(pre,o),sent:true,say:pre+' '+o[0]+' หรือ '+o[1],opts:o,keep:true,ans:q[1],
+    ok:esc(q[0])+' คือ <b>'+esc(q[1])+'</b>',okSay:q[0]+' คือ '+q[1],hint:'อ่านข้อความอีกครั้งช้า ๆ นะ'};}
+function gMonMatch(){var s=shuffle(MON).slice(0,3),pairs=[],i,say=[];
+  for(i=0;i<3;i++){pairs.push([s[i][1],s[i][0]]);say.push(s[i][1]+' คือ '+s[i][0]);}
+  return {key:'mm'+mkey(pairs),ask:'จับคู่ คำ กับ ความหมาย',html:'แตะคำทางซ้าย แล้วแตะความหมายทางขวา',sent:true,say:'จับคู่ คำ กับ ความหมาย',match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:say.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+
+var TOPICS={
+ fac:[gFacName,gFacName,gFacName,gFacAB,gFacAB,gFacAB,gFacMatch],
+ job:[gJobName,gJobName,gJobType,gJobType,gJobType,gJobAB,gJobAB,gJobMatch],
+ mon:[gMon,gMon,gMon,gMonRev,gMonRev,gMonAB,gMonAB,gMonMatch]
+};
+TOPICS.mix=[].concat(TOPICS.fac,TOPICS.job,TOPICS.mon);
+var RK='soRecent1',RMEM=[];
+function loadR(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):RMEM;}catch(e){return RMEM;}}
+function saveR(l){RMEM=l.slice(-60);try{window.localStorage.setItem(RK,RMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],n=0,q,lastType='',recent=loadR();
+  while(out.length<20&&n<3000){q=rnd(g)();n++;
+    var tp=q.key.slice(0,2);
+    if(has(keys,q.key))continue;
+    if(tp===lastType&&n<2000)continue;
+    if(n<1500&&has(recent,q.key))continue;
+    keys.push(q.key);out.push(q);lastType=tp;}
+  saveR(recent.concat(keys));
+  return out;}
+
+/* ---- game engine (same as other Thai subjects) ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,selL=-1,done=[],miss=0;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;selL=-1;done=[];miss=0;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.sent?'word th sent':'word th';
+  var h='',i;
+  if(cur.match){renderMatch();}
+  else if(cur.tf){h='<button data-w="ถูก"><b>✓ ถูก</b></button><button data-w="ผิด"><b>✗ ผิด</b></button>';$('choices').className='two';$('choices').innerHTML=h;}
+  else{var opts=cur.keep?cur.opts:shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice th'+(cur.long||opts[i].length>14?' long':'')+'" data-w="'+esc(opts[i])+'">'+esc(opts[i])+'</button>';
+    $('choices').className=(cur.keep&&!cur.long)?'two':'';$('choices').innerHTML=h;}
+}
+function renderMatch(){
+  var h='<div class="mcol">',i,p=cur.match,r=cur.right;
+  for(i=0;i<p.length;i++){var dn=has(done,p[i][0]);h+='<button class="mbtn th'+(dn?' right':'')+(selL===i?' sel':'')+'" data-l="'+i+'"'+(dn?' disabled':'')+'>'+esc(p[i][0])+'</button>';}
+  h+='</div><div class="mcol">';
+  for(i=0;i<r.length;i++){var dr=has(done,r[i][0]);h+='<button class="mbtn th'+(dr?' right':'')+'" data-r="'+i+'"'+(dr?' disabled':'')+'>'+esc(r[i][1])+'</button>';}
+  h+='</div>';
+  $('choices').className='match';$('choices').innerHTML=h;
+}
+function matchTap(btn){
+  if(locked||btn.disabled)return;
+  var l=btn.getAttribute('data-l'),r=btn.getAttribute('data-r');
+  if(l!==null){selL=+l;speak(cur.match[selL][0]);renderMatch();return;}
+  if(selL<0){speak('แตะคำทางซ้ายก่อนนะ');return;}
+  var L0=cur.match[selL],R0=cur.right[+r];
+  if(L0[0]===R0[0]){done.push(L0[0]);selL=-1;
+    if(done.length===cur.match.length){if(miss){curRetry=true;}renderMatch();good(null);}
+    else{speak(L0[0]+' '+L0[1]);renderMatch();hide($('fb'),true);}}
+  else{miss++;btn.className+=' wrong';
+    $('pupGame').innerHTML=PUP('sad');$('msg').innerHTML='<b>'+rnd(OOPS)+'</b><br>'+cur.hint;hide($('fb'),false);
+    speak('ยังไม่ใช่ ลองใหม่นะ');
+    if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+    curRetry=true;var mq=cur;setTimeout(function(){if(cur===mq&&!locked)renderMatch();},700);}
+}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+cur.okSay);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'so');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary page ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function sumHTML(){
+  var h='<h2 class="grp">1. ปัจจัยการผลิต</h2>',i,j,p,b,s;
+  h+=card('ปัจจัยการผลิต มี 4 อย่าง. ทุน คือ เงินและของที่ซื้อมาใช้ผลิต. ที่ดิน คือ สถานที่. แรงงาน คือ คนทำงาน. ผู้ประกอบการ คือ เจ้าของ',
+    '<div class="drow"><b>💰 ทุน</b> = เงินและของที่ซื้อมาใช้ผลิต</div><div class="drow"><b>🏡 ที่ดิน</b> = สถานที่</div><div class="drow"><b>💪 แรงงาน</b> = คนทำงาน</div><div class="drow"><b>👔 ผู้ประกอบการ</b> = เจ้าของ</div>');
+  for(i=0;i<PROD.length;i++){p=PROD[i];s='ผลผลิต คือ '+p.name+'. ';b='<span class="ic">'+p.icon+'</span><b class="pn">ผลผลิต คือ '+esc(p.name)+'</b>';
+    for(j=0;j<4;j++){b+='<div class="drow"><b>'+esc(FN[j])+'</b> = '+esc(p.f[j])+'</div>';s+=FN[j]+' คือ '+p.f[j]+'. ';}
+    h+=card(s,b);}
+  h+='<h2 class="grp">2. อาชีพ</h2>';s='';b='';
+  for(i=0;i<JOBS.length;i++){b+='<div class="drow">'+JOBS[i][1]+' <b>'+esc(JOBS[i][0])+'</b> → อาชีพประเภท'+esc(JOBS[i][4])+'</div>';s+=JOBS[i][0]+' เป็นอาชีพประเภท'+JOBS[i][4]+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">3. เงิน ตลาด การซื้อขาย</h2>';s='';b='';
+  for(i=0;i<MON.length;i++){b+='<div class="drow"><b>'+esc(MON[i][1])+'</b> = '+esc(MON[i][0])+'</div>';s+=MON[i][1]+' คือ '+MON[i][0]+'. ';}
+  h+=card(s,b);
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='so-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mode');
+  if(m==='sum')show('sum');else if(m&&TOPICS[m])start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='so-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='so-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='so-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.match)matchTap(t);else answer(t);}});
+(function(){var st=document.createElement('style');st.innerHTML='.gap2{display:inline-block;border-bottom:3px solid #ff6f91;padding:0 4px;margin:4px 2px}';document.head.appendChild(st);})();
+APP.soHome=function(){show('home');};
+APP._soCur=function(){return cur;};
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math'};
+var SUBJ=['en','hi','zh','mt','so'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',so:'สังคมศึกษา'};
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function today(){return ds(new Date());}
@@ -2568,7 +2869,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','so'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
