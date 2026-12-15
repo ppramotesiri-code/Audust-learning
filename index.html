@@ -2265,11 +2265,11 @@ function gWordPad(){var q=wq(Math.random()<0.45);
   return {key:'wp'+q.en.slice(0,30),ask:'Solve the word problem. คิดแล้วกดตัวเลขตอบ',html:wHtml(q),cls:'word mq',say:en(q.en),pad:true,ans:q.ans,
     ok:wOk(q),hint:q.kw+'<br>Number sentence: '+q.e+' = □'};}
 
-function gTF(){var add=Math.random()<0.5,a,b,c,r,ok=Math.random()<0.5,sy;
+function gTF(){var add=Math.random()<0.5,a,b,r,w,sy;
   if(add){a=ri(120,600);b=ri(100,950-a);r=a+b;}else{a=ri(300,980);b=ri(100,a-50);r=a-b;}
-  c=ok?r:r+rnd([10,-10,100,-100,1,-1]);var html=a+(add?' + ':' − ')+b+' = '+c;
-  return {key:'tf'+html,ask:'True or false? ถูกหรือผิด',html:html,cls:'word mbig',say:en(a+(add?' plus ':' minus ')+b+' equals '+c+'. True or false?'),
-    opts:[O('True','✓ True ถูก'),O('False','✗ False ผิด')],ans:ok?'True':'False',ok:a+(add?' + ':' − ')+b+' = <b>'+r+'</b>'+(ok?' จึงถูก':' ไม่ใช่ '+c+' จึงผิด'),hint:(add?ADDH:SUBH)};}
+  w=r+rnd([10,-10,100,-100,1,-1]);var ex=a+(add?' + ':' − ')+b;
+  return {key:'tf'+ex,ask:'Which answer is correct? A or B คำตอบไหนถูก',html:ex+' = ?',cls:'word mbig',say:en(a+(add?' plus ':' minus ')+b+' equals '+r+' or '+w+'?'),
+    opts:[O(String(r)),O(String(w))],ans:String(r),ok:ex+' = <b>'+r+'</b>',hint:(add?ADDH:SUBH)};}
 function gOp(){var q=wq(false),plus=q.e.indexOf('+')>=0;
   return {key:'op'+q.en.slice(0,30),ask:'Do we add or subtract? ต้องบวกหรือลบ',html:wHtml(q),cls:'word mq',say:en(q.en+' Do we add or subtract?'),
     opts:[O('+','+ add บวก'),O('−','− subtract ลบ')],ans:plus?'+':'−',ok:q.kw+'<br>'+q.e+' = <b>'+q.ans+'</b>',hint:q.kw};}
