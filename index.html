@@ -223,7 +223,7 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
-.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}
 .tiles4 .subj:nth-child(5n+5){background:#a66bff}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
@@ -272,12 +272,13 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj sst" data-subj="subj-ss"><span class="em">🗺️</span><span class="tx">Social Studies<small>Needs and Wants, Producer Distributor Consumer</small></span></button>
   <button class="subj sci" data-subj="subj-sc"><span class="em">🔬</span><span class="tx">Science<small>Sources of Light, Colours of a Rainbow</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
+  <button class="subj tl" data-subj="subj-tl"><span class="em">📖</span><span class="tx">ภาษาไทย<small>คำนาม คำกริยา คำสรรพนาม ชนิดของประโยค</small></span></button>
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
   <button class="subj kt" data-subj="subj-kt"><span class="em">📏</span><span class="tx">คณิตศาสตร์<small>ความยาว เครื่องมือวัด, รูปเรขาคณิต แบบรูป, ลำดับการคำนวณ, โจทย์ปัญหา</small></span></button>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="ภาษาไทย"><span class="em2">📖</span>ภาษาไทย</button><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button></div>
+  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -691,6 +692,59 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 
 </div>
 
+<div id="subj-tl" class="hidden">
+
+<div id="tl-home">
+  <div class="top"><button class="small" id="tl-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="tl-pupHome"></div>
+  <h1>ภาษาไทย</h1>
+  <p>ออกัส มาทบทวนภาษาไทยกับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mode="noun">1. คำนาม<small>คำเรียกคน ของใช้ สัตว์ สถานที่</small></button>
+  <button class="mode" data-mode="verb">2. คำกริยา<small>ใช้คำกริยาให้เหมาะสม เช่น งูเลื้อย นกบิน</small></button>
+  <button class="mode" data-mode="pron">3. คำสรรพนาม<small>ฉัน ผม ดิฉัน ข้าพเจ้า คุณ เขา มัน</small></button>
+  <button class="mode" data-mode="word">4. ชนิดของคำ<small>คำนาม คำกริยา คำสรรพนาม คำวิเศษณ์</small></button>
+  <button class="mode" data-mode="sent">5. ชนิดของประโยค<small>บอกเล่า คำถาม ปฏิเสธ ขอร้อง</small></button>
+  <button class="mode" data-mode="ord">6. เรียงคำเป็นประโยค<small>7 ข้อจากใบงาน ใช้คำให้ครบทุกคำ</small></button>
+  <div class="row"><button class="small" data-mode="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบงานภาษาไทย ป.2 ภาคเรียนที่ 2/2569 (ตอนที่ ๓, ทบทวนสอบกลางภาค, ทบทวนสอบหลักภาษา, เรียงคำเป็นประโยค) ทุกข้อเลือกตอบ 2 ตัวเลือก (ก หรือ ข) โจทย์สุ่มใหม่ทุกรอบ รอบละ 20 ข้อ (เรียงคำ รอบละ 7 ข้อ) กด "ฟังเสียง" ให้อ่านโจทย์ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="tl-game" class="hidden">
+  <div class="top"><button class="small" id="tl-home1">หน้าแรก</button><span class="score" id="tl-score">0 ดาว</span></div>
+  <div class="bar"><i id="tl-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="tl-ask"></div>
+    <div class="word th" id="tl-word"></div>
+    <button class="small" id="tl-say">ฟังเสียง</button>
+  </div>
+  <div id="tl-choices"></div>
+  <div class="fb hidden" id="tl-fb"><div class="pupbox" id="tl-pupGame"></div><div class="msg" id="tl-msg"></div></div>
+  <button class="next hidden" id="tl-next">ข้อต่อไป</button>
+</div>
+
+<div id="tl-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="tl-pupEnd"></div>
+    <h1 id="tl-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="tl-stars"></div>
+    <p id="tl-endText"></p>
+  </div>
+  <button class="next" id="tl-again">เล่นอีกรอบ</button>
+  <button id="tl-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="tl-sum" class="hidden">
+  <div class="top"><button class="small" id="tl-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงอ่าน</p>
+  <div id="tl-sumBody"></div>
+</div>
+
+</div>
+
+
 <div id="subj-hi" class="hidden">
 
 <div id="hi-home">
@@ -761,12 +815,13 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-soon'],BG={'subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-soon'],BG={'subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
     if(id==='subj-so'&&APP.soHome)APP.soHome();
+    if(id==='subj-tl'&&APP.tlHome)APP.tlHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
     if(id==='subj-kt'&&APP.ktHome)APP.ktHome();
@@ -3690,11 +3745,430 @@ APP.ktHome=function(){show('home');};
 </script>
 <script>
 (function(){
+/* ===== ภาษาไทย ป.2 ภาคเรียน 2/2569: คำนาม คำกริยา คำสรรพนาม ชนิดของคำ ชนิดของประโยค เรียงคำ ===== */
+/* ที่มา: ใบงานตอนที่ 3 (12 ข้อ), ทบทวนสอบกลางภาค (20 ข้อ), ทบทวนสอบหลักภาษา (24 ข้อ), เรียงคำเป็นประโยค (7 ข้อ) */
+/* ทุกข้อเป็นแบบ 2 ตัวเลือก (ก หรือ ข) ตามที่คุณพ่อชอบ */
+
+/* 1. คำนาม: แยกตามกลุ่ม */
+var NG={
+ 'คน':['ครู','หมอ','ตำรวจ','วิศวกร','ทหาร','พยาบาล','ชาวนา','นักเรียน','แม่ค้า','นักกีฬา'],
+ 'ของใช้':['กระเป๋านักเรียน','ดินสอ','แปรงสีฟัน','หม้อ','ช้อน','ร่ม','กรรไกร','จาน','หมอน','ไม้กวาด','พัดลม','คอมพิวเตอร์','โทรศัพท์'],
+ 'สัตว์':['สิงโต','แมว','ช้าง','ปลา','ไก่','วัว','งู','นก','ฉลาม','กระต่าย'],
+ 'สถานที่':['โรงภาพยนตร์','คอนโด','โรงเรียน','ตลาด','วัด','โรงพยาบาล','สวนสัตว์','แม่น้ำ']
+};
+var NGK=['คน','ของใช้','สัตว์','สถานที่'];
+/* ประโยคที่ไม่มีคำนาม */
+var NO_NOUN=['คุณไม่ต้องรอ','เธอวิ่งเร็วกว่าฉัน','ฉันง่วงมาก','เขานอนแล้ว','เราเดินช้า ๆ','มันกระโดดสูง','เขาร้องไห้','ฉันเดินเล่น','เขากำลังนอน'];
+/* ประโยคที่มีคำนาม: [ประโยค, คำนาม 1 คำ, คำที่ไม่ใช่คำนาม 1 คำ] */
+var HAS_NOUN=[
+ ['บ้านนี้มีเด็กหลายคน','เด็ก','มี'],
+ ['พ่อจะซ่อมหลังคาบ้าน','หลังคา','ซ่อม'],
+ ['แมวนอนบนโต๊ะ','แมว','นอน'],
+ ['แม่ซื้อผลไม้','ผลไม้','ซื้อ'],
+ ['น้องดื่มนม','นม','ดื่ม'],
+ ['ยายรดน้ำต้นไม้','ต้นไม้','รด'],
+ ['แมวกินปลา','ปลา','กิน'],
+ ['พ่อปลูกผักสวนครัว','ผัก','ปลูก'],
+ ['สุนัขไล่แมวข้างบ้าน','สุนัข','ไล่']
+];
+/* คำนามมาก / น้อย (ใบงานกลางภาค ข้อ 3, หลักภาษา ข้อ 4) */
+var NMANY=['พ่อซื้อขนมและนมที่ตลาด','สุนัขไล่แมวข้างบ้าน','พี่ชายวาดภาพสัตว์ได้สวยมาก'];
+var NFEW=['ฉันเดินเล่น','เขากำลังนอน','ผมชอบกินขนมมากกว่า'];
+
+/* 2. คำกริยา: [ประโยคมีช่องว่าง, กริยาที่เหมาะสม, กริยาที่ไม่เหมาะสม] */
+var VB=[
+ ['วัว_บนหญ้า','เดิน','เลื้อย'],
+ ['งู_ไปในพงหญ้า','เลื้อย','บิน'],
+ ['นก_อยู่บนท้องฟ้า','บิน','เห่า'],
+ ['ปลา_ในน้ำ','ว่าย','เดิน'],
+ ['แม่_ดอกไม้หอม ๆ','ดม','ชิม'],
+ ['ฉัน_หนังสือนิทาน','อ่าน','ป้อน'],
+ ['ลูกฟุตบอล_ลงมาจากตึก','ตก','บิน'],
+ ['นักกีฬา_ไกล','กระโดด','เลื้อย'],
+ ['แม่_นมให้น้อง','ชง','ตัด'],
+ ['พ่อ_แหจับปลา','ทอด','ชง'],
+ ['พี่_ผมทรงนักเรียน','ตัด','ทอด'],
+ ['หมา_เสียงดัง','เห่า','บิน']
+];
+/* ประโยคใช้กริยาไม่เหมาะกับประธาน (ใบงานหลักภาษา ข้อ 6) */
+var BADV=['ปลาเห่าอยู่หน้าบ้าน','โต๊ะร้องเพลงไพเราะ','ดินสอวิ่งไปโรงเรียน','วัวเลื้อยบนหญ้า'];
+/* คำนาม + คำกริยา + คำนาม (ใบงานหลักภาษา ข้อ 11) */
+var NVN=['แมวกินปลา','แม่ซื้อผลไม้','น้องดื่มนม','พ่อปลูกผัก'];
+var NOT_NVN=['เขานอนหลับ','ฉันและเธอ','พวกเราร้องเพลง','ฉันง่วงมาก'];
+
+/* 3. คำสรรพนาม */
+var P1=['ฉัน','ผม','ดิฉัน','ข้าพเจ้า','เรา','พวกเรา'];   /* แทนตัวผู้พูด */
+var P2=['คุณ'];                                      /* แทนคนที่เราพูดด้วย */
+var P3=['เขา','มัน','พวกเขา'];                         /* แทนคนหรือสัตว์ที่เราพูดถึง */
+/* ประโยคที่มีคำสรรพนาม: [ประโยค, คำสรรพนาม, คำอื่นในประโยค] */
+var HAS_PRON=[
+ ['เขาชอบกินไก่ทอด','เขา','ไก่ทอด'],
+ ['ฉันไปโรงเรียนทุกวัน','ฉัน','โรงเรียน'],
+ ['ผมเตะฟุตบอลกับเพื่อน','ผม','ฟุตบอล'],
+ ['พวกเราช่วยกันทำความสะอาดห้องเรียน','พวกเรา','ความสะอาด'],
+ ['สมุดของเขาหายไป','เขา','สมุด'],
+ ['ฉันชอบอ่านนิทาน','ฉัน','นิทาน'],
+ ['มันวิ่งไล่จับหนู','มัน','หนู'],
+ ['ดิฉันชื่อมะลิ','ดิฉัน','มะลิ']
+];
+/* ประโยคที่ไม่มีคำสรรพนาม */
+var NO_PRON=['พ่อขับรถส่งของทุกวัน','พ่อขับรถไปทำงาน','นักเรียนลาป่วย','นกบินอยู่บนท้องฟ้า','พ่อปลูกผักสวนครัว','แมววิ่งไล่จับหนู','แม่ทำกับข้าว','น้องดื่มนม'];
+/* คู่คำสรรพนามกลุ่มเดียวกัน / ต่างกลุ่ม (กลางภาค ข้อ 9) */
+var PSAME=['ผม - ฉัน','ดิฉัน - ข้าพเจ้า','ผม - ข้าพเจ้า','เขา - มัน'];
+var PDIFF=['ฉัน - คุณ','ข้าพเจ้า - นาย','ผม - เขา','คุณ - มัน'];
+
+/* 4. ชนิดของคำ */
+var DEF={'คำนาม':'คำที่ใช้เรียกชื่อ คน สัตว์ สิ่งของ สถานที่','คำสรรพนาม':'คำที่ใช้เรียกแทนคำนาม','คำกริยา':'คำที่แสดงการกระทำ','คำวิเศษณ์':'คำที่ขยายคำอื่น ๆ'};
+var WK=['คำนาม','คำกริยา','คำสรรพนาม'];
+var WP={
+ 'คำนาม':['ฉลาม','แม่น้ำ','คอมพิวเตอร์','โรงเรียน','ตลาด','ดินสอ','นักเรียน','โทรศัพท์','พัดลม','รถยนต์','แมว','สุนัข','กระต่าย','คุณครู'],
+ 'คำกริยา':['วิ่ง','กระโดด','ดึง','โยน','กิน','นอน','เล่น','ปลูก','อ่าน','ถ่ายรูป'],
+ 'คำสรรพนาม':['ฉัน','เขา','เธอ','ท่าน','พวกเรา','มัน','คุณ','ผม']
+};
+/* คำในประโยค: [ประโยค, คำ, ชนิด] (กลางภาค ข้อ 2, 5, 10, หลักภาษา ข้อ 2, 9) */
+var WIS=[
+ ['ผมเล่นฟุตบอลเก่ง','เล่น','คำกริยา'],
+ ['ฉันได้ยินเสียงแม่ไก่ร้องกระต๊าก กระต๊าก','แม่ไก่','คำนาม'],
+ ['แฮมเตอร์ถ่ายรูปเก่ง','ถ่ายรูป','คำกริยา'],
+ ['พวกเราช่วยกันทำความสะอาดห้องเรียน','พวกเรา','คำสรรพนาม'],
+ ['พวกเราช่วยกันทำความสะอาดห้องเรียน','ห้องเรียน','คำนาม'],
+ ['คุณครูสอนหนังสือ','คุณครู','คำนาม'],
+ ['แมวกินปลา','กิน','คำกริยา'],
+ ['เขานอนหลับ','เขา','คำสรรพนาม'],
+ ['ฉันชอบอ่านนิทาน','นิทาน','คำนาม'],
+ ['นกบินอยู่บนท้องฟ้า','บิน','คำกริยา'],
+ ['สมุดของเขาหายไป','เขา','คำสรรพนาม']
+];
+
+/* 5. ชนิดของประโยค (ประโยคจากใบงาน 3 ชุด) */
+var ST=['บอกเล่า','คำถาม','ปฏิเสธ','ขอร้อง'];
+var WHY={'บอกเล่า':'กล่าวถึงเรื่องราวทั่วไป','คำถาม':'ต้องการคำตอบ','ปฏิเสธ':'มีคำว่า "ไม่" หรือ "ไม่ได้"','ขอร้อง':'ต้องการให้ผู้อื่นทำตาม'};
+var SS={
+ 'บอกเล่า':['ครูจะพานักเรียนไปทัศนศึกษา','ฉันชอบกินไก่ทอด','พ่อกำลังฟังเพลง','กล่องใบนี้มีช้อนส้อม 6 คู่','งานเลี้ยงจะเริ่มเวลาเย็น',
+   'ฝนตกทุกวัน','วันใหม่เรียนเก่งมาก','เสียงกลองดังเพื่อเรียกลูกเสือให้มารวมกัน','ลูกเสือแสดงรอบกองไฟ','คุณแม่มีบ้านสามหลัง',
+   'ตัวปลวกช่วยย่อยเนื้อไม้ที่หักโค่น','น้องไปซื้อไอศกรีม','ผมต้องการชุดกันฝน','คุณแม่ตื่นแต่เช้า','พ่อไปจับปลาในบ่อ',
+   'วันนี้อากาศแจ่มใส','พี่อ่านนิทาน','สิงโตเป็นสัตว์ดุร้าย','พ่อกำลังล้างรถ','คุณตาปลูกต้นไม้','พ่อกำลังดูข่าว',
+   'ฉันชอบวาดรูป','พี่ชายเล่นฟุตบอล','สุนัขเห่าเสียงดัง','พี่สาวชอบเล่นดนตรี','พี่สาวซื้อเสื้อใหม่','นักเรียนเข้าแถวหน้าเสาธง'],
+ 'คำถาม':['เธอจะไปวัดที่ไหน','สมุดราคาเล่มละเท่าไหร่','ใครไปโรงอาหารบ้าง','ฮิวโก้ทำงานเสร็จไหม','เพื่อน ๆ เขาไปไหนกัน',
+   'คุณมีโทรศัพท์ไหม','คุณครูกำลังสอนวิชาอะไร','คุณพ่อจะมาส่งผมที่โรงเรียนกี่โมง','แม่ค้าขายส้มกิโลกรัมละเท่าไร',
+   'นายจะมาเล่นฟุตบอลด้วยกันไหม','เธอไปตลาดหรือไม่','ใครเปิดหน้าต่าง','คุณพ่อไปทำงานหรือยัง','ใครเป็นคนวาดภาพนี้',
+   'ใครยืมปากกาของฉัน','ใครเป็นหัวหน้าห้อง','เธอมีดินสอกี่แท่ง','ใครทำแก้วแตก','ใครปิดไฟ','เธอไม่ไปด้วยหรือ','ใครเป็นเจ้าของกระเป๋า','ทำไมวันนี้ฝนตก'],
+ 'ปฏิเสธ':['ฉันไม่ไปโรงพยาบาล','ยายไม่ชอบอากาศหนาว','นิ้งไม่ได้กินขนม','พ่อไม่ดื่มกาแฟ','น้องไม่ได้ทำการบ้าน',
+   'น็อตไม่ชอบว่ายน้ำ','นักเรียนไม่เล่นกลางแจ้ง','อดินว่ายน้ำไม่เก่ง','ฉันไม่ได้กินขนม','น้องไม่ชอบกินเผ็ด','วันนี้ฉันไม่ไปว่ายน้ำ',
+   'ฉันไม่ชอบเสียงดัง','ฉันไม่เคยไปทะเล','ฉันไม่กินเผ็ด','เธอไม่ชอบสีแดง','ฉันไม่ได้ซื้อดินสอ','ฉันไม่ได้เล่นฟุตบอล','พี่ไม่อยู่บ้าน'],
+ 'ขอร้อง':['กรุณาปิดประตูด้วย','ช่วยหยิบดินสอให้หน่อย','โปรดเงียบในห้องสมุด','ช่วยถือกระเป๋าให้หน่อยนะ','กรุณาเข้าแถวให้เรียบร้อย']
+};
+/* คำถามแยกตามสิ่งที่อยากรู้: [ประโยค, เรื่องที่ถาม] */
+var QW=[
+ ['เธอจะไปวัดที่ไหน','สถานที่'],['เพื่อน ๆ เขาไปไหนกัน','สถานที่'],
+ ['คุณพ่อจะมาส่งผมที่โรงเรียนกี่โมง','เวลา'],['แม่จะกลับบ้านเมื่อไร','เวลา'],
+ ['ใครเป็นหัวหน้าห้อง','คน'],['ใครยืมปากกาของฉัน','คน'],['ใครเป็นเจ้าของกระเป๋า','คน'],
+ ['สมุดราคาเล่มละเท่าไหร่','ราคา'],['แม่ค้าขายส้มกิโลกรัมละเท่าไร','ราคา'],
+ ['เธอมีดินสอกี่แท่ง','จำนวน']
+];
+/* ประโยคปฏิเสธ → บอกเล่า: [ปฏิเสธ, คำที่ต้องตัด, บอกเล่า, คำที่ตัดแล้วผิด] */
+var NEG=[
+ ['นิ้งไม่ได้กินขนม','ไม่ได้','นิ้งกินขนม','นิ้ง'],
+ ['อดินว่ายน้ำไม่เก่ง','ไม่','อดินว่ายน้ำเก่ง','เก่ง'],
+ ['น้องไม่ได้ทำการบ้าน','ไม่ได้','น้องทำการบ้าน','การบ้าน'],
+ ['ยายไม่ชอบอากาศหนาว','ไม่','ยายชอบอากาศหนาว','หนาว'],
+ ['พ่อไม่ดื่มกาแฟ','ไม่','พ่อดื่มกาแฟ','พ่อ'],
+ ['น้องไม่ชอบกินเผ็ด','ไม่','น้องชอบกินเผ็ด','เผ็ด'],
+ ['ฉันไม่เคยไปทะเล','ไม่','ฉันเคยไปทะเล','ทะเล'],
+ ['ฉันไม่ได้ซื้อดินสอ','ไม่ได้','ฉันซื้อดินสอ','ดินสอ']
+];
+
+/* 6. เรียงคำเป็นประโยค (ใบงาน 7 ข้อ): [คำตามใบงาน, ประโยคที่ถูก, ประโยคผิด 2 แบบ (ไม่ใช้แล้ว), คำตอบอื่นที่ถูกด้วย] */
+var ORD=[
+ [['ไข้เลือดออก','ยุงลาย','นำโรค','เป็น','พาหะ'],'ยุงลายเป็นพาหะนำโรคไข้เลือดออก',['ไข้เลือดออกเป็นพาหะนำโรคยุงลาย','ยุงลายนำโรคเป็นพาหะไข้เลือดออก']],
+ [['เด็ก ๆ','สอน','ร้อยมาลัย','คุณยาย','ตั้งแต่','ก้อย'],'คุณยายสอนก้อยร้อยมาลัยตั้งแต่เด็ก ๆ',['คุณยายสอนเด็ก ๆ ร้อยมาลัยตั้งแต่ก้อย','ตั้งแต่คุณยายสอนก้อยเด็ก ๆ ร้อยมาลัย']],
+ [['เด็ก ๆ','ข้าม','ทางม้าลาย','ถนน','ตรง','เดิน','ควร'],'เด็ก ๆ ควรเดินข้ามถนนตรงทางม้าลาย',['เด็ก ๆ ตรงเดินข้ามถนนควรทางม้าลาย','ถนนควรเดินข้ามเด็ก ๆ ตรงทางม้าลาย']],
+ [['ปัน','เป็น','การ์ตูน','ชอบ','อ่าน','หนังสือ','ประจำ'],'ปันชอบอ่านหนังสือการ์ตูนเป็นประจำ',['ปันชอบอ่านการ์ตูนหนังสือเป็นประจำ','หนังสือการ์ตูนชอบอ่านปันเป็นประจำ']],
+ [['ปากกา','ของฉัน','ด้ามนี้','ไม่ใช่','สีแดง'],'ปากกาสีแดงด้ามนี้ไม่ใช่ของฉัน',['ปากกาไม่ใช่สีแดงด้ามนี้ของฉัน','ปากกาด้ามนี้สีแดงของฉันไม่ใช่']],
+ [['โทรศัพท์','พ่อ','ซื้อ','เป็น','ให้','ของขวัญ','แม่'],'พ่อซื้อโทรศัพท์ให้แม่เป็นของขวัญ',['พ่อซื้อโทรศัพท์ให้เป็นของขวัญ','แม่ซื้อพ่อให้โทรศัพท์เป็นของขวัญ'],['พ่อซื้อโทรศัพท์เป็นของขวัญให้แม่']],
+ [['ทหาร','อันตราย','เป็น','ที่','เสี่ยง','อาชีพ'],'ทหารเป็นอาชีพที่เสี่ยงอันตราย',['ทหารเป็นอาชีพเสี่ยงอันตราย','อาชีพเป็นทหารที่เสี่ยงอันตราย']]
+];
+
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('tl-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function others(list,x,n){var o=[],s=shuffle(list),i;for(i=0;i<s.length&&o.length<n;i++)if(s[i]!==x&&!has(o,s[i]))o.push(s[i]);return o;}
+
+/* ---- Thai voice ---- */
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i,b=null;for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)){if(!b||/premium|enhanced|kanya|narisa/i.test(vs[i].name))b=vs[i];}}return b;}catch(e){return null;}}
+try{TV=pickTh();if(window.speechSynthesis&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',function(){TV=pickTh();});}catch(e){}
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/_{2,}/g,' ว่างไว้ ').replace(/[^฀-๿0-9A-Za-z ,.]/g,' ').replace(/\s+/g,' ');}
+function speak(t){try{if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(clean(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- question makers: ทุกข้อ 2 ตัวเลือก ----
+   q = {key, ask, html, say, opts, ans, ok, okSay, hint} */
+function ab(a,b){return Math.random()<0.5?[a,b]:[b,a];}
+function qt(s){return '“'+esc(s)+'”';}
+function mk(key,ask,html,say,right,wrong,ok,okSay,hint){var o=ab(right,wrong);
+  return {key:key,ask:ask,html:html,say:say+' '+o[0]+' หรือ '+o[1],opts:o,ans:right,ok:ok,okSay:okSay,hint:hint};}
+function catOf(w){for(var i=0;i<NGK.length;i++)if(has(NG[NGK[i]],w))return NGK[i];return '';}
+function fill(f,v){return f.replace('_',v);}
+function subjOfFrame(f){return f.split('_')[0];}
+
+/* 1. คำนาม */
+var HN='คำนาม คือ คำที่ใช้เรียก คน สัตว์ สิ่งของ และสถานที่';
+function gNounPick(){var c=rnd(['คน','ของใช้']),w=rnd(NG[c]),oc=rnd(others(NGK,c,1)),x=rnd(NG[oc]),ask='ข้อใดเป็นคำนามที่ใช้เรียก'+(c==='คน'?'คน':'ของใช้');
+  return mk('np'+w,ask,esc(w)+' หรือ '+esc(x),ask,w,x,'<b>'+esc(w)+'</b> เป็นคำนามที่ใช้เรียก'+c,w+' เป็นคำนามที่ใช้เรียก'+c,esc(x)+' เป็นคำนามที่ใช้เรียก'+oc+'นะ');}
+function gNounCat(){var w=rnd([].concat(NG['คน'],NG['ของใช้'],NG['สัตว์'],NG['สถานที่'])),c=catOf(w),oc=rnd(others(NGK,c,1)),pre='คำว่า '+qt(w)+' เป็นคำนามที่ใช้เรียก';
+  return mk('nc'+w,'คำนามนี้ใช้เรียกอะไร',pre,'คำว่า '+w+' เป็นคำนามที่ใช้เรียก',c,oc,esc(w)+' เป็นคำนามที่ใช้เรียก<b>'+c+'</b>',w+' เป็นคำนามที่ใช้เรียก'+c,'ลองนึกภาพ '+esc(w)+' ดูนะ เป็น คน สัตว์ ของใช้ หรือสถานที่');}
+function gNounNone(){var a=rnd(NO_NOUN),b=rnd(HAS_NOUN);
+  return mk('nn'+a,'ข้อใดไม่มีคำนาม','ประโยคไหนไม่มีคำนามเลย','ข้อใดไม่มีคำนาม',a,b[0],qt(a)+' <b>ไม่มีคำนาม</b> มีแต่คำแทนคนกับคำกริยา',a+' ไม่มีคำนาม',qt(b[0])+' มีคำนามคือ '+esc(b[1])+' นะ');}
+function gNounFind(){var b=rnd(HAS_NOUN);
+  return mk('nf'+b[0],'คำไหนเป็นคำนาม',qt(b[0]),'ประโยค '+b[0]+' คำไหนเป็นคำนาม',b[1],b[2],'<b>'+esc(b[1])+'</b> เป็นคำนาม ส่วน '+esc(b[2])+' เป็นคำกริยา',b[1]+' เป็นคำนาม',HN);}
+
+function gNounMore(){var m=rnd(NMANY),f=rnd(NFEW),more=Math.random()<0.5,ask=more?'ข้อใดมีคำนามมากกว่า':'ข้อใดมีคำนามน้อยกว่า',r=more?m:f,w=more?f:m;
+  return mk('nr'+(more?'+':'-')+r+w,ask,esc(ask),ask,r,w,qt(r)+' มีคำนาม<b>'+(more?'มากกว่า':'น้อยกว่า')+'</b>',r+' มีคำนาม'+(more?'มากกว่า':'น้อยกว่า'),'ลองหาคำที่เรียกชื่อ คน สัตว์ สิ่งของ สถานที่ ในแต่ละข้อ แล้วนับดูนะ');}
+/* ข้อใดเป็นคำ X ทั้งหมด (หลักภาษา ข้อ 1, 7, 8) */
+function pair(t){var a=shuffle(WP[t]);return a[0]+' '+a[1];}
+function gWordAll(t){var ot=rnd(others(WK.concat(['คำวิเศษณ์']),t,1)),r=pair(t),w=ot==='คำวิเศษณ์'?'สวย งาม':(Math.random()<0.5?pair(ot):rnd(WP[t])+' '+rnd(WP[ot])),ask='ข้อใดเป็น'+t+'ทั้งหมด';
+  return mk('wa'+r,ask,esc(ask),ask,r,w,'<b>'+esc(r)+'</b> เป็น'+t+'ทุกคำ',r+' เป็น'+t+'ทุกคำ',t+' คือ '+DEF[t]);}
+function gNounAll(){return gWordAll('คำนาม');}
+
+/* 2. คำกริยา */
+var HV='คำกริยา คือ คำที่บอกการกระทำ ต้องเลือกให้เหมาะกับคนหรือสัตว์ที่ทำ';
+function gVerbFill(){var v=rnd(VB),sh=fill(v[0],' ____ ');
+  return mk('vf'+v[1]+v[0],'เติมคำกริยาให้เหมาะสม',esc(sh),fill(v[0],' ว่างไว้ ')+' ควรเติมคำว่า',v[1],v[2],qt(fill(v[0],v[1]))+' ใช้คำกริยา<b>'+esc(v[1])+'</b> ถูกต้อง',fill(v[0],v[1]),esc(subjOfFrame(v[0]))+' '+esc(v[2])+' ไม่ได้นะ');}
+function gVerbBad(){var s=shuffle(VB),a=s[0],b=s[1],bad=fill(a[0],a[2]),good=fill(b[0],b[1]);
+  return mk('vb'+bad,'ข้อใดใช้คำกริยาไม่เหมาะสม','ประโยคไหนใช้คำกริยาผิด','ข้อใดใช้คำกริยาไม่เหมาะสม',bad,good,qt(bad)+' <b>ไม่เหมาะสม</b> ต้องเป็น '+qt(fill(a[0],a[1])),bad+' ไม่เหมาะสม ต้องเป็น '+fill(a[0],a[1]),HV);}
+function gVerbGood(){var s=shuffle(VB),a=s[0],b=s[1],good=fill(a[0],a[1]),bad=Math.random()<0.5?rnd(BADV):fill(b[0],b[2]);
+  return mk('vg'+good,'ข้อใดใช้คำกริยาได้ถูกต้อง','ประโยคไหนใช้คำกริยาถูก','ข้อใดใช้คำกริยาได้ถูกต้อง',good,bad,qt(good)+' <b>ถูกต้อง</b>',good+' ถูกต้อง',qt(bad)+' แปลก ๆ นะ '+esc(HV));}
+function gVerbFind(){var v=rnd(VB),s=fill(v[0],v[1]),sb=subjOfFrame(v[0]);
+  return mk('vk'+s,'คำไหนเป็นคำกริยา',qt(s),'ประโยค '+s+' คำไหนเป็นคำกริยา',v[1],sb,'<b>'+esc(v[1])+'</b> เป็นคำกริยา บอกการกระทำ',v[1]+' เป็นคำกริยา',HV);}
+
+function gNVN(){var r=rnd(NVN),w=rnd(NOT_NVN),ask='ข้อใดเรียงเป็น คำนาม + คำกริยา + คำนาม';
+  return mk('nv'+r+w,ask,esc(ask),ask,r,w,qt(r)+' = <b>คำนาม + คำกริยา + คำนาม</b>',r+' คือ คำนาม คำกริยา คำนาม','ดูคำแรกนะ ต้องเป็นคำนาม (ไม่ใช่ ฉัน เขา พวกเรา ซึ่งเป็นคำสรรพนาม) แล้วตามด้วยคำกริยา และคำนาม');}
+function gVerbAll(){return gWordAll('คำกริยา');}
+
+/* 3. คำสรรพนาม */
+var HP='คำสรรพนาม คือ คำที่ใช้แทนชื่อคน เช่น ฉัน ผม เรา คุณ เขา มัน';
+var PW={1:'แทนตัวผู้พูด',2:'แทนคนที่เราพูดด้วย',3:'แทนคนหรือสัตว์ที่เราพูดถึง'};
+function pgrp(w){return has(P1,w)?1:(has(P2,w)?2:3);}
+function gPronNone(){var a=rnd(NO_PRON),b=rnd(HAS_PRON);
+  return mk('pn'+a,'ข้อใดไม่มีคำสรรพนาม','ประโยคไหนไม่มีคำสรรพนาม','ข้อใดไม่มีคำสรรพนาม',a,b[0],qt(a)+' <b>ไม่มีคำสรรพนาม</b>',a+' ไม่มีคำสรรพนาม',qt(b[0])+' มีคำสรรพนามคือ '+esc(b[1])+' นะ');}
+function gPronFind(){var b=rnd(HAS_PRON);
+  return mk('pf'+b[0],'คำไหนเป็นคำสรรพนาม',qt(b[0]),'ประโยค '+b[0]+' คำไหนเป็นคำสรรพนาม',b[1],b[2],'<b>'+esc(b[1])+'</b> เป็นคำสรรพนาม',b[1]+' เป็นคำสรรพนาม',HP);}
+function gPronWho(){var g=rnd([1,1,2,3,3]),w=rnd(g===1?P1:(g===2?P2:P3)),og=g===1?rnd([2,3]):1,x=rnd(og===1?P1:(og===2?P2:P3)),ask='คำไหนใช้'+PW[g];
+  return mk('pw'+g+w,ask,esc(ask),ask,w,x,'<b>'+esc(w)+'</b> ใช้'+PW[g],w+' ใช้'+PW[g],esc(x)+' ใช้'+PW[og]+'นะ');}
+function gPronGroup(){var a=shuffle(P1).slice(0,3),b=shuffle(P1).slice(0,2).concat([rnd(P3.concat(P2))]);b=shuffle(b);
+  var A=a.join(' '),B=b.join(' ');
+  return mk('pg'+a.slice().sort().join(''),'ข้อใดเป็นคำสรรพนามแทนตัวผู้พูดทุกคำ','กลุ่มไหนแทนตัวผู้พูดทุกคำ','ข้อใดเป็นคำสรรพนามแทนตัวผู้พูดทุกคำ',A,B,'<b>'+esc(A)+'</b> แทนตัวผู้พูดทุกคำ',A+' แทนตัวผู้พูดทุกคำ','ในกลุ่ม '+esc(B)+' มีคำที่ไม่ได้แทนตัวผู้พูดนะ');}
+
+function gPronHas(){var a=rnd(HAS_PRON),b=rnd(NO_PRON);
+  return mk('ph'+a[0],'ข้อใดมีคำสรรพนาม','ประโยคไหนมีคำสรรพนาม','ข้อใดมีคำสรรพนาม',a[0],b,qt(a[0])+' มีคำสรรพนามคือ <b>'+esc(a[1])+'</b>',a[0]+' มีคำสรรพนาม คือ '+a[1],qt(b)+' ไม่มีคำแทนชื่อเลยนะ');}
+function gPronFill(){var w=rnd(['เธอ','คุณ']),s='เจ้าแมวส้มวันนี้ท่าทาง ____ คงป่วย';
+  return mk('pl'+w,'เติมคำสรรพนามให้เหมาะสม',esc(s),'เจ้าแมวส้มวันนี้ท่าทาง ว่างไว้ คงป่วย เติมคำว่า','มัน',w,'เจ้าแมวส้มวันนี้ท่าทาง<b>มัน</b>คงป่วย','เจ้าแมวส้มวันนี้ท่าทางมันคงป่วย','แมวเป็นสัตว์ คำแทนสัตว์คือ มัน นะ');}
+function gPronPair(){var r=rnd(PSAME),w=rnd(PDIFF),ask='ข้อใดจับคู่คำสรรพนามกลุ่มเดียวกัน';
+  return mk('pp'+r+w,ask,esc(ask),ask,r,w,'<b>'+esc(r)+'</b> เป็นคำแทนกลุ่มเดียวกัน',r+' เป็นกลุ่มเดียวกัน','แทนตัวผู้พูด: ฉัน ผม ดิฉัน ข้าพเจ้า, แทนคนที่พูดด้วย: คุณ นาย, แทนคนที่พูดถึง: เขา มัน');}
+function gPronMost(){var w=rnd(['ผมรู้สึกไม่ค่อยสบาย','หนูนั่งรอผู้ปกครองตรงนี้นะคะ','สมุดของเขาหายไป']),ask='ข้อใดมีคำสรรพนามมากกว่า',r='ฉันกับคุณจะรอพวกเขาก่อน';
+  return mk('pm'+w,ask,esc(ask),ask,r,w,qt(r)+' มีคำสรรพนาม 3 คำ: ฉัน คุณ พวกเขา','ฉันกับคุณจะรอพวกเขาก่อน มีคำสรรพนาม 3 คำ คือ ฉัน คุณ พวกเขา','ลองนับคำแทนชื่อในแต่ละข้อนะ');}
+function gPronAll(){return gWordAll('คำสรรพนาม');}
+
+/* 4. ชนิดของคำ */
+var HW='คำนาม = เรียกชื่อ คน สัตว์ สิ่งของ สถานที่, คำสรรพนาม = แทนคำนาม, คำกริยา = แสดงการกระทำ';
+function gWordIn(){var w=rnd(WIS),o=rnd(others(WK.concat(['คำวิเศษณ์']),w[2],1)),pre='คำว่า '+qt(w[1])+' ในประโยค '+qt(w[0]);
+  return mk('wi'+w[0]+w[1],'คำนี้เป็นคำชนิดใด',pre,'คำว่า '+w[1]+' ในประโยค '+w[0]+' เป็นคำชนิดใด',w[2],o,esc(w[1])+' เป็น<b>'+w[2]+'</b>',w[1]+' เป็น'+w[2],HW);}
+function gWordDef(){var t=rnd(WK),o=rnd(others(WK.concat(['คำวิเศษณ์']),t,1)),pre=t+' คือ';
+  return mk('wd'+t+o,'ข้อใดกล่าวถึง'+t+'ได้ถูกต้อง',esc(pre),pre,DEF[t],DEF[o],'<b>'+t+'</b> คือ '+esc(DEF[t]),t+' คือ '+DEF[t],HW);}
+function gWordOdd(){var t=rnd(WK),g=shuffle(WP[t]),ot=rnd(others(WK,t,1)),odd=rnd(WP[ot]),three=g[0]+' '+g[1]+' '+g[2];
+  return mk('wo'+g[3]+odd,'คำไหนเข้าพวกกับคำเหล่านี้',esc(g[0]+'  '+g[1]+'  '+g[2])+'<br><small>เลือกคำจาก ก หรือ ข ที่เป็นคำชนิดเดียวกัน</small>','คำไหนเข้าพวกกับ '+three,g[3],odd,'<b>'+esc(g[3])+'</b> เป็น'+t+'เหมือน '+esc(three)+' ส่วน '+esc(odd)+' เป็น'+ot,g[3]+' เป็น'+t+' เหมือนกัน',HW);}
+
+/* 5. ชนิดของประโยค */
+var HS='บอกเล่า = เล่าเรื่องทั่วไป, คำถาม = อยากได้คำตอบ, ปฏิเสธ = มีคำว่า ไม่ / ไม่ได้, ขอร้อง = อยากให้คนอื่นทำตาม (กรุณา ช่วย โปรด)';
+function stOf(s){for(var i=0;i<ST.length;i++)if(has(SS[ST[i]],s))return ST[i];return '';}
+function gSentType(){var t=rnd(ST),s=rnd(SS[t]),o=rnd(others(ST,t,1));
+  return mk('st'+s,'เป็นประโยคชนิดใด',qt(s)+'<br>เป็นประโยค…','ประโยค '+s+' เป็นประโยค',t,o,qt(s)+' เป็นประโยค<b>'+t+'</b>',s+' เป็นประโยค'+t,HS);}
+function gSentPick(){var t=rnd(['คำถาม','ปฏิเสธ','ขอร้อง','คำถาม','ปฏิเสธ']),s=rnd(SS[t]),o=rnd(others(ST,t,1)),x=rnd(SS[o]),ask='ข้อใดเป็นประโยค'+t;
+  return mk('sp'+s,ask,esc(ask),ask,s,x,qt(s)+' เป็นประโยค<b>'+t+'</b>',s+' เป็นประโยค'+t,qt(x)+' เป็นประโยค'+o+'นะ');}
+function gSentWhy(){var t=rnd(ST),s=rnd(SS[t]),o=rnd(others(ST,t,1)),r='ประโยค'+t+' เพราะ'+WHY[t],w='ประโยค'+o+' เพราะ'+WHY[o];
+  return mk('sw'+s,'เป็นประโยคชนิดใด เพราะเหตุใด',qt(s),s+' เป็นประโยคชนิดใด เพราะเหตุใด',r,w,qt(s)+' เป็น<b>'+esc(r)+'</b>',s+' เป็น'+r,HS);}
+function gSentQW(){var q=rnd(QW),cats=[],i;for(i=0;i<QW.length;i++)if(!has(cats,QW[i][1]))cats.push(QW[i][1]);
+  var oc=rnd(others(cats,q[1],1)),x=[];for(i=0;i<QW.length;i++)if(QW[i][1]===oc)x.push(QW[i][0]);var w=rnd(x),ask='ข้อใดเป็นประโยคคำถามที่ต้องการทราบ'+q[1];
+  return mk('sq'+q[0],ask,esc(ask),ask,q[0],w,qt(q[0])+' ถามเรื่อง<b>'+q[1]+'</b>',q[0]+' ถามเรื่อง'+q[1],'ที่ไหน = สถานที่, เมื่อไร = เวลา, ใคร = คน, เท่าไหร่ = ราคา');}
+function gNegFix(){var n=rnd(NEG);
+  return mk('nx'+n[0],'ถ้าต้องการให้เป็นประโยคบอกเล่า ควรทำอย่างไร',qt(n[0]),n[0]+' ถ้าต้องการให้เป็นประโยคบอกเล่า ควรทำอย่างไร','ตัดคำว่า “'+n[1]+'” ออก','ตัดคำว่า “'+n[3]+'” ออก','ตัดคำว่า “'+esc(n[1])+'” ออก จะได้ '+qt(n[2]),'ตัดคำว่า '+n[1]+' ออก จะได้ '+n[2],'ประโยคปฏิเสธมีคำว่า ไม่ หรือ ไม่ได้ ลองดูว่าคำไหนทำให้เป็นปฏิเสธ');}
+function gNegMake(){var n=rnd(NEG),wrong=n[2]+'ไหม';
+  return mk('nm'+n[2],'ข้อใดเป็นประโยคปฏิเสธของประโยคนี้',qt(n[2]),'ประโยคปฏิเสธของ '+n[2]+' คือ',n[0],wrong,'ประโยคปฏิเสธ คือ <b>'+qt(n[0])+'</b>',n[0],qt(wrong)+' เป็นประโยคคำถามนะ ประโยคปฏิเสธต้องมีคำว่า ไม่ หรือ ไม่ได้');}
+function gSentDiff(){var t=rnd(['บอกเล่า','บอกเล่า','ปฏิเสธ']),sh=shuffle(SS[t]),g=sh[0],same=sh[1],o=rnd(others(ST,t,1)),x=rnd(SS[o]);
+  return mk('sd'+g+x,'ข้อใดเป็นประโยคชนิดเดียวกับประโยคนี้',qt(g),'ข้อใดเป็นประโยคชนิดเดียวกับ '+g,same,x,qt(same)+' เป็นประโยค<b>'+t+'</b> เหมือนกัน',same+' เป็นประโยค'+t+' เหมือนกัน',qt(x)+' เป็นประโยค'+o+' ไม่เหมือนกันนะ');}
+
+function gQWords(){var w=rnd(['บอกเล่า','ปฏิเสธ','ขอร้อง']),pre='“ใคร ทำอะไร ที่ไหน อย่างไร” มักพบในประโยค';
+  return mk('qw'+w,'คำเหล่านี้มักพบในประโยคชนิดใด',esc(pre),'ใคร ทำอะไร ที่ไหน อย่างไร มักพบในประโยค','คำถาม',w,'มักพบใน<b>ประโยคคำถาม</b>','มักพบในประโยคคำถาม','คำว่า ใคร อะไร ที่ไหน อย่างไร ใช้ถามเพื่ออยากได้คำตอบนะ');}
+
+/* 6. เรียงคำเป็นประโยค */
+function gOrder(){var i=Math.floor(Math.random()*ORD.length),o=ORD[i];
+  return {key:'or'+i,ask:'เรียงคำเป็นประโยค',html:'กดคำเรียงให้เป็นประโยค<br><small style="font-size:16px;font-weight:normal">ใช้ครบทุกคำ · กดคำในกล่องเพื่อเอาออก</small>',say:'เรียงคำ '+o[0].join(' ')+' ให้เป็นประโยค',
+    order:mix(o),ans:o[1],alt:o[3]||[],ok:'<b>'+esc(o[1])+'</b>',okSay:o[1],first:firstWord(o)};}
+function mix(o){var w,k=0,x,ok=[o[1]].concat(o[3]||[]),j,bad;do{w=shuffle(o[0]);x=w.join('').replace(/\s+/g,'');bad=false;for(j=0;j<ok.length;j++)if(x===ok[j].replace(/\s+/g,''))bad=true;k++;}while(bad&&k<50);return w;}
+function firstWord(o){var b='',k,x=String(o[1]).replace(/\s+/g,'');for(k=0;k<o[0].length;k++){var w=String(o[0][k]).replace(/\s+/g,'');if(x.indexOf(w)===0&&w.length>b.length)b=o[0][k];}return b;}
+
+var TOPICS={
+ noun:[gNounPick,gNounCat,gNounNone,gNounNone,gNounFind,gNounMore,gNounAll],
+ verb:[gVerbFill,gVerbBad,gVerbGood,gVerbGood,gVerbFind,gNVN,gVerbAll],
+ pron:[gPronNone,gPronHas,gPronFind,gPronWho,gPronGroup,gPronFill,gPronPair,gPronMost,gPronAll],
+ word:[gWordIn,gWordIn,gWordIn,gWordDef,gWordOdd,gWordOdd],
+ sent:[gSentType,gSentType,gSentPick,gSentPick,gSentWhy,gSentQW,gNegFix,gNegMake,gSentDiff,gQWords],
+ ord:[gOrder]
+};
+/* เล่นเลย: เน้นคำสรรพนามและชนิดประโยค (ออกัสผิดเรื่องนี้ในใบงาน) */
+TOPICS.mix=[].concat(TOPICS.noun,TOPICS.verb,TOPICS.pron,TOPICS.pron,TOPICS.word,TOPICS.sent,TOPICS.sent,[gOrder,gOrder]);
+var RK='tlRecent1',RMEM=[];
+function loadR(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):RMEM;}catch(e){return RMEM;}}
+function saveR(l){RMEM=l.slice(-60);try{window.localStorage.setItem(RK,RMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],says=[],n=0,q,lastType='',recent=loadR();
+  while(out.length<20&&n<3000){q=rnd(g)();n++;
+    var tp=q.key.slice(0,2);
+    if(has(keys,q.key)||has(says,q.say))continue;
+    if(tp===lastType&&n<2000)continue;
+    if(n<1500&&has(recent,q.key))continue;
+    keys.push(q.key);says.push(q.say);out.push(q);lastType=tp;}
+  saveR(recent.concat(keys));
+  return out;}
+
+/* ---- game engine (same as other Thai subjects) ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className='word th sent';
+  if(cur.order){picked=[];renderOrder();return;}
+  var h='',i,lg=cur.opts[0].length>12||cur.opts[1].length>12;
+  for(i=0;i<2;i++)h+='<button class="choice th'+(lg?' long':'')+'" data-w="'+esc(cur.opts[i])+'"><b class="kk">'+(i?'ข.':'ก.')+'</b> '+esc(cur.opts[i])+'</button>';
+  $('choices').className=lg?'':'two';$('choices').innerHTML=h;
+}
+var picked=[];
+function nos(x){return String(x).replace(/\s+/g,'');}
+function renderOrder(){var w=cur.order,h='<div class="obox">',i;
+  for(i=0;i<picked.length;i++)h+='<button class="tile ow on th" data-o="'+i+'">'+esc(w[picked[i]])+'</button>';
+  if(!picked.length)h+='<span class="oph">แตะคำด้านล่าง</span>';
+  h+='</div><div class="opool">';
+  for(i=0;i<w.length;i++)if(!has(picked,i))h+='<button class="tile ow th" data-p="'+i+'">'+esc(w[i])+'</button>';
+  h+='</div>';
+  if(!locked){var full=picked.length===w.length;h+='<button class="next'+(full?'':' oc')+'" data-chk="1"'+(full?'':' disabled')+'>'+(full?'ตรวจคำตอบ':'ใช้ให้ครบทุกคำก่อนนะ')+'</button>';}
+  $('choices').className='';$('choices').innerHTML=h;}
+function orderTap(b){if(locked)return;var o=b.getAttribute('data-o'),p=b.getAttribute('data-p');
+  if(p!==null){picked.push(+p);renderOrder();return;}
+  if(o!==null){picked.splice(+o,1);renderOrder();return;}
+  if(b.getAttribute('data-chk')){
+    if(picked.length<cur.order.length)return;
+    var s='',i;for(i=0;i<picked.length;i++)s+=cur.order[picked[i]];
+    var okk=nos(s)===nos(cur.ans);for(i=0;i<cur.alt.length;i++)if(nos(s)===nos(cur.alt[i]))okk=true;
+    if(okk){if(nos(s)!==nos(cur.ans)){cur.ok='<b>'+esc(s)+'</b> ถูกต้อง!<br><small>ในใบงานเขียนว่า '+esc(cur.ans)+'</small>';}else cur.ok='<b>'+esc(cur.ans)+'</b>';good(null);renderOrder();}
+    else{cur.hint='ยังไม่ใช่ประโยคที่ถูกนะ อ่านทั้งประโยคดูอีกที'+(cur.first?'<br>คำใบ้: เริ่มด้วยคำว่า “'+esc(cur.first)+'”':'');bad(null);picked=[];renderOrder();}}}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+cur.okSay);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'tl');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary page ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function sumHTML(){
+  var h='<h2 class="grp">1. คำนาม</h2>',i,b='',s=HN+'. ';
+  b+='<div class="drow"><b>'+esc(HN)+'</b></div>';
+  for(i=0;i<NGK.length;i++){b+='<div class="drow"><b>เรียก'+NGK[i]+'</b> เช่น '+esc(NG[NGK[i]].slice(0,4).join(' '))+'</div>';s+='เรียก'+NGK[i]+' เช่น '+NG[NGK[i]].slice(0,4).join(' ')+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">2. คำกริยา</h2>';b='<div class="drow"><b>'+esc(HV)+'</b></div>';s=HV+'. ';
+  for(i=0;i<6;i++){b+='<div class="drow">✅ '+esc(fill(VB[i][0],VB[i][1]))+' &nbsp; ❌ '+esc(fill(VB[i][0],VB[i][2]))+'</div>';s+=fill(VB[i][0],VB[i][1])+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">3. คำสรรพนาม</h2>';
+  h+=card(HP+'. แทนตัวผู้พูด เช่น '+P1.join(' ')+'. แทนคนที่เราพูดด้วย เช่น คุณ. แทนคนหรือสัตว์ที่เราพูดถึง เช่น '+P3.join(' '),
+    '<div class="drow"><b>'+esc(HP)+'</b></div><div class="drow"><b>🙋 แทนตัวผู้พูด</b> '+esc(P1.join(' '))+'</div><div class="drow"><b>👉 แทนคนที่เราพูดด้วย</b> คุณ</div><div class="drow"><b>👀 แทนคนหรือสัตว์ที่เราพูดถึง</b> '+esc(P3.join(' '))+'</div>');
+  h+='<h2 class="grp">4. ชนิดของคำ</h2>';b='';s='';
+  for(i=0;i<WK.length;i++){b+='<div class="drow"><b>'+WK[i]+'</b> = '+esc(DEF[WK[i]])+'<br>เช่น '+esc(WP[WK[i]].slice(0,5).join(' '))+'</div>';s+=WK[i]+' คือ '+DEF[WK[i]]+' เช่น '+WP[WK[i]].slice(0,5).join(' ')+'. ';}
+  b+='<div class="drow"><b>คำวิเศษณ์</b> = '+esc(DEF['คำวิเศษณ์'])+' เช่น สวย งาม เก่ง</div>';s+='คำวิเศษณ์ คือ '+DEF['คำวิเศษณ์']+' เช่น สวย งาม เก่ง. ';
+  b+='<div class="drow"><b>คำนาม + คำกริยา + คำนาม</b> เช่น แมว กิน ปลา</div>';s+='คำนาม คำกริยา คำนาม เช่น แมว กิน ปลา';
+  h+=card(s,b);
+  h+='<h2 class="grp">5. ชนิดของประโยค</h2>';b='';s='';
+  for(i=0;i<ST.length;i++){b+='<div class="drow"><b>ประโยค'+ST[i]+'</b> เพราะ'+esc(WHY[ST[i]])+'<br>เช่น '+qt(SS[ST[i]][0])+'</div>';s+='ประโยค'+ST[i]+' เพราะ'+WHY[ST[i]]+' เช่น '+SS[ST[i]][0]+'. ';}
+  b+='<div class="drow"><b>คำถามถามอะไร</b> ที่ไหน = สถานที่, เมื่อไร = เวลา, ใคร = คน, เท่าไหร่ = ราคา</div>';s+='ที่ไหน ถามสถานที่. เมื่อไร ถามเวลา. ใคร ถามคน. เท่าไหร่ ถามราคา. ';
+  b+='<div class="drow"><b>ปฏิเสธ → บอกเล่า</b> ตัดคำว่า “ไม่” หรือ “ไม่ได้” ออก<br>'+qt(NEG[0][0])+' → '+qt(NEG[0][2])+'</div>';s+='เปลี่ยนประโยคปฏิเสธเป็นบอกเล่า ให้ตัดคำว่า ไม่ หรือ ไม่ได้ ออก. '+NEG[0][0]+' เป็น '+NEG[0][2];
+  b+='<div class="drow"><b>ระวัง!</b> “เธอไปตลาดหรือไม่” มีคำว่า ไม่ แต่เป็น<b>ประโยคคำถาม</b> เพราะต้องการคำตอบ</div>';s+='. ระวัง เธอไปตลาดหรือไม่ มีคำว่า ไม่ แต่เป็นประโยคคำถาม เพราะต้องการคำตอบ';
+  h+=card(s,b);
+  h+='<h2 class="grp">6. เรียงคำเป็นประโยค</h2>';b='<div class="drow"><b>ต้องใช้คำครบทุกคำ และอ่านแล้วได้ความหมาย</b></div>';s='เรียงคำเป็นประโยค ต้องใช้คำครบทุกคำ. ';
+  for(i=0;i<ORD.length;i++){b+='<div class="drow">'+esc(ORD[i][1])+'</div>';s+=ORD[i][1]+'. ';}
+  h+=card(s,b);
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='tl-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mode');
+  if(m==='sum')show('sum');else if(m&&TOPICS[m])start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='tl-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='tl-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='tl-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.order)orderTap(t);else answer(t);}});
+(function(){var st=document.createElement('style');st.innerHTML='#tl-choices .kk{color:#ff6f91;margin-right:4px}#tl-word .wbank{font-size:22px;color:#2b2160}#tl-word .wbank i{margin:4px}#tl-choices .ow{display:inline-block;width:auto;min-height:50px;margin:5px 4px;padding:6px 14px;font-size:23px;vertical-align:middle}#tl-choices .ow.on{background:#ffe08a}#tl-choices .next.oc{background:#d6d2e6;color:#6b6491;opacity:.8}#tl-choices .obox{min-height:72px;border:3px dashed #b9b0e0;border-radius:16px;padding:6px;margin:0 0 12px;background:#fffdf5;text-align:left}#tl-choices .opool{text-align:center;margin-bottom:12px}#tl-choices .oph{color:#9a92c4;font-size:18px;line-height:58px;padding-left:8px}';document.head.appendChild(st);})();
+APP.tlHome=function(){show('home');};
+APP._tlCur=function(){return cur;};
+APP._tlTopics=TOPICS;
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','kt','ss','so','sc'],NAMES={en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl'],NAMES={tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science'};
 var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -3851,7 +4325,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','kt','ss','so','sc'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
