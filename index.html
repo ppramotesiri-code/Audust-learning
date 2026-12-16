@@ -224,7 +224,6 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
 .tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}
-.tiles4 .subj:nth-child(5n+5){background:#a66bff}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #app-home .bank{background:#fff8d9;border-radius:26px}
@@ -4568,9 +4567,9 @@ button.pset{display:inline-block;width:auto;min-height:40px;padding:4px 14px;fon
 .pbox{background:#fffdf5;border:3px solid #2b2160;border-radius:22px;margin:40px 14px;padding:14px;font-size:17px}
 .pbox h3{margin:0 0 8px;font-size:21px}
 .pbox input{display:block;width:160px;font-size:24px;letter-spacing:6px;text-align:center;border:2px solid #2b2160;border-radius:12px;padding:6px;margin:8px 0;-webkit-appearance:none}
-.prow{overflow:hidden;border-bottom:2px dashed #e6dfc8;padding:8px 0;font-size:18px;line-height:44px}
-.prow button{float:right;width:110px;min-height:44px;padding:4px 8px;margin:0;font-weight:bold}
-.prow button.on{background:#36d07f;color:#fff}.prow button.of{background:#b9b6c6;color:#2b2160}
+.plrow{overflow:hidden;border-bottom:2px dashed #e6dfc8;padding:8px 0;font-size:18px;line-height:44px}
+.plrow button{float:right;width:110px;min-height:44px;padding:4px 8px;margin:0;font-weight:bold}
+.plrow button.on{background:#36d07f;color:#fff}.plrow button.of{background:#b9b6c6;color:#2b2160}
 .pmsg{color:#e2553f;font-weight:bold;margin:4px 0}
 .ptoast{position:fixed;left:16px;right:16px;bottom:30px;z-index:95;background:#2b2160;color:#fff;border-radius:18px;padding:14px;text-align:center;font-size:19px;font-weight:bold}
 </style>
@@ -4585,7 +4584,12 @@ function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
 var home=document.getElementById('app-home');
 function tiles(){return home.querySelectorAll('.tiles4 .subj');}
 function name(b){var t=b.querySelector('.tx'),s=t?t.firstChild:null;return s&&s.nodeType===3?s.nodeValue:(t?t.textContent:'');}
-function apply(){var b=tiles(),i,n=0;for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id),em=b[i].querySelector('.em');
+/* closed subjects move to the end of the tile grid (open ones keep their original order) */
+function reorder(){var b=tiles(),i,arr=[];if(!b.length)return;var box=b[0].parentNode;
+  for(i=0;i<b.length;i++){if(!b[i].getAttribute('data-ord'))b[i].setAttribute('data-ord',i);arr.push(b[i]);}
+  arr.sort(function(x,y){var ox=isOff(x.getAttribute('data-subj'))?1:0,oy=isOff(y.getAttribute('data-subj'))?1:0;return ox-oy||(+x.getAttribute('data-ord'))-(+y.getAttribute('data-ord'));});
+  for(i=0;i<arr.length;i++)box.appendChild(arr[i]);}
+function apply(){reorder();var b=tiles(),i,n=0;for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id),em=b[i].querySelector('.em');
     if(em&&!em.querySelector('.lk')){var l=document.createElement('span');l.className='lk';l.innerHTML='🔒';em.appendChild(l);}
     b[i].className=b[i].className.replace(/\s*\b(off|offh)\b/g,'')+(off?(MODE==='hide'?' offh':' off'):'');
     /* keep the 2-column layout when some tiles are hidden */
@@ -4605,8 +4609,8 @@ function panel(){var h='<div class="pbox">',b=tiles(),i;
     '<input id="p-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="รหัส 4 ตัว">'+(msg?'<div class="pmsg">'+msg+'</div>':'')+
     '<button class="small" data-p="ok">ยืนยัน</button> <button class="small" data-p="x">ปิด</button>';}
   else{h+='<h3>เปิด / ปิดวิชา</h3><small>วิชาที่ปิด ออกัสจะกดเข้าไปเล่นไม่ได้ ดาวและแต้มที่ได้แล้วยังอยู่ครบ</small>';
-    for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id);
-      h+='<div class="prow">'+name(b[i])+'<button class="'+(off?'of':'on')+'" data-p="t" data-id="'+id+'">'+(off?'🔒 ปิดอยู่':'✅ เปิดอยู่')+'</button></div>';}
+    b=[].slice.call(b).sort(function(x,y){return (+x.getAttribute('data-ord'))-(+y.getAttribute('data-ord'));});for(i=0;i<b.length;i++){var id=b[i].getAttribute('data-subj'),off=isOff(id);
+      h+='<div class="plrow">'+name(b[i])+'<button class="'+(off?'of':'on')+'" data-p="t" data-id="'+id+'">'+(off?'🔒 ปิดอยู่':'✅ เปิดอยู่')+'</button></div>';}
     h+='<button data-p="x" style="margin:14px 0 0">เสร็จแล้ว</button>';}
   return h+'</div>';}
 function draw(){if(mask)mask.innerHTML=panel();}
