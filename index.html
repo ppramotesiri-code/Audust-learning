@@ -223,7 +223,7 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
-.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}.tiles4 .subj.kt{background:#e0569b}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #app-home .bank{background:#fff8d9;border-radius:26px}
@@ -268,6 +268,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj hi" data-subj="subj-hi"><span class="em">🇹🇭</span><span class="tx">ประวัติศาสตร์ไทย<small>บุคคลสำคัญของไทย และวันสำคัญ</small></span></button>
   <button class="subj zh" data-subj="subj-zh"><span class="em">🏮</span><span class="tx">ภาษาจีน<small>ใหญ่ เล็ก ยาว สั้น สูง เตี้ย, ตัวเลข 1-99, วันที่ และวันสำคัญ</small></span></button>
   <button class="subj mt" data-subj="subj-mt"><span class="em">➗</span><span class="tx">Math คณิตศาสตร์<small>บวก ลบ โจทย์ปัญหา, เศษส่วน, รูปเรขาคณิต, แบบรูป</small></span></button>
+  <button class="subj kt" data-subj="subj-kt"><span class="em">📏</span><span class="tx">คณิตศาสตร์<small>ความยาว เครื่องมือวัด, รูปเรขาคณิต แบบรูป, ลำดับการคำนวณ, โจทย์ปัญหา</small></span></button>
   <button class="subj sst" data-subj="subj-ss"><span class="em">🗺️</span><span class="tx">Social Studies<small>Needs and Wants, Producer Distributor Consumer</small></span></button>
   <button class="subj sci" data-subj="subj-sc"><span class="em">🔬</span><span class="tx">Science<small>Sources of Light, Colours of a Rainbow</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
@@ -275,7 +276,6 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
-  <button class="subj kt" data-subj="subj-kt"><span class="em">📏</span><span class="tx">คณิตศาสตร์<small>ความยาว เครื่องมือวัด, รูปเรขาคณิต แบบรูป, ลำดับการคำนวณ, โจทย์ปัญหา</small></span></button>
   <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
   <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button></div>
 </div>
@@ -442,7 +442,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="mode" data-km="len">1. ความยาว และเครื่องมือวัด<small>หน่วย มม. ซม. ม. กม., แปลงหน่วย, วัดด้วยไม้บรรทัด, เลือกเครื่องมือวัด</small></button>
   <button class="mode" data-km="shp">2. รูปเรขาคณิต และแบบรูป<small>ชื่อรูป ห้าเหลี่ยม ลูกบาศก์ ทรงกลม ..., รูปที่หายไป</small></button>
   <button class="mode" data-km="calc">3. ลำดับการคำนวณ<small>ทำในวงเล็บก่อน เช่น 30 − (12 ÷ 3)</small></button>
-  <button class="mode" data-km="wp">4. โจทย์ปัญหา<small>ประโยคสัญลักษณ์, คูณ หาร, เมตร เซนติเมตร, คำตอบพร้อมหน่วย</small></button>
+  <button class="mode" data-km="wp">4. โจทย์ปัญหา<small>ประโยคสัญลักษณ์, คูณ หาร, เมตร เซนติเมตร</small></button>
   <div class="row"><button class="small" data-km="sum">สรุปบทเรียน</button></div>
   <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบทบทวนกลางภาค 2/2569 (คณิตศาสตร์ ภาษาไทย) ตัวเลขสุ่มใหม่ทุกรอบ รอบละ 20 ข้อ ข้อคิดเลขให้กดตัวเลขตอบเอง ตอบผิดจะมีวิธีคิดให้ และวนกลับมาถามอีกครั้งท้ายรอบ</p>
 </div>
@@ -453,7 +453,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div class="card">
     <div class="ask" id="kt-ask"></div>
     <div class="word" id="kt-word"></div>
-    <button class="small" id="kt-say">ฟังเสียง</button>
+    <button class="small" id="kt-say" style="display:none">ฟังเสียง</button>
   </div>
   <div class="mbuilt hidden" id="kt-built"></div>
   <div id="kt-choices"></div>
@@ -3592,10 +3592,12 @@ var WPS=[
  function(){var c=ri(2,9),q=ri(3,12),w=rnd(KIDS);return {q:w+'มีลูกอม '+(c*q)+' เม็ด แบ่งให้เพื่อน '+c+' คน คนละเท่า ๆ กัน เพื่อนจะได้ลูกอมคนละกี่เม็ด',s:(c*q)+' ÷ '+c+' = □',e:(c*q)+' ÷ '+c,ans:q,u:'เม็ด',uw:['คน','ถุง','กล่อง'],w:[(c*q)+' × '+c,(c*q)+' − '+c],st:'แบ่งเท่า ๆ กัน ใช้การหาร '+(c*q)+' ÷ '+c};},
  function(){var a=ri(2,9),b=ri(11,40),c=ri(10,60);return {q:'ในห้องสมุดมีชั้นหนังสือ '+a+' ชั้น ชั้นละ '+b+' เล่ม ครูนำหนังสือมาเพิ่มอีก '+c+' เล่ม มีหนังสือทั้งหมดกี่เล่ม',s:'('+a+' × '+b+') + '+c+' = □',e:(a*b)+' + '+c,ans:a*b+c,u:'เล่ม',uw:['ชั้น','คน','กล่อง'],w:['('+a+' + '+b+') + '+c,'('+a+' × '+b+') − '+c],st:a+' × '+b+' = '+(a*b)+' เล่ม แล้วบวกที่เพิ่มมา '+c+' เล่ม'};}
 ];
+function no1(t){return String(t).replace(/(^|[^\d])1 × (\d+)/g,'$1$2');}
+function wpq(){var x=rnd(WPS)(),i;x.s=no1(x.s);for(i=0;i<x.w.length;i++)x.w[i]=no1(x.w[i]);return x;}
 function wpOk(x){return 'ประโยคสัญลักษณ์: '+esc(x.s)+'<br>วิธีทำ: '+esc(x.st)+'<br>'+esc(x.e)+' = '+x.ans+'<br>ตอบ <b>'+x.ans+' '+x.u+'</b>';}
-function gWPSent(){var x=rnd(WPS)(),o=[O(x.s)],i;for(i=0;i<x.w.length;i++){var s=x.w[i]+' = □';if(s!==x.s)o.push(O(s));}
+function gWPSent(){var x=wpq(),o=[O(x.s)],i;for(i=0;i<x.w.length;i++){var s=x.w[i]+' = □';if(s!==x.s)o.push(O(s));}
   return {key:'ws'+x.q.slice(0,24),ask:'ประโยคสัญลักษณ์ข้อไหนถูก',html:esc(x.q),cls:'word th sent',say:x.q,opts:o,ans:x.s,long:true,ok:wpOk(x),hint:esc(x.st)};}
-function gWPPad(){var x=rnd(WPS)();
+function gWPPad(){var x=wpq();
   return {key:'wp'+x.q.slice(0,24),ask:'คิดคำตอบ แล้วกดตัวเลขตอบ ('+x.u+')',html:esc(x.q),cls:'word th sent',say:x.q,pad:true,ans:x.ans,ok:wpOk(x),hint:esc(x.st)+'<br>ประโยคสัญลักษณ์: '+esc(x.s)};}
 function gWPUnit(){var x,n=0;do{x=rnd(WPS)();n++;}while(!x.uw&&n<20);
   return {key:'wu'+x.q.slice(0,24),ask:'คำตอบต้องมีหน่วยเป็นอะไร',html:esc(x.q),cls:'word th sent',say:x.q+' คำตอบมีหน่วยเป็นอะไร',opts:txtOpts(x.u,x.uw||['ชิ้น','คน','บาท']),ans:x.u,ok:'ตอบ '+x.ans+' <b>'+x.u+'</b>',hint:'อ่านคำถามท้ายโจทย์ดี ๆ ว่าถาม "กี่อะไร" (เช่น ได้กี่ถุง → ตอบเป็นถุง ไม่ใช่ฟอง)'};}
@@ -3603,8 +3605,8 @@ function gWPUnit(){var x,n=0;do{x=rnd(WPS)();n++;}while(!x.uw&&n<20);
 var TOPICS={
  len:[gUnit,gConv,gConvBack,gTool,gRuler],
  shp:[gShName,gShPick,gShSides,gShObj,gPatNext,gPatMiss],
- calc:[gOrder,gOrderFirst],
- wp:[gWPSent,gWPPad,gWPUnit]
+ calc:[gOrder],
+ wp:[gWPSent,gWPPad]
 };
 TOPICS.mix=[].concat(TOPICS.len,TOPICS.shp,TOPICS.calc,TOPICS.wp);
 var WT={ws:'wp',wp:'wp',wu:'wp',or:'or',of:'or',pn:'pa',pm:'pa',cv:'cv',cb:'cv'};
@@ -4277,7 +4279,7 @@ APP.addStars=function(n,subj){n=Math.max(0,Math.round(n||0));var o=load(),before
   else if(after<STK.length)h+='<small>อีก '+(STEP-(T%STEP))+' ดาว ได้สติกเกอร์ใหม่</small>';
   h+='<small>🎮 เก็บเวลาเล่นเกมได้แล้ว '+(Math.floor(S.a/RATE)*MINS)+' นาที</small>';
   return h+'</span>';};
-APP._stars={load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
+APP._stars={RATE:RATE,MINS:MINS,load:load,makeCode:makeCode,readCode:readCode,mergeIn:mergeIn,sum:sum,redeem:redeem,canRedeem:canRedeem,bonusLeft:bonusLeft};
 var g0=APP.go;APP.go=function(id){g0(id);if(id==='app-home'){open='';msg='';pick=0;render();}};
 render();
 })();
