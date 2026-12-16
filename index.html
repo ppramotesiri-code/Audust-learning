@@ -487,12 +487,13 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div class="pupbox" id="sc-pupHome"></div>
   <h1>Science</h1>
   <p>ออกัส มาทบทวน Science บทที่ 3 Light กันนะ! โจทย์เป็นภาษาอังกฤษเหมือนใบงานที่โรงเรียน ตอบแล้วมีคำแปลภาษาไทย กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
-  <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากเรื่องที่ 1 และ 2</small></button>
+  <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากทั้ง 3 เรื่อง</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-cm="src">1. Sources of Light<small>แหล่งกำเนิดแสง: ชื่อ สะกดคำ และ Natural หรือ Artificial</small></button>
   <button class="mode" data-cm="rb">2. Colours of a Rainbow<small>สีรุ้ง 7 สี: สะกดคำ และเลือกวงสี</small></button>
+  <button class="mode" data-cm="tt">3. Transparent, Translucent, Opaque<small>ของแต่ละอย่าง แสงผ่านได้แค่ไหน</small></button>
   <div class="row"><button class="small" data-cm="sum">สรุปบทเรียน</button></div>
-  <p class="note">สำหรับคุณพ่อคุณแม่: ทุกข้อมาจากใบงาน Science IEP Unit 3 Light (Worksheet No. 1 Sources of Light และ No. 2 Light and Colours) รูปภาพตัดมาจากใบงานจริง (ยกเว้นรูปเห็ด honey fungus วาดใหม่ให้ดูง่าย) ได้ดาวเฉพาะข้อที่ตอบถูกครั้งแรก</p>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทุกข้อมาจากใบงาน Science IEP Unit 3 Light (Worksheet No. 1 Sources of Light, No. 2 Light and Colours และ Part 3 Transparent/Translucent/Opaque) รูปภาพตัดมาจากใบงานจริง (ยกเว้นรูปเห็ด honey fungus วาดใหม่ให้ดูง่าย) ได้ดาวเฉพาะข้อที่ตอบถูกครั้งแรก</p>
 </div>
 
 <div id="sc-game" class="hidden">
@@ -3054,6 +3055,19 @@ function cname(i){return dot(RC[i][2])+esc(RC[i][0]);}
       ok:dot(c[2])+'<b>'+c[0]+'</b> = สี'+c[1],hint:esc(c[0])+' = สี'+c[1]+' · ลองดูอีกวงนะ'});}
 })();
 
+
+/* 3. Transparent / Translucent / Opaque (Worksheet Part 3): ใช้เฉพาะ 14 คำในกล่อง
+   เฉลย: คุณพ่อให้ Claude กำหนดเอง (colored plastic = Opaque ตามรอยครูในใบงาน, plastic box = กล่องพลาสติกใส) */
+var TT=[],TK=[['clear glass','กระจกใส','Transparent'],['clean water','น้ำสะอาด','Transparent'],['air','อากาศ','Transparent'],['plastic box','กล่องพลาสติกใส','Transparent'],
+  ['tracing paper','กระดาษลอกลาย','Translucent'],['frosted glass','กระจกฝ้า','Translucent'],['smoke','ควัน','Translucent'],['mosquito wire screen','มุ้งลวด','Translucent'],
+  ['colored plastic','พลาสติกสี','Opaque'],['book','หนังสือ','Opaque'],['table','โต๊ะ','Opaque'],['metal sheet','แผ่นโลหะ','Opaque'],['wall','กำแพง','Opaque'],['cloth','ผ้า','Opaque']];
+var TTM={Transparent:'แสงผ่านได้หมด มองทะลุเห็นชัด (โปร่งใส)',Translucent:'แสงผ่านได้บางส่วน มองเห็นลาง ๆ (โปร่งแสง)',Opaque:'แสงผ่านไม่ได้ มองไม่เห็นอีกด้าน (ทึบแสง)'};
+(function(){for(var i=0;i<TK.length;i++){var t=TK[i];
+  mc(TT,{key:'tt'+i,fixed:true,ask:'Transparent, Translucent or Opaque? (แสงผ่านได้แค่ไหน)',html:'<b style="font-size:34px;color:#2b2160">'+esc(t[0])+'</b>',cls:'word',
+    say:'Is '+t[0]+' transparent, translucent or opaque?',opts:opts(['Transparent','Translucent','Opaque']),ans:t[2],okSay:t[0]+' is '+t[2].toLowerCase()+'.',
+    ok:esc(t[0])+' ('+t[1]+') = <b>'+t[2]+'</b><br>'+TTM[t[2]],
+    hint:'Transparent = มองทะลุชัด · Translucent = เห็นลาง ๆ · Opaque = แสงผ่านไม่ได้'});}})();
+
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
 var RK='scRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
@@ -3064,10 +3078,10 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
   return out;}
 function build(m){var qs;
-  if(m==='src')qs=pick(SRC,16);else if(m==='rb')qs=pick(RB,20);else qs=shuffle(pick(SRC,12).concat(pick(RB,8)));
+  if(m==='src')qs=pick(SRC,16);else if(m==='rb')qs=pick(RB,20);else if(m==='tt')qs=pick(TT,14);else qs=shuffle(pick(SRC,8).concat(pick(RB,6),pick(TT,6)));
   for(var i=0;i<qs.length;i++){if(qs[i].word)qs[i].spell=scramble(qs[i].word);}
   var k=[];for(i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
-APP._sc={build:build,SRC:SRC,RB:RB};
+APP._sc={build:build,SRC:SRC,RB:RB,TT:TT};
 
 /* ---- game engine ---- */
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,got=[];
@@ -3149,6 +3163,11 @@ function sumHTML(){var h='',i,nat='',art='';
   h+='<h2 class="grp">2. Colours of a Rainbow สีรุ้ง</h2>';
   var r='';for(i=0;i<RC.length;i++)r+='<div style="background:'+RC[i][2]+';color:'+(i===2?'#333':'#fff')+';padding:6px 10px;margin:3px 0;border-radius:8px;text-align:left"><b>'+RC[i][0]+'</b> · สี'+RC[i][1]+'</div>';
   h+=card('Red, orange, yellow, green, blue, indigo, violet.','🌈 <b>สีรุ้ง 7 สี</b>'+r);
+  h+='<h2 class="grp">3. Transparent, Translucent, Opaque</h2>';
+  var g={Transparent:[],Translucent:[],Opaque:[]};for(i=0;i<TK.length;i++)g[TK[i][2]].push('<b>'+esc(TK[i][0])+'</b> '+TK[i][1]);
+  h+=card('Transparent: clear glass, clean water, air, plastic box.','🪟 <b>Transparent</b> = '+TTM.Transparent+'<br>'+g.Transparent.join(' · '));
+  h+=card('Translucent: tracing paper, frosted glass, smoke, mosquito wire screen.','🌫️ <b>Translucent</b> = '+TTM.Translucent+'<br>'+g.Translucent.join(' · '));
+  h+=card('Opaque: colored plastic, book, table, metal sheet, wall, cloth.','🧱 <b>Opaque</b> = '+TTM.Opaque+'<br>'+g.Opaque.join(' · '));
   return h;}
 
 function on(id,f){$(id).addEventListener('click',f,false);}
