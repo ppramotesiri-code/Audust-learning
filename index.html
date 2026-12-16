@@ -3062,11 +3062,12 @@ var TT=[],TK=[['clear glass','กระจกใส','Transparent'],['clean wate
   ['tracing paper','กระดาษลอกลาย','Translucent'],['frosted glass','กระจกฝ้า','Translucent'],['smoke','ควัน','Translucent'],['mosquito wire screen','มุ้งลวด','Translucent'],
   ['colored plastic','พลาสติกสี','Opaque'],['book','หนังสือ','Opaque'],['table','โต๊ะ','Opaque'],['metal sheet','แผ่นโลหะ','Opaque'],['wall','กำแพง','Opaque'],['cloth','ผ้า','Opaque']];
 var TTM={Transparent:'แสงผ่านได้หมด มองทะลุเห็นชัด (โปร่งใส)',Translucent:'แสงผ่านได้บางส่วน มองเห็นลาง ๆ (โปร่งแสง)',Opaque:'แสงผ่านไม่ได้ มองไม่เห็นอีกด้าน (ทึบแสง)'};
+var TTO=[{k:'Transparent',h:'Transparent<br><small>โปร่งใส มองทะลุชัด เหมือนแว่นตา</small>'},{k:'Translucent',h:'Translucent<br><small>โปร่งแสง เห็นลาง ๆ เหมือนลูกโป่ง</small>'},{k:'Opaque',h:'Opaque<br><small>ทึบแสง มองไม่เห็นเลย เหมือนประตูไม้</small>'}];
 (function(){for(var i=0;i<TK.length;i++){var t=TK[i];
-  mc(TT,{key:'tt'+i,fixed:true,ask:'Transparent, Translucent or Opaque? (แสงผ่านได้แค่ไหน)',html:'<b style="font-size:34px;color:#2b2160">'+esc(t[0])+'</b>',cls:'word',
-    say:'Is '+t[0]+' transparent, translucent or opaque?',opts:opts(['Transparent','Translucent','Opaque']),ans:t[2],okSay:t[0]+' is '+t[2].toLowerCase()+'.',
+  mc(TT,{key:'tt'+i,fixed:true,long:true,ask:'แสงผ่าน '+t[0]+' ได้แค่ไหน? (Transparent, Translucent or Opaque?)',html:'<b style="font-size:34px;color:#2b2160">'+esc(t[0])+'</b>',cls:'word',
+    say:'Is '+t[0]+' transparent, translucent or opaque?',opts:TTO,ans:t[2],okSay:t[0]+' is '+t[2].toLowerCase()+'.',
     ok:esc(t[0])+' ('+t[1]+') = <b>'+t[2]+'</b><br>'+TTM[t[2]],
-    hint:'Transparent = มองทะลุชัด · Translucent = เห็นลาง ๆ · Opaque = แสงผ่านไม่ได้'});}})();
+    hint:'ลองอ่านคำใต้ปุ่มอีกที แล้วนึกภาพ '+esc(t[0])+' ว่ามองทะลุได้ไหม'});}})();
 
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
 var RK='scRecent1';
