@@ -487,13 +487,15 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div class="pupbox" id="sc-pupHome"></div>
   <h1>Science</h1>
   <p>ออกัส มาทบทวน Science บทที่ 3 Light กันนะ! โจทย์เป็นภาษาอังกฤษเหมือนใบงานที่โรงเรียน ตอบแล้วมีคำแปลภาษาไทย กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
-  <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากทั้ง 3 เรื่อง</small></button>
+  <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากทุกเรื่อง</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-cm="src">1. Sources of Light<small>แหล่งกำเนิดแสง: ชื่อ สะกดคำ และ Natural หรือ Artificial</small></button>
   <button class="mode" data-cm="rb">2. Colours of a Rainbow<small>สีรุ้ง 7 สี: สะกดคำ และเลือกวงสี</small></button>
   <button class="mode" data-cm="tt">3. Transparent, Translucent, Opaque<small>ของแต่ละอย่าง แสงผ่านได้แค่ไหน</small></button>
+  <button class="mode" data-cm="rr">4. Reflection, Refraction<small>แสงสะท้อน หรือ แสงหักเห</small></button>
+  <button class="mode" data-cm="diff">5. แยกความแตกต่าง<small>Reflection/Refraction, Transparent/Translucent/Opaque, Natural/Artificial</small></button>
   <div class="row"><button class="small" data-cm="sum">สรุปบทเรียน</button></div>
-  <p class="note">สำหรับคุณพ่อคุณแม่: ทุกข้อมาจากใบงาน Science IEP Unit 3 Light (Worksheet No. 1 Sources of Light, No. 2 Light and Colours และ Part 3 Transparent/Translucent/Opaque) รูปภาพตัดมาจากใบงานจริง (ยกเว้นรูปเห็ด honey fungus วาดใหม่ให้ดูง่าย) ได้ดาวเฉพาะข้อที่ตอบถูกครั้งแรก</p>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทุกข้อมาจากใบงาน Science IEP Unit 3 Light (Worksheet No. 1 Sources of Light, No. 2 Light and Colours และ Part 3 Transparent/Translucent/Opaque) เรื่อง Reflection/Refraction ยังไม่มีใบงาน คุณพ่ออนุมัติรายการตัวอย่าง รูปภาพตัดมาจากใบงานจริง (ยกเว้นรูปเห็ด honey fungus วาดใหม่ให้ดูง่าย) ได้ดาวเฉพาะข้อที่ตอบถูกครั้งแรก</p>
 </div>
 
 <div id="sc-game" class="hidden">
@@ -3069,6 +3071,24 @@ var TTO=[{k:'Transparent',h:'Transparent<br><small>โปร่งใส มอ�
     ok:esc(t[0])+' ('+t[1]+') = <b>'+t[2]+'</b><br>'+TTM[t[2]],
     hint:'ลองอ่านคำใต้ปุ่มอีกที แล้วนึกภาพ '+esc(t[0])+' ว่ามองทะลุได้ไหม'});}})();
 
+
+/* 4. Reflection / Refraction: คุณพ่ออนุมัติรายการ 17 ธ.ค. (ยังไม่มีใบงาน) */
+var RR=[],RK4=[['🪞','You see your face in a mirror.','ส่องกระจกเงา เห็นหน้าตัวเอง','Reflection'],
+  ['🪞💧','You see your face in still water.','เห็นหน้าตัวเองในน้ำนิ่ง เหมือนส่องกระจก','Reflection'],
+  ['🥄','A shiny spoon shows your face.','ส่องช้อนมันวาว เห็นหน้าตัวเอง','Reflection'],
+  ['🚗','The driver looks in the car mirror to see behind.','คนขับดูกระจกมองหลังรถ','Reflection'],
+  ['🥤','A straw in a glass of water looks broken.','หลอดในแก้วน้ำดูเหมือนหัก','Refraction'],
+  ['🔍','A magnifying glass makes letters look bigger.','แว่นขยายทำให้ตัวหนังสือใหญ่ขึ้น','Refraction'],
+  ['🏊','A swimming pool looks shallower than it really is.','สระน้ำดูตื้นกว่าความจริง','Refraction'],
+  ['🌈','A rainbow appears after the rain.','รุ้งกินน้ำหลังฝนตก','Refraction','แสงแดดทะลุผ่านหยดน้ำฝน แล้วหักเหแยกเป็น 7 สี']];
+var RRM={Reflection:'แสงสะท้อน: แสงกระทบของเรียบ ๆ มันวาว แล้วเด้งกลับ',Refraction:'แสงหักเห: แสงทะลุผ่านน้ำหรือแว่น แล้วเลี้ยว ทำให้ของดูหัก ใหญ่ขึ้น หรือตื้นกว่าจริง'};
+var RRO=[{k:'Reflection',h:'Reflection<br><small>แสงสะท้อน เด้งกลับมา</small>'},{k:'Refraction',h:'Refraction<br><small>แสงหักเห ทะลุผ่านแล้วเบี้ยว</small>'}];
+(function(){for(var i=0;i<RK4.length;i++){var t=RK4[i];
+  mc(RR,{key:'rr'+i,fixed:true,long:true,ask:'แสงสะท้อน หรือ แสงหักเห? (Reflection or Refraction?)',html:'<span style="font-size:60px">'+t[0]+'</span><br>'+esc(t[1])+'<br><small>'+t[2]+'</small>',cls:'word sent',
+    say:t[1]+' Is this reflection or refraction?',opts:RRO,ans:t[3],okSay:t[1]+' This is '+t[3].toLowerCase()+'.',
+    ok:t[2]+' = <b>'+t[3]+'</b><br>'+(t[4]||RRM[t[3]]),hint:'เห็นหน้าตัวเองหรือของเด้งกลับมา = สะท้อน · ของดูหัก ดูใหญ่ขึ้น หรือดูแปลกไป = หักเห'});}})();
+function only(pool,pre){var o=[];for(var i=0;i<pool.length;i++)if(pool[i].key.indexOf(pre)===0)o.push(pool[i]);return o;}
+
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
 var RK='scRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
@@ -3079,10 +3099,10 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
   return out;}
 function build(m){var qs;
-  if(m==='src')qs=pick(SRC,16);else if(m==='rb')qs=pick(RB,20);else if(m==='tt')qs=pick(TT,14);else qs=shuffle(pick(SRC,8).concat(pick(RB,6),pick(TT,6)));
+  if(m==='src')qs=pick(SRC,16);else if(m==='rb')qs=pick(RB,20);else if(m==='tt')qs=pick(TT,14);else if(m==='rr')qs=pick(RR,8);else if(m==='diff')qs=shuffle(pick(RR,7).concat(pick(TT,7),pick(only(SRC,'sct'),6)));else qs=shuffle(pick(SRC,6).concat(pick(RB,5),pick(TT,5),pick(RR,4)));
   for(var i=0;i<qs.length;i++){if(qs[i].word)qs[i].spell=scramble(qs[i].word);}
   var k=[];for(i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
-APP._sc={build:build,SRC:SRC,RB:RB,TT:TT};
+APP._sc={build:build,SRC:SRC,RB:RB,TT:TT,RR:RR};
 
 /* ---- game engine ---- */
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,got=[];
@@ -3169,6 +3189,10 @@ function sumHTML(){var h='',i,nat='',art='';
   h+=card('Transparent: clear glass, clean water, air, plastic box.','🪟 <b>Transparent</b> = '+TTM.Transparent+'<br>'+g.Transparent.join(' · '));
   h+=card('Translucent: tracing paper, frosted glass, smoke, mosquito wire screen.','🌫️ <b>Translucent</b> = '+TTM.Translucent+'<br>'+g.Translucent.join(' · '));
   h+=card('Opaque: colored plastic, book, table, metal sheet, wall, cloth.','🧱 <b>Opaque</b> = '+TTM.Opaque+'<br>'+g.Opaque.join(' · '));
+  h+='<h2 class="grp">4. Reflection, Refraction</h2>';
+  var rf='',rc='';for(i=0;i<RK4.length;i++){var l=RK4[i][0]+' '+RK4[i][2]+'<br>';if(RK4[i][3]==='Reflection')rf+=l;else rc+=l;}
+  h+=card('Reflection: light bounces back.','🪞 <b>Reflection</b> = '+RRM.Reflection+'<br>'+rf);
+  h+=card('Refraction: light bends when it goes through water or glass.','🥤 <b>Refraction</b> = '+RRM.Refraction+'<br>'+rc);
   return h;}
 
 function on(id,f){$(id).addEventListener('click',f,false);}
