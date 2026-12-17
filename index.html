@@ -702,6 +702,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h1>ภาษาไทย</h1>
   <p>ออกัส มาทบทวนภาษาไทยกับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
   <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <button class="mode big" data-mode="box" style="background:#f0782d">เกมจัดกลุ่ม 3 กล่อง<small>บอกเล่า ปฏิเสธ คำถาม · คำนาม สรรพนาม กริยา</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-mode="noun">1. คำนาม<small>คำเรียกคน ของใช้ สัตว์ สถานที่</small></button>
   <button class="mode" data-mode="verb">2. คำกริยา<small>ใช้คำกริยาให้เหมาะสม เช่น งูเลื้อย นกบิน</small></button>
@@ -3922,6 +3923,12 @@ var ORD=[
  [['ทหาร','อันตราย','เป็น','ที่','เสี่ยง','อาชีพ'],'ทหารเป็นอาชีพที่เสี่ยงอันตราย',['ทหารเป็นอาชีพเสี่ยงอันตราย','อาชีพเป็นทหารที่เสี่ยงอันตราย']]
 ];
 
+/* 7. เกมจัดกลุ่ม 3 กล่อง (คุณพ่อเลือก 17 ธ.ค. 2569) */
+var SB=['บอกเล่า','ปฏิเสธ','คำถาม'];
+var SW=['คำนาม','คำสรรพนาม','คำกริยา'];
+/* คำนามเรียกญาติ (พ่อ แม่ พี่) เป็นคำนาม ไม่ใช่สรรพนาม ตามใบงานหลักภาษา ข้อ 8 */
+var SWX={'คำนาม':['พ่อ','แม่','พี่','ครู','ยาย','บ้าน','ต้นไม้','ปลา','หนังสือ','ไก่ทอด'],'คำสรรพนาม':['ดิฉัน','ข้าพเจ้า','พวกเขา','เรา'],'คำกริยา':['เดิน','ว่ายน้ำ','ร้องเพลง','เขียน','ดื่ม','ซื้อ','บิน']};
+
 var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
 var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
 
@@ -4046,16 +4053,29 @@ function gOrder(){var i=Math.floor(Math.random()*ORD.length),o=ORD[i];
 function mix(o){var w,k=0,x,ok=[o[1]].concat(o[3]||[]),j,bad;do{w=shuffle(o[0]);x=w.join('').replace(/\s+/g,'');bad=false;for(j=0;j<ok.length;j++)if(x===ok[j].replace(/\s+/g,''))bad=true;k++;}while(bad&&k<50);return w;}
 function firstWord(o){var b='',k,x=String(o[1]).replace(/\s+/g,'');for(k=0;k<o[0].length;k++){var w=String(o[0][k]).replace(/\s+/g,'');if(x.indexOf(w)===0&&w.length>b.length)b=o[0][k];}return b;}
 
+/* 7. เกมจัดกลุ่ม: แตะกล่องที่ใช่ (บอกเล่า / ปฏิเสธ / คำถาม หรือ คำนาม / คำสรรพนาม / คำกริยา) */
+var BOXI={'บอกเล่า':'💬','ปฏิเสธ':'🙅','คำถาม':'❓','คำนาม':'🏠','คำสรรพนาม':'👉','คำกริยา':'🏃'};
+var BOXH={'บอกเล่า':'เล่าเรื่องทั่วไป','ปฏิเสธ':'มีคำว่า ไม่ แต่ไม่ได้ถาม','คำถาม':'มี ไหม อะไร ใคร หรือ','คำนาม':'ชื่อ คน สัตว์ ของ สถานที่','คำสรรพนาม':'คำแทนชื่อ','คำกริยา':'คำบอกการกระทำ'};
+var BOXT={'บอกเล่า':'ประโยคนี้ไม่ได้ถาม และไม่มีคำว่า ไม่ นะ','ปฏิเสธ':'หาคำว่า ไม่ ในประโยคดูนะ','คำถาม':'ประโยคนี้กำลังถามอยู่นะ','คำนาม':'คำนี้เป็นชื่อของ คน สัตว์ ของ หรือสถานที่ นะ','คำสรรพนาม':'คำนี้ใช้แทนชื่อคนนะ','คำกริยา':'คำนี้บอกการกระทำ ลองทำท่าดูสิ'};
+var NOSOLO=['ผม','มัน','เขา'];/* คำเดี่ยวที่เป็นคำนามได้ด้วย (เส้นผม มันฝรั่ง ภูเขา) */
+function gBoxSent(){var t=rnd(SB),x=rnd(SS[t]),tip=t==='คำถาม'&&/ไม่/.test(x)?'<br>มีคำว่า ไม่ ก็จริง แต่ประโยคนี้กำลังถาม เลยเป็นคำถาม':'';
+  return {key:'xs'+x,box:SB,ask:'ประโยคนี้อยู่กล่องไหน',html:qt(x),say:x+' เป็นประโยคบอกเล่า ปฏิเสธ หรือคำถาม',ans:t,
+    ok:qt(x)+' เป็นประโยค<b>'+t+'</b>'+tip,okSay:x+' เป็นประโยค'+t,hint:BOXT[t]};}
+function gBoxWord(){var t=rnd(SW),pool=[],a=WP[t].concat(SWX[t]),i;for(i=0;i<a.length;i++)if(!has(NOSOLO,a[i]))pool.push(a[i]);var x=rnd(pool);
+  return {key:'xw'+x,box:SW,ask:'คำนี้อยู่กล่องไหน',html:qt(x),say:'คำว่า '+x+' เป็นคำนาม คำสรรพนาม หรือคำกริยา',ans:t,
+    ok:esc(x)+' เป็น<b>'+t+'</b>',okSay:x+' เป็น'+t,hint:BOXT[t]};}
+
 var TOPICS={
  noun:[gNounPick,gNounCat,gNounNone,gNounNone,gNounFind,gNounMore,gNounAll],
  verb:[gVerbFill,gVerbBad,gVerbGood,gVerbGood,gVerbFind,gNVN,gVerbAll],
  pron:[gPronNone,gPronHas,gPronFind,gPronWho,gPronGroup,gPronFill,gPronPair,gPronMost,gPronAll],
  word:[gWordIn,gWordIn,gWordIn,gWordDef,gWordOdd,gWordOdd],
  sent:[gSentType,gSentType,gSentPick,gSentPick,gSentWhy,gSentQW,gNegFix,gNegMake,gSentDiff,gQWords],
- ord:[gOrder]
+ ord:[gOrder],
+ box:[gBoxSent,gBoxWord]
 };
 /* เล่นเลย: เน้นคำสรรพนามและชนิดประโยค (ออกัสผิดเรื่องนี้ในใบงาน) */
-TOPICS.mix=[].concat(TOPICS.noun,TOPICS.verb,TOPICS.pron,TOPICS.pron,TOPICS.word,TOPICS.sent,TOPICS.sent,[gOrder,gOrder]);
+TOPICS.mix=[].concat(TOPICS.noun,TOPICS.verb,TOPICS.pron,TOPICS.pron,TOPICS.word,TOPICS.sent,TOPICS.sent,[gOrder,gOrder],TOPICS.box,TOPICS.box);
 var RK='tlRecent1',RMEM=[];
 function loadR(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):RMEM;}catch(e){return RMEM;}}
 function saveR(l){RMEM=l.slice(-60);try{window.localStorage.setItem(RK,RMEM.join('|'));}catch(e){}}
@@ -4074,7 +4094,7 @@ var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
 function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
 function start(m){mode=m;var qs=build(m);queue=[];
   for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
-  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+  total=queue.length;idx=0;score=0;sorted={};firstTry=0;retried=[];show('game');ask();}
 function ask(){
   locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;
   $('prog').style.width=Math.round(idx/queue.length*100)+'%';
@@ -4084,11 +4104,17 @@ function ask(){
   $('word').innerHTML=cur.html;
   $('word').className='word th sent';
   if(cur.order){picked=[];renderOrder();return;}
+  if(cur.box){renderBox();return;}
   var h='',i,lg=cur.opts[0].length>12||cur.opts[1].length>12;
   for(i=0;i<2;i++)h+='<button class="choice th'+(lg?' long':'')+'" data-w="'+esc(cur.opts[i])+'"><b class="kk">'+(i?'ข.':'ก.')+'</b> '+esc(cur.opts[i])+'</button>';
   $('choices').className=lg?'':'two';$('choices').innerHTML=h;
 }
-var picked=[];
+var picked=[],sorted={};
+function renderBox(){var h='',i,b,k;
+  for(i=0;i<cur.box.length;i++){b=cur.box[i];h+='<button class="bx" data-w="'+esc(b)+'"><span class="bi">'+BOXI[b]+'</span><b>'+esc(b)+'</b><small>'+esc(BOXH[b])+'</small>';
+    var got=sorted[b]||[];if(got.length){h+='<span class="bin">';for(k=Math.max(0,got.length-3);k<got.length;k++)h+='<i>'+esc(got[k])+'</i>';h+='</span>';}
+    h+='</button>';}
+  $('choices').className='boxes';$('choices').innerHTML=h;}
 function nos(x){return String(x).replace(/\s+/g,'');}
 function renderOrder(){var w=cur.order,h='<div class="obox">',i;
   for(i=0;i<picked.length;i++)h+='<button class="tile ow on th" data-o="'+i+'">'+esc(w[picked[i]])+'</button>';
@@ -4109,6 +4135,7 @@ function orderTap(b){if(locked)return;var o=b.getAttribute('data-o'),p=b.getAttr
     else{cur.hint='ยังไม่ใช่ประโยคที่ถูกนะ อ่านทั้งประโยคดูอีกที'+(cur.first?'<br>คำใบ้: เริ่มด้วยคำว่า “'+esc(cur.first)+'”':'');bad(null);picked=[];renderOrder();}}}
 function good(btn){
   locked=true;if(btn)btn.className+=' right';
+  if(cur.box){var it=String(cur.html).replace(/<[^>]+>/g,'').replace(/[“”]/g,'');(sorted[cur.ans]=sorted[cur.ans]||[]).push(it.length>18?it.slice(0,17)+'…':it);renderBox();var nb=$('choices').querySelector('[data-w="'+cur.ans+'"]');if(nb)nb.className+=' right';}
   if(!curRetry){score++;firstTry++;}
   var pr=rnd(PRAISE);
   $('pupGame').innerHTML=PUP('happy');
@@ -4189,7 +4216,7 @@ on('say',function(){if(cur)speak(cur.say);});
 on('sum',function(e){var t=e.target;while(t&&t.id!=='tl-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='tl-sum')speak(t.getAttribute('data-say'));});
 on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='tl-choices')t=t.parentNode;
   if(t&&t.tagName==='BUTTON'){if(cur&&cur.order)orderTap(t);else answer(t);}});
-(function(){var st=document.createElement('style');st.innerHTML='#tl-choices .kk{color:#ff6f91;margin-right:4px}#tl-word .wbank{font-size:22px;color:#2b2160}#tl-word .wbank i{margin:4px}#tl-choices .ow{display:inline-block;width:auto;min-height:50px;margin:5px 4px;padding:6px 14px;font-size:23px;vertical-align:middle}#tl-choices .ow.on{background:#ffe08a}#tl-choices .next.oc{background:#d6d2e6;color:#6b6491;opacity:.8}#tl-choices .obox{min-height:72px;border:3px dashed #b9b0e0;border-radius:16px;padding:6px;margin:0 0 12px;background:#fffdf5;text-align:left}#tl-choices .opool{text-align:center;margin-bottom:12px}#tl-choices .oph{color:#9a92c4;font-size:18px;line-height:58px;padding-left:8px}';document.head.appendChild(st);})();
+(function(){var st=document.createElement('style');st.innerHTML='#tl-choices .kk{color:#ff6f91;margin-right:4px}#tl-word .wbank{font-size:22px;color:#2b2160}#tl-word .wbank i{margin:4px}#tl-choices .ow{display:inline-block;width:auto;min-height:50px;margin:5px 4px;padding:6px 14px;font-size:23px;vertical-align:middle}#tl-choices .ow.on{background:#ffe08a}#tl-choices.boxes{overflow:hidden}#tl-choices .bx{float:left;width:31.3%;margin:0 1% 10px;min-height:150px;padding:8px 4px;text-align:center;font-size:20px;line-height:1.25;vertical-align:top}#tl-choices .bx .bi{display:block;font-size:34px}#tl-choices .bx small{display:block;font-size:13px;font-weight:normal;color:#5a4f8f;margin-top:4px}#tl-choices .bx .bin{display:block;margin-top:6px;border-top:2px dashed #c9c2ea;padding-top:4px}#tl-choices .bx .bin i{display:block;font-style:normal;font-size:12px;background:#fff6cc;border-radius:6px;margin:2px 0;padding:1px 2px;overflow:hidden;white-space:nowrap}#tl-choices .bx.right .bin i,#tl-choices .bx.right small{color:#2b2160}#tl-choices .next.oc{background:#d6d2e6;color:#6b6491;opacity:.8}#tl-choices .obox{min-height:72px;border:3px dashed #b9b0e0;border-radius:16px;padding:6px;margin:0 0 12px;background:#fffdf5;text-align:left}#tl-choices .opool{text-align:center;margin-bottom:12px}#tl-choices .oph{color:#9a92c4;font-size:18px;line-height:58px;padding-left:8px}';document.head.appendChild(st);})();
 APP.tlHome=function(){show('home');};
 APP._tlCur=function(){return cur;};
 APP._tlTopics=TOPICS;
