@@ -223,7 +223,7 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
-.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}.tiles4 .subj.vt{background:#4f9a2a}.tiles4 .subj.kt{background:#e0569b}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}.tiles4 .subj.vt{background:#4f9a2a}.tiles4 .subj.kt{background:#e0569b}.subj.he{background:#dde6f2}.tiles4 .subj.he{background:#3d5a80}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #app-home .bank{background:#fff8d9;border-radius:26px}
@@ -275,12 +275,11 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj ie" data-subj="subj-ie"><span class="em">🌦️</span><span class="tx">Interactive English<small>Weather, Food, Clothing, I like / I don't like</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   <button class="subj tl" data-subj="subj-tl"><span class="em">📖</span><span class="tx">ภาษาไทย<small>คำนาม คำกริยา คำสรรพนาม ชนิดของประโยค</small></span></button>
+  <button class="subj he" data-subj="subj-he"><span class="em">🍎</span><span class="tx">สุขศึกษา<small>สุขภาพที่ดี 3 ป. 3 ส. ดูแลตัวเอง ฉลากยา</small></span></button>
   <button class="subj vt" data-subj="subj-vt"><span class="em">🌱</span><span class="tx">วิทยาศาสตร์<small>แสง การมองเห็น พืช ส่วนของดอก</small></span></button>
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
-  <p class="sub">วิชาอื่น ๆ (กำลังเตรียมบทเรียน)</p>
-  <div class="grid"><button class="sbtn" data-subj="subj-soon" data-name="สุขศึกษา"><span class="em2">🍎</span>สุขศึกษา</button></div>
 </div>
 
 <div id="subj-zh" class="hidden">
@@ -582,6 +581,57 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h1>สรุปบทเรียน</h1>
   <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงภาษาอังกฤษ</p>
   <div id="ie-sumBody"></div>
+</div>
+
+</div>
+
+<div id="subj-he" class="hidden">
+
+<div id="he-home">
+  <div class="top"><button class="small" id="he-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="he-pupHome"></div>
+  <h1>สุขศึกษา</h1>
+  <p>ออกัส มาทบทวนสุขศึกษากับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mode="hs">1. สุขภาพที่ดี<small>ร่างกายแข็งแรง จิตใจร่าเริง ความปลอดภัย</small></button>
+  <button class="mode" data-mode="fd">2. เลือกกินอาหาร 3 ป. 3 ส.<small>ประโยชน์ ปลอดภัย ประหยัด สงวนคุณค่า สุกเสมอ สะอาดปลอดภัย</small></button>
+  <button class="mode" data-mode="ty">3. ของใช้ ของเล่น ที่อันตราย<small>มีด กรรไกร ปืนอัดลม ของเล่นชิ้นเล็ก</small></button>
+  <button class="mode" data-mode="sk">4. ดูแลตัวเองเมื่อป่วยหรือบาดเจ็บ<small>ตาแดง มือ เท้า ปาก ของมีคมบาด</small></button>
+  <button class="mode" data-mode="lb">5. อ่านฉลากยา<small>ชื่อยา วิธีใช้ คำเตือน</small></button>
+  <div class="row"><button class="small" data-mode="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบงาน "ทบทวนสุขศึกษา คาบปกติ" (ทบทวนสอบกลางภาค ภาคเรียนที่ 2/2569) ใช้เฉพาะเนื้อหาในใบงาน 5 ตอน ทุกข้อเป็นแบบเลือก ก หรือ ข โจทย์สุ่มใหม่ทุกรอบ กด "ฟังเสียง" ให้อ่านโจทย์ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="he-game" class="hidden">
+  <div class="top"><button class="small" id="he-home1">หน้าแรก</button><span class="score" id="he-score">0 ดาว</span></div>
+  <div class="bar"><i id="he-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="he-ask"></div>
+    <div class="word th" id="he-word"></div>
+    <button class="small" id="he-say">ฟังเสียง</button>
+  </div>
+  <div id="he-choices"></div>
+  <div class="fb hidden" id="he-fb"><div class="pupbox" id="he-pupGame"></div><div class="msg" id="he-msg"></div></div>
+  <button class="next hidden" id="he-next">ข้อต่อไป</button>
+</div>
+
+<div id="he-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="he-pupEnd"></div>
+    <h1 id="he-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="he-stars"></div>
+    <p id="he-endText"></p>
+  </div>
+  <button class="next" id="he-again">เล่นอีกรอบ</button>
+  <button id="he-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="he-sum" class="hidden">
+  <div class="top"><button class="small" id="he-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงอ่าน</p>
+  <div id="he-sumBody"></div>
 </div>
 
 </div>
@@ -923,13 +973,14 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-soon'],BG={'subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-he','subj-soon'],BG={'subj-he':'#dde6f2','subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
     if(id==='subj-so'&&APP.soHome)APP.soHome();
     if(id==='subj-tl'&&APP.tlHome)APP.tlHome();
+    if(id==='subj-he'&&APP.heHome)APP.heHome();
     if(id==='subj-vt'&&APP.vtHome)APP.vtHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
@@ -4903,11 +4954,272 @@ APP._vtCur=function(){return cur;};
 </script>
 <script>
 (function(){
+/* ===== สุขศึกษา: ทบทวนคาบปกติ (ทบทวนสอบกลางภาค ภาคเรียน 2/2569) — ใช้เฉพาะเนื้อหาในใบงาน ทุกข้อเป็นแบบเลือก ก หรือ ข ===== */
+/* ตอนที่ 1 การสร้างเสริมสุขภาพที่ดี: ด้าน A-E ตามใบงาน */
+var AS=['ร่างกายแข็งแรง','จิตใจร่าเริงแจ่มใส','มีความสุข','มีความปลอดภัย','มีความคุ้มกันโรค'];
+/* [id, รูป, เรื่อง (ย่อจากใบงาน), คำถาม, เฉลย, ตัวหลอกที่ไม่กำกวม, คำสั้นสำหรับจับคู่] */
+var HS=[
+ ['nt','💪','นทีร่างกายแข็งแรง โตตามวัย ไม่ค่อยป่วย ไม่เหนื่อยง่าย ทำอะไรก็ได้ดี','นทีมีสุขภาพดีด้านไหน?','ร่างกายแข็งแรง',['จิตใจร่าเริงแจ่มใส','มีความปลอดภัย'],'นที ไม่ค่อยป่วย ไม่เหนื่อยง่าย','ใครร่างกายแข็งแรง?'],
+ ['bw','😊','บิวอารมณ์ดี ยิ้มแย้ม ไม่โกรธง่าย เข้ากับเพื่อนใหม่ได้ดี','บิวมีสุขภาพดีด้านไหน?','จิตใจร่าเริงแจ่มใส',['ร่างกายแข็งแรง','มีความปลอดภัย'],'บิว ยิ้มแย้ม ไม่โกรธง่าย','ใครจิตใจร่าเริงแจ่มใส?'],
+ ['te','🚲','อาตี๋ใส่หมวกกันน็อก และสนับเข่า ทุกครั้งก่อนปั่นจักรยาน','อาตี๋ดูแลสุขภาพด้านไหน?','มีความปลอดภัย',['จิตใจร่าเริงแจ่มใส','มีความคุ้มกันโรค'],'อาตี๋ ใส่หมวกกันน็อก','ใครดูแลความปลอดภัย?'],
+ ['pp','🌳','ปกป้อแข็งแรง อารมณ์ดี แต่ชอบปีนต้นไม้สูงแบบไม่ระวัง จนตกลงมาแขนหัก','ปกป้อลืมดูแลสุขภาพด้านไหน?','ความปลอดภัย',['จิตใจร่าเริงแจ่มใส','ความคุ้มกันโรค'],'']
+];
+var HSHINT='อ่านเรื่องอีกครั้งช้า ๆ นะ เรื่องนี้พูดถึงร่างกาย อารมณ์ หรือการระวังตัว?';
+/* ตอนที่ 2 หลัก 3 ป. 3 ส. [ชื่อ, รูป, ความหมายตามใบงาน] */
+var FD=[
+ ['ป. ประโยชน์','🥗','อาหารที่มีสารอาหารครบ 5 หมู่','ประโยชน์ = กินแล้วได้ของดีครบทุกหมู่'],
+ ['ป. ปลอดภัย','🧼','อาหารที่สะอาด ไม่มีเชื้อโรค','ปลอดภัย = กินแล้วไม่ป่วย ไม่มีเชื้อโรค'],
+ ['ป. ประหยัด','💰','อาหารตามฤดูกาล ราคาถูก และสดใหม่','ประหยัด = ใช้เงินน้อย'],
+ ['ส. สงวนคุณค่า','🍲','อาหารที่ปรุงถูกวิธี ช่วยรักษาคุณค่าของอาหาร','สงวนคุณค่า = เก็บของดีในอาหารไว้'],
+ ['ส. สุกเสมอ','🔥','อาหารที่ปรุงสุกทั่วถึง ไม่กินดิบ ๆ','สุกเสมอ = ทำให้สุกทุกครั้ง'],
+ ['ส. สะอาดปลอดภัย','🍽️','อาหารที่ใส่ภาชนะสะอาด และของที่นำมาปรุงต้องสดใหม่','สะอาดปลอดภัย = จานชามสะอาด ของสด']
+];
+/* คู่ที่คล้ายกันมาก ไม่เอามาเป็นตัวหลอกกัน (ปลอดภัย/สะอาดปลอดภัย, สดใหม่ 2 ข้อ) */
+var FDBAD={1:[5],5:[1,2],2:[5]};
+function fdOther(i){var c=[],k;for(k=0;k<FD.length;k++)if(k!==i&&!has(FDBAD[i]||[],k))c.push(k);return rnd(c);}
+/* ตอนที่ 3 ของใช้ ของเล่นที่อันตราย [id, รูป, เรื่อง, ถามควรทำ, ทำถูก, ทำผิด, ถามทำไม, เหตุผลถูก, เหตุผลผิด] */
+var TY=[
+ ['kn','🔪','พ่อของก้องมักไม่เก็บมีดเข้าที่หลังใช้เสร็จ','ใช้มีดเสร็จแล้ว ควรทำอย่างไร?','เก็บมีดเข้าที่ทุกครั้ง','วางทิ้งไว้ตรงไหนก็ได้','ทำไมต้องเก็บมีดเข้าที่?','ไม่ให้ใครโดนมีดบาด','ให้มีดคมขึ้น'],
+ ['sc','✂️','บิวถือกรรไกรตัดกระดาษ แล้ววิ่งเล่นกับน้อง','ถือกรรไกรอยู่ ควรทำอย่างไร?','วางกรรไกรก่อน ไม่ถือวิ่งเล่น','ถือกรรไกรวิ่งเล่นกับน้อง','ทำไมไม่ควรถือกรรไกรวิ่ง?','ถ้าล้ม กรรไกรอาจบาดหรือแทงได้','กรรไกรจะหาย'],
+ ['gn','🔫','หมานอยากลองยิงปืนอัดลมใส่เพื่อน คิดว่าไม่เจ็บ','เล่นปืนอัดลม ควรทำอย่างไร?','ไม่ยิงใส่คนอื่นเด็ดขาด','ยิงใส่เพื่อนได้ ไม่เจ็บหรอก','ทำไมห้ามยิงปืนอัดลมใส่เพื่อน?','เพื่อนอาจเจ็บ หรือโดนตา','กระสุนจะหมด'],
+ ['sw','🧸','โดนัทเผลอกลืนของเล่นชิ้นเล็กเข้าไป แต่ไม่ไปโรงพยาบาล คิดว่ากินได้','เผลอกลืนของเล่นเข้าไป ควรทำอย่างไร?','รีบบอกผู้ใหญ่ แล้วไปโรงพยาบาล','อยู่เฉย ๆ ไม่ต้องบอกใคร','ทำไมต้องรีบไปหาหมอ?','ของเล่นไม่ใช่อาหาร อาจติดคอหรือทำให้ป่วย','จะได้ของเล่นชิ้นใหม่']
+];
+/* ตอนที่ 4 ดูแลตัวเองเมื่อป่วยหรือบาดเจ็บ [key, รูป, คำถาม, ถูก, ผิด, คำใบ้ (ไม่บอกคำตอบ), สรุป] */
+var SK=[
+ ['e1','👁️','ถ้าเป็นโรคตาแดง ควรใช้ผ้าเช็ดหน้าอย่างไร?','ใช้ผ้าของตัวเอง ไม่ใช้ร่วมกับเพื่อน','ใช้ผ้าเช็ดหน้าร่วมกับเพื่อน','โรคตาแดงติดต่อกันได้นะ','เป็นตาแดง ใช้ของของตัวเอง ไม่ใช้ร่วมกับเพื่อน'],
+ ['e2','👁️','เป็นตาแดง มีขี้ตาไหลมาก ควรทำอย่างไร?','เปลี่ยนใช้ผ้าสะอาดผืนใหม่','ใช้ผ้าผืนเดิมเช็ดซ้ำทั้งวัน จะได้ประหยัด','ผ้าที่เช็ดขี้ตาแล้ว มีเชื้อโรคติดอยู่','ขี้ตาไหลมาก ใช้ผ้าสะอาดผืนใหม่ ไม่ใช้ผืนเดิมซ้ำ'],
+ ['h1','🤒','ถ้าเป็นโรคมือ เท้า ปาก ควรทำอย่างไร?','หยุดเรียน พักอยู่บ้าน','ไปโรงเรียนตามปกติ','ถ้าไปโรงเรียน เพื่อนจะเป็นอย่างไร?','เป็นมือ เท้า ปาก ต้องหยุดเรียน พักอยู่บ้าน'],
+ ['h2','🤒','โรคมือ เท้า ปาก ติดต่อไปถึงเพื่อนได้ไหม?','ติดต่อได้','ติดต่อไม่ได้','โรคนี้ทำให้ต้องหยุดเรียน เพราะอะไรนะ?','โรคมือ เท้า ปาก ติดต่อไปถึงเพื่อนได้'],
+ ['h3','🥣','บัวป่วยเป็นโรคมือ เท้า ปาก คุณแม่ควรทำอย่างไร?','แยกจาน ชาม ช้อน ของบัวไว้ต่างหาก','ให้บัวใช้จาน ชาม ช้อน ร่วมกับทุกคน','ทำอย่างไร คนอื่นในบ้านจะไม่ป่วยตาม?','มีคนป่วย ให้แยกจาน ชาม ช้อน ไม่ปนกับคนอื่น'],
+ ['c1','🔪','การถูกของมีคมบาด มักเกิดจากอะไร?','ความประมาท ไม่ระวังตอนใช้','ล้างมือบ่อย ๆ','ตอนใช้มีด ต้องตั้งใจและ...?','ถูกของมีคมบาด มักเกิดจากความประมาท ไม่ระวัง'],
+ ['c2','🩸','ถูกของมีคมบาด ทำอะไรเป็นอย่างแรก?','ใช้ผ้าสะอาดกดที่แผล ให้เลือดหยุด','ทายาที่แผลเลย','ต้องทำให้เลือดหยุดไหลก่อนนะ','ขั้นที่ 1 ใช้ผ้าสะอาดกดแผล ให้เลือดหยุด'],
+ ['c3','🚰','เลือดหยุดแล้ว ทำอะไรต่อ?','ล้างแผลด้วยน้ำสะอาด หรือน้ำเกลือล้างแผล','ปล่อยแผลไว้ ไม่ต้องล้าง','แผลสกปรก ต้องทำให้สะอาดก่อน','ขั้นที่ 2 ล้างแผลด้วยน้ำสะอาด หรือน้ำเกลือล้างแผล'],
+ ['c4','🩹','ล้างแผลแล้ว ทำอะไรต่อ?','ทายาใส่แผลสด','ใช้มือแกะแผล','มือมีเชื้อโรคนะ','ขั้นที่ 3 ทายาใส่แผลสด']
+];
+/* ตอนที่ 5 ฉลากยา (ตามใบงาน) [key, คำถาม, ถูก, ผิด, ดูบรรทัดไหน] */
+var LBL='<div class="helbl"><b>ตัวอย่างฉลากยา</b><br><b>ชื่อยา</b> คาลาไมน์โลชั่น<br><b>สรรพคุณ</b> บรรเทาอาการคันเนื่องจากผดผื่น ลมพิษ<br><b>วิธีใช้</b> เขย่าขวดก่อนใช้ยา ทาบริเวณที่เป็น วันละ 3-4 ครั้ง<br><b>คำเตือน</b> ห้ามรับประทาน<br><b>วันที่ผลิต</b> 20.7.2021 <b>วันหมดอายุ</b> 20.8.2029<br>(ยาใช้ภายนอก) (ยาสามัญประจำบ้าน)</div>';
+var LBS='ฉลากยา. ชื่อยา คาลาไมน์โลชั่น. สรรพคุณ บรรเทาอาการคันเนื่องจากผดผื่น ลมพิษ. วิธีใช้ เขย่าขวดก่อนใช้ยา ทาบริเวณที่เป็น วันละ 3 ถึง 4 ครั้ง. คำเตือน ห้ามรับประทาน. วันที่ผลิต 20 กรกฎาคม 2021. วันหมดอายุ 20 สิงหาคม 2029. ยาใช้ภายนอก. ยาสามัญประจำบ้าน.';
+var LB=[
+ ['nm','ยานี้ชื่ออะไร?','คาลาไมน์โลชั่น','ยาสามัญประจำบ้าน','ชื่อยา'],
+ ['us','ยานี้ใช้อย่างไร?','เขย่าขวด แล้วทาบริเวณที่เป็น','กินครั้งละ 1 ช้อน หลังอาหาร','วิธีใช้'],
+ ['wn','คำเตือนของยานี้ คืออะไร?','ห้ามรับประทาน','ห้ามเขย่าขวด','คำเตือน'],
+ ['sh','ก่อนใช้ยานี้ ต้องทำอะไร?','เขย่าขวดก่อน','ล้างขวดก่อน','วิธีใช้'],
+ ['tm','ทายานี้ วันละกี่ครั้ง?','วันละ 3-4 ครั้ง','วันละ 10 ครั้ง','วิธีใช้'],
+ ['fr','ยานี้ช่วยอะไร?','ช่วยให้หายคัน จากผดผื่น ลมพิษ','ช่วยแก้ปวดหัว ตัวร้อน','สรรพคุณ'],
+ ['ex','ยานี้หมดอายุวันไหน?','20.8.2029','20.7.2021','วันหมดอายุ'],
+ ['ou','ยานี้เป็นยาแบบไหน?','ยาใช้ภายนอก ใช้ทา','ยากิน','วงเล็บบรรทัดล่างสุด']
+];
+
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('he-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function others(list,x,n){var o=[],s=shuffle(list),i;for(i=0;i<s.length&&o.length<n;i++)if(s[i]!==x&&!has(o,s[i]))o.push(s[i]);return o;}
+/* ---- Thai voice ---- */
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i,b=null;for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)){if(!b||/premium|enhanced|kanya|narisa/i.test(vs[i].name))b=vs[i];}}return b;}catch(e){return null;}}
+try{TV=pickTh();if(window.speechSynthesis&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',function(){TV=pickTh();});}catch(e){}
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/_{2,}/g,' ว่างไว้ ').replace(/[^฀-๿0-9A-Za-z ,.]/g,' ').replace(/\s+/g,' ');}
+function speak(t){try{if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(clean(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- question makers (ทุกข้อ 2 ตัวเลือก หรือ จับคู่) ----
+   q = {key, ask, html, say, opts, ans, ok, okSay, hint, match, long} */
+function ab(a,b){return Math.random()<0.5?[a,b]:[b,a];}
+function story(ic,t){return '<span class="ic">'+ic+'</span>'+esc(t);}
+function sq(ic,t,q){return story(ic,t)+'<div class="heq">'+esc(q)+'</div>';}
+var READ='อ่านเรื่อง แล้วเลือกคำตอบ';
+function two(o){return {opts:o,keep:true,long:(o[0].length>14||o[1].length>14)};}
+function mk(key,ask,html,say,good,bad,ok,okSay,hint){var o=ab(good,bad),q=two(o);
+  q.key=key;q.ask=ask;q.html=html;q.sent=true;q.say=say+' '+o[0]+' หรือ '+o[1];q.ans=good;q.ok=ok;q.okSay=okSay;q.hint=hint;return q;}
+function mkey(pairs){var k=[],i;for(i=0;i<pairs.length;i++)k.push(pairs[i][0]);return k.sort().join('|');}
+/* ตอน 1 */
+function gHsAB(){var s=rnd(HS),w=rnd(s[5]);
+  return mk('ha'+s[0],READ,sq(s[1],s[2],s[3]),s[2]+' '+s[3],s[4],w,
+    (s[0]==='pp'?'ปกป้อลืมดูแลเรื่อง':'')+'<b>'+esc(s[4])+'</b>',(s[0]==='pp'?'ปกป้อลืมดูแลเรื่อง':'')+s[4],HSHINT);}
+function gHsRev(){var s=rnd(HS.slice(0,3)),w=rnd(others(HS.slice(0,3),s,1)),ask=s[7];
+  return mk('hr'+s[0],ask,'<b>'+esc(s[4])+'</b>',ask,s[6],w[6],'<b>'+esc(s[6])+'</b> = '+esc(s[4]),s[6]+' คือ '+s[4],HSHINT);}
+function gHsMatch(){var pairs=[],say=[],i;
+  for(i=0;i<3;i++){pairs.push([HS[i][6],HS[i][4]]);say.push(HS[i][6]+' '+HS[i][4]);}
+  return {key:'hm1',ask:'จับคู่ เพื่อน กับ สุขภาพด้านนั้น',html:'แตะเพื่อนทางซ้าย แล้วแตะด้านสุขภาพทางขวา',sent:true,say:'จับคู่ เพื่อน กับ สุขภาพด้านนั้น',match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:say.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+/* ตอน 2 */
+function gFdAB(){var i=Math.floor(Math.random()*FD.length),f=FD[i],w=FD[fdOther(i)],ask='ข้อนี้คือหลักอะไร?';
+  return mk('fa'+i,ask,story(f[1],f[2]),f[2]+' คือหลัก',f[0],w[0],esc(f[2])+' = <b>'+esc(f[0])+'</b>',f[2]+' คือ '+f[0],'คำใบ้: '+(Math.random()<0.5?f[3]+' · '+w[3]:w[3]+' · '+f[3]));}
+function gFdRev(){var i=Math.floor(Math.random()*FD.length),f=FD[i],w=FD[fdOther(i)],ask=f[0]+' คืออาหารแบบไหน?';
+  return mk('fr'+i,ask,'<span class="ic">'+f[1]+'</span><b>'+esc(f[0])+'</b>',ask,f[2],w[2],'<b>'+esc(f[0])+'</b> = '+esc(f[2]),f[0]+' คือ '+f[2],'คำใบ้: '+f[3]);}
+function gFdMatch(){var pick=[],c=shuffle([0,1,2,3,4,5]),i,j,ok;
+  for(i=0;i<c.length&&pick.length<3;i++){ok=true;for(j=0;j<pick.length;j++)if(has(FDBAD[c[i]]||[],pick[j]))ok=false;if(ok)pick.push(c[i]);}
+  var pairs=[],say=[];for(i=0;i<pick.length;i++){pairs.push([FD[pick[i]][0],FD[pick[i]][2]]);say.push(FD[pick[i]][0]+' คือ '+FD[pick[i]][2]);}
+  return {key:'fm'+mkey(pairs),ask:'จับคู่ หลัก 3 ป. 3 ส. กับ ความหมาย',html:'แตะหลักทางซ้าย แล้วแตะความหมายทางขวา',sent:true,say:'จับคู่ หลัก 3 ป. 3 ส. กับ ความหมาย',match:pairs,right:shuffle(pairs),
+    ok:'จับคู่ถูกครบทุกคู่!',okSay:say.join(' '),hint:'คู่นี้ยังไม่ใช่ ลองคู่อื่นนะ'};}
+/* ตอน 3 */
+function gTyDo(){var t=rnd(TY);
+  return mk('td'+t[0],READ,sq(t[1],t[2],t[3]),t[2]+' '+t[3],t[4],t[5],'<b>'+esc(t[4])+'</b>',t[4],'ทำแบบไหน ถึงจะไม่มีใครเจ็บ?');}
+function gTyWhy(){var t=rnd(TY);
+  return mk('tw'+t[0],READ,sq(t[1],t[2],t[6]),t[2]+' '+t[6],t[7],t[8],'<b>'+esc(t[7])+'</b>',t[7],'ลองคิดว่า ถ้าทำแบบนั้น จะมีใครเจ็บไหม?');}
+/* ตอน 4 */
+function gSk(){var s=rnd(SK);
+  return mk('s'+s[0],'เลือกข้อที่ถูก','<span class="ic">'+s[1]+'</span>'+esc(s[2]),s[2],s[3],s[4],'<b>'+esc(s[6])+'</b>',s[6],s[5]);}
+/* ตอน 5 */
+function gLb(){var l=rnd(LB);
+  return mk('l'+l[0],'อ่านฉลากยา แล้วตอบ',LBL+'<b>'+esc(l[1])+'</b>',l[1],l[2],l[3],'<b>'+esc(l[2])+'</b>',l[2],'ดูที่บรรทัด "'+esc(l[4])+'" บนฉลากนะ');}
+
+var TOPICS={
+ hs:[gHsAB,gHsAB,gHsAB,gHsRev,gHsRev,gHsMatch],
+ fd:[gFdAB,gFdAB,gFdRev,gFdRev,gFdMatch],
+ ty:[gTyDo,gTyWhy],
+ sk:[gSk],
+ lb:[gLb]
+};
+TOPICS.mix=[].concat(TOPICS.hs,TOPICS.fd,TOPICS.ty,TOPICS.ty,TOPICS.sk,TOPICS.sk,TOPICS.sk,TOPICS.lb,TOPICS.lb,TOPICS.lb);
+var RK='heRecent1',RMEM=[];
+function loadR(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):RMEM;}catch(e){return RMEM;}}
+function saveR(l){RMEM=l.slice(-40);try{window.localStorage.setItem(RK,RMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],N=m==='mix'?20:10,fmN=0,out=[],keys=[],n=0,q,lastType='',recent=loadR();
+  while(out.length<N&&n<3000){q=rnd(g)();n++;
+    var tp=q.key.slice(0,2);
+    if(has(keys,q.key))continue;
+    if(tp==='fm'&&fmN>=1)continue;
+    if(tp===lastType&&n<1000&&m!=='sk'&&m!=='lb')continue;
+    if(n<1500&&has(recent,q.key))continue;
+    keys.push(q.key);out.push(q);lastType=tp;if(tp==='fm')fmN++;}
+  saveR(recent.concat(keys));
+  return out;}
+
+/* ---- game engine (same as other Thai subjects) ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,selL=-1,done=[],miss=0;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;selL=-1;done=[];miss=0;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className=cur.sent?'word th sent':'word th';
+  var h='',i;
+  if(cur.match){renderMatch();}
+  else if(cur.tf){h='<button data-w="ถูก"><b>✓ ถูก</b></button><button data-w="ผิด"><b>✗ ผิด</b></button>';$('choices').className='two';$('choices').innerHTML=h;}
+  else{var opts=cur.keep?cur.opts:shuffle(cur.opts);
+    for(i=0;i<opts.length;i++)h+='<button class="choice th'+(cur.long||opts[i].length>14?' long':'')+'" data-w="'+esc(opts[i])+'">'+esc(opts[i])+'</button>';
+    $('choices').className=(cur.keep&&!cur.long)?'two':'';$('choices').innerHTML=h;}
+}
+function renderMatch(){
+  var h='<div class="mcol">',i,p=cur.match,r=cur.right;
+  for(i=0;i<p.length;i++){var dn=has(done,p[i][0]);h+='<button class="mbtn th'+(dn?' right':'')+(selL===i?' sel':'')+'" data-l="'+i+'"'+(dn?' disabled':'')+'>'+esc(p[i][0])+'</button>';}
+  h+='</div><div class="mcol">';
+  for(i=0;i<r.length;i++){var dr=has(done,r[i][0]);h+='<button class="mbtn th'+(dr?' right':'')+'" data-r="'+i+'"'+(dr?' disabled':'')+'>'+esc(r[i][1])+'</button>';}
+  h+='</div>';
+  $('choices').className='match';$('choices').innerHTML=h;
+}
+function matchTap(btn){
+  if(locked||btn.disabled)return;
+  var l=btn.getAttribute('data-l'),r=btn.getAttribute('data-r');
+  if(l!==null){selL=+l;speak(cur.match[selL][0]);renderMatch();return;}
+  if(selL<0){speak('แตะคำทางซ้ายก่อนนะ');return;}
+  var L0=cur.match[selL],R0=cur.right[+r];
+  if(L0[0]===R0[0]){done.push(L0[0]);selL=-1;
+    if(done.length===cur.match.length){if(miss){curRetry=true;}renderMatch();good(null);}
+    else{speak(L0[0]+' '+L0[1]);renderMatch();hide($('fb'),true);}}
+  else{miss++;btn.className+=' wrong';
+    $('pupGame').innerHTML=PUP('sad');$('msg').innerHTML='<b>'+rnd(OOPS)+'</b><br>'+cur.hint;hide($('fb'),false);
+    speak('ยังไม่ใช่ ลองใหม่นะ');
+    if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+    curRetry=true;var mq=cur;setTimeout(function(){if(cur===mq&&!locked)renderMatch();},700);}
+}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+cur.okSay);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>'+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'he');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary page ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function sumHTML(){
+  var h='<h2 class="grp">1. สุขภาพที่ดี</h2>',i,b='',s='';
+  for(i=0;i<HS.length;i++){b+='<div class="drow">'+HS[i][1]+' '+esc(HS[i][2])+' → <b>'+esc(HS[i][4])+'</b></div>';s+=HS[i][2]+'. '+HS[i][4]+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">2. เลือกกินอาหาร 3 ป. 3 ส.</h2>';b='';s='';
+  for(i=0;i<FD.length;i++){b+='<div class="drow">'+FD[i][1]+' <b>'+esc(FD[i][0])+'</b> = '+esc(FD[i][2])+'</div>';s+=FD[i][0]+' คือ '+FD[i][2]+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">3. ของใช้ ของเล่น ที่อันตราย</h2>';b='';s='';
+  for(i=0;i<TY.length;i++){b+='<div class="drow">'+TY[i][1]+' <b>'+esc(TY[i][4])+'</b> เพราะ'+esc(TY[i][7])+'</div>';s+=TY[i][4]+' เพราะ'+TY[i][7]+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">4. ดูแลตัวเองเมื่อป่วยหรือบาดเจ็บ</h2>';b='';s='';
+  for(i=0;i<SK.length;i++){b+='<div class="drow">'+SK[i][1]+' '+esc(SK[i][6])+'</div>';s+=SK[i][6]+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">5. อ่านฉลากยา</h2>';
+  h+=card(LBS,LBL);
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='he-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mode');
+  if(m==='sum')show('sum');else if(m&&TOPICS[m])start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='he-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='he-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='he-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON'){if(cur&&cur.match)matchTap(t);else answer(t);}});
+(function(){var st=document.createElement('style');st.innerHTML='.gap2{display:inline-block;border-bottom:3px solid #ff6f91;padding:0 4px;margin:4px 2px}';document.head.appendChild(st);})();
+(function(){var st=document.createElement('style');st.innerHTML='.heq{display:block;margin-top:8px;color:#e2553f}.helbl{display:block;text-align:left;font-size:16px;font-weight:normal;line-height:1.5;background:#fff;border:2px dashed #2b2160;border-radius:14px;padding:8px 12px;margin:6px 0 10px}';document.head.appendChild(st);})();
+APP.heHome=function(){show('home');};
+APP._heCur=function(){return cur;};
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt'],NAMES={vt:'วิทยาศาสตร์',tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he'],NAMES={he:'สุขศึกษา',vt:'วิทยาศาสตร์',tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
 var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -5064,7 +5376,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
