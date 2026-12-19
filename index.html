@@ -4411,7 +4411,7 @@ document.addEventListener('click',function(e){if(starting)return;var t=e.target,
   var b=up(t);if(!b)return;
   /* 2. listening mode on/off from the subject home */
   if(inside(b,s+'-home')){var l=b.getAttribute('data-listen');
-    if(l){APP.listen=s;if(s!=='mt'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
+    if(l){APP.listen=s;if(s!=='mt'&&s!=='ss'){e.stopPropagation();var mix=el(s+'-home').querySelector('[data-mode="mix"],[data-zm="mix"]');if(mix){starting=true;try{mix.click();}finally{starting=false;}}}return;}
     APP.listen='';return;}
   /* 3. no rushing: answer buttons wait a moment after a new question and after a wrong answer */
   if(inside(b,s+'-choices')){var c=el(s+'-choices');
