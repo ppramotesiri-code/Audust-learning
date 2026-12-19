@@ -223,7 +223,7 @@ p.pick{font-size:22px;font-weight:bold;text-align:center;margin:12px 0 10px}
 .tiles4 .subj .tx{display:block;text-shadow:0 2px 0 rgba(43,33,96,.45)}
 .tiles4 .subj small{display:none}
 .tiles4 .subj .ss{display:table;margin:6px auto 0;background:rgba(255,255,255,.92);color:#2b2160;border-radius:12px;padding:0 10px;font-size:15px;text-shadow:none}
-.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}.tiles4 .subj.kt{background:#e0569b}
+.tiles4 .subj.en{background:#4a8cff}.tiles4 .subj.hi{background:#ff9f1c}.tiles4 .subj.zh{background:#ff5d5d}.tiles4 .subj.mt{background:#1fb36b}.tiles4 .subj.so{background:#12a4b5}.tiles4 .subj.tl{background:#f0782d}.tiles4 .subj.vt{background:#4f9a2a}.tiles4 .subj.kt{background:#e0569b}
 button:active{-webkit-transform:translateY(4px);transform:translateY(4px);-webkit-box-shadow:0 1px 0 #2b2160;box-shadow:0 1px 0 #2b2160}
 h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #app-home .bank{background:#fff8d9;border-radius:26px}
@@ -275,6 +275,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj ie" data-subj="subj-ie"><span class="em">🌦️</span><span class="tx">Interactive English<small>Weather, Food, Clothing, I like / I don't like</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   <button class="subj tl" data-subj="subj-tl"><span class="em">📖</span><span class="tx">ภาษาไทย<small>คำนาม คำกริยา คำสรรพนาม ชนิดของประโยค</small></span></button>
+  <button class="subj vt" data-subj="subj-vt"><span class="em">🌱</span><span class="tx">วิทยาศาสตร์<small>แสง การมองเห็น พืช ส่วนของดอก</small></span></button>
   </div>
   <h2 class="hd">🏆 กระปุกดาวของออกัส</h2>
   <div class="bank" id="bank"></div>
@@ -801,6 +802,57 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 </div>
 
 
+<div id="subj-vt" class="hidden">
+
+<div id="vt-home">
+  <div class="top"><button class="small" id="vt-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="vt-pupHome"></div>
+  <h1>วิทยาศาสตร์</h1>
+  <p>ออกัส มาทบทวนวิทยาศาสตร์กับน้องหมาโบโบ้กันนะ! กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
+  <button class="mode big" data-mode="mix">เล่นเลย!<small>สุ่มทุกเรื่อง ได้ข้อใหม่ทุกครั้ง</small></button>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <button class="mode" data-mode="light">1. แสงและการมองเห็น<small>แสงเดินทางเป็นเส้นตรง · มองเห็นได้อย่างไร · ถนอมสายตา</small></button>
+  <button class="mode" data-mode="plant">2. สิ่งที่พืชต้องการ<small>น้ำ แสงแดด อากาศ ธาตุอาหาร · ขาดแล้วเป็นอย่างไร</small></button>
+  <button class="mode" data-mode="flower">3. ส่วนของดอก<small>กลีบดอก กลีบเลี้ยง เกสรเพศผู้ เกสรเพศเมีย</small></button>
+  <button class="mode" data-mode="pollen">4. การถ่ายละอองเรณู<small>ผึ้ง ผีเสื้อ ลม · ปฏิสนธิ · เมล็ด และผล</small></button>
+  <button class="mode" data-mode="cycle">5. วัฏจักรของพืชดอก<small>เมล็ด ➜ ต้นอ่อน ➜ ต้นมีดอก ➜ ผล</small></button>
+  <div class="row"><button class="small" data-mode="sum">สรุปบทเรียน</button></div>
+  <p class="note">สำหรับคุณพ่อคุณแม่: ทำจากใบงาน "ทบทวนวิทย์ คาบปกติ" วิทยาศาสตร์และเทคโนโลยี ป.2 ภาคเรียนที่ 2/2569 (5 หน้า) ข้อถูก/ผิดและข้อเขียนตอบ เปลี่ยนเป็นเลือกตอบ 2 ตัวเลือก (ก หรือ ข) โจทย์สุ่มใหม่ทุกรอบ รอบละ 20 ข้อ (ถ่ายละอองเรณู 15 ข้อ, วัฏจักร 10 ข้อ) กด "ฟังเสียง" ให้อ่านโจทย์ ข้อที่ตอบผิดจะวนกลับมาถามอีกครั้งท้ายรอบ</p>
+</div>
+
+<div id="vt-game" class="hidden">
+  <div class="top"><button class="small" id="vt-home1">หน้าแรก</button><span class="score" id="vt-score">0 ดาว</span></div>
+  <div class="bar"><i id="vt-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="vt-ask"></div>
+    <div class="word th" id="vt-word"></div>
+    <button class="small" id="vt-say">ฟังเสียง</button>
+  </div>
+  <div id="vt-choices"></div>
+  <div class="fb hidden" id="vt-fb"><div class="pupbox" id="vt-pupGame"></div><div class="msg" id="vt-msg"></div></div>
+  <button class="next hidden" id="vt-next">ข้อต่อไป</button>
+</div>
+
+<div id="vt-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="vt-pupEnd"></div>
+    <h1 id="vt-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="vt-stars"></div>
+    <p id="vt-endText"></p>
+  </div>
+  <button class="next" id="vt-again">เล่นอีกรอบ</button>
+  <button id="vt-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="vt-sum" class="hidden">
+  <div class="top"><button class="small" id="vt-home3">หน้าแรก</button></div>
+  <h1>สรุปบทเรียน</h1>
+  <p>แตะที่กล่องไหนก็ได้ เพื่อฟังเสียงอ่าน</p>
+  <div id="vt-sumBody"></div>
+</div>
+
+</div>
+
 <div id="subj-hi" class="hidden">
 
 <div id="hi-home">
@@ -871,13 +923,14 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-soon'],BG={'subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-soon'],BG={'subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
     if(id==='subj-hi'&&APP.hiHome)APP.hiHome();
     if(id==='subj-so'&&APP.soHome)APP.soHome();
     if(id==='subj-tl'&&APP.tlHome)APP.tlHome();
+    if(id==='subj-vt'&&APP.vtHome)APP.vtHome();
     if(id==='subj-zh'&&APP.zhHome)APP.zhHome();
     if(id==='subj-mt'&&APP.mtHome)APP.mtHome();
     if(id==='subj-kt'&&APP.ktHome)APP.ktHome();
@@ -4525,11 +4578,336 @@ APP._tlTopics=TOPICS;
 </script>
 <script>
 (function(){
+/* ===== วิทยาศาสตร์ (ภาษาไทย) ป.2 ภาคเรียน 2/2569: แสง การมองเห็น ถนอมสายตา, สิ่งที่พืชต้องการ, ส่วนของดอก, ถ่ายละอองเรณู, วัฏจักรพืชดอก ===== */
+/* ที่มา: ใบงาน "ทบทวนวิทย์ คาบปกติ" 5 หน้า (ทบทวนกลางภาค 2) ข้อถูก/ผิด เปลี่ยนเป็นเลือก ก หรือ ข, ข้อเขียนตอบทำเป็นตัวเลือก */
+
+/* ---------- 1. แสงและการมองเห็น ---------- */
+/* เติมคำ: [ประโยคมี ___, คำตอบ, ตัวลวง, คำใบ้ (ไม่บอกคำตอบ)] */
+var LF=[
+ ['แสงเดินทางออกจากแหล่งกำเนิดแสง ไป ___','ทุกทิศทาง','ทางเดียว','นึกถึงหลอดไฟกลางห้อง ห้องสว่างทุกมุมไหม'],
+ ['แสงจากแหล่งกำเนิดแสง เดินทางเป็นแนว ___','เส้นตรง','เส้นโค้ง','ลองนึกถึงแสงไฟฉายที่พุ่งออกไป'],
+ ['แสงจากดวงอาทิตย์ เดินทางมายังโลกเป็นแนว ___','เส้นตรง','ซิกแซก','แสงทุกแบบเดินทางเหมือนกัน'],
+ ['แสง ___ เลี้ยวโค้งอ้อมสิ่งของที่ขวางอยู่ได้เอง','ไม่สามารถ','สามารถ','ถ้าเอามือบังไฟฉาย แสงอ้อมมือไปได้ไหม'],
+ ['แสงจากหลอดไฟ ส่องสว่างออกไป ___','โดยรอบ','ด้านเดียว','หลอดไฟกลางห้องทำให้ห้องสว่างแค่ไหน'],
+ ['เมื่อเปิดไฟฉาย แสงเดินทางออกจากไฟฉายไป ___','ข้างหน้า','ข้างหลัง','แสงออกมาทางหัวไฟฉายนะ'],
+ ['แสงจากเทียนไข เดินทางออกมาจาก ___','เปลวเทียน','ฐานเทียน','ส่วนไหนของเทียนที่สว่าง'],
+ ['แสงผ่าน ___ ไม่ได้','กำแพง','กระจกใส','แสงผ่านสิ่งของได้ไม่ทุกชนิด อันไหนทึบ'],
+ ['เรามองเห็นสิ่งของ เพราะแสงไปกระทบสิ่งของ แล้ว ___ เข้าตาเรา','สะท้อน','หายไป','แสงเด้งกลับมาเข้าตาเรา'],
+ ['ห้องมืดสนิท นีโม่เปิดไฟฉายส่องของเล่น นีโม่จะ ___ ของเล่น','มองเห็น','มองไม่เห็น','มีแสงส่องไปที่ของเล่นแล้วนะ'],
+ ['กลางคืน คุณพ่อเห็นต้นไม้ข้างทาง เพราะแสงจาก ___ ส่องไปที่ต้นไม้','ไฟหน้ารถ','ต้นไม้','ต้นไม้ไม่มีแสงในตัวเองนะ'],
+ ['อ่านหนังสือในที่ที่แสงจ้ามากเกินไป จะทำให้ ___','ปวดตา ตาพร่ามัว','สายตาดีขึ้น','แสงจ้าเกินไปไม่ดีกับตานะ']
+];
+/* สถานการณ์ในใบงาน (จับคู่) → เหตุผล */
+var LR=['แสงจากสิ่งที่มีแสงในตัวเอง เข้าตาเราตรง ๆ','แสงจ้าเกินไป ทำให้ตาเสียได้','แสงกระทบสิ่งของ แล้วสะท้อนเข้าตาเรา','แสงเดินทางเป็นเส้นตรง เลี้ยวตามท่อโค้งไม่ได้'];
+var LM=[
+ ['น้องดวินมองเห็นกระดาษสีขาวบนโต๊ะ ในห้องที่เปิดไฟอยู่',2,'กระดาษมีแสงในตัวเองไหมนะ'],
+ ['อชันม้วนกระดาษเป็นท่อโค้ง ๆ เพื่อมองหิ่งห้อย แต่มองไม่เห็น',3,'ท่อโค้ง แต่แสงเดินทางแบบไหน'],
+ ['คุณแม่เตือนอิชิว่า อย่ามองแสงจากการเชื่อมเหล็กด้วยตาเปล่า',1,'แสงเชื่อมเหล็กสว่างจ้ามาก'],
+ ['ฮาโอนั่งดูหิ่งห้อยส่องแสง ในสวนตอนกลางคืน',0,'หิ่งห้อยมีแสงในตัวเองนะ']
+];
+/* แหล่งกำเนิดแสง (มีแสงในตัวเอง) จากใบงาน และสิ่งที่ไม่มีแสงในตัวเอง */
+var LSRC=['ดวงอาทิตย์','หลอดไฟ','ไฟฉาย','เทียนไขที่จุดไฟ','หิ่งห้อย','ไฟหน้ารถ'];
+var LNOT=['กระดาษสีขาว','ต้นไม้','ของเล่น','โต๊ะ','ผนัง','หนังสือ'];
+/* ถนอมสายตา: [ทำถูก, ทำไม่ถูก] */
+var LEYE=[
+ ['อ่านหนังสือในที่ที่แสงสว่างพอดี','อ่านหนังสือในที่ที่แสงจ้ามาก ๆ'],
+ ['ไม่มองแสงเชื่อมเหล็กด้วยตาเปล่า','จ้องมองแสงเชื่อมเหล็ก'],
+ ['ไม่จ้องมองดวงอาทิตย์ตรง ๆ','จ้องมองดวงอาทิตย์นาน ๆ']
+];
+
+/* ---------- 2. สิ่งที่พืชต้องการ ---------- */
+var PNEED=['น้ำ','แสงแดด','อากาศ','ธาตุอาหารในดิน'];
+var PNOT=['ขนมหวาน','น้ำอัดลม','ของเล่น','โทรทัศน์'];
+/* [คำถาม, คำตอบ, ตัวลวง, คำใบ้] จากตอนที่ 2 (เขียนตอบ) และตอนที่ 4 (วงกลม) */
+var PQ=[
+ ['ทำไมพืชต้องได้รับน้ำอย่างเพียงพอ','เพื่อให้เจริญเติบโต ไม่เหี่ยวเฉา','เพื่อให้ใบเปลี่ยนเป็นสีเหลือง','ถ้าลืมรดน้ำ ต้นไม้จะเป็นอย่างไร'],
+ ['แสงแดดสำคัญกับพืชอย่างไร','ช่วยให้พืชสร้างอาหารและเติบโต','ไม่มีประโยชน์กับพืชเลย','พืชใช้แสงแดดทำอาหารกินเอง'],
+ ['พืชต้องการอากาศ เพื่อใช้ทำอะไร','หายใจ','มองเห็น','คนก็ต้องใช้อากาศทำสิ่งนี้เหมือนกัน'],
+ ['ธาตุอาหารในดิน มีประโยชน์กับพืชอย่างไร','ช่วยให้พืชเติบโตแข็งแรง','ทำให้ดินมีสีสวย','เหมือนอาหารที่ช่วยให้ออกัสโตขึ้น'],
+ ['ถ้าวางต้นไม้ไว้ในห้องที่ไม่มีแสง นาน ๆ จะเป็นอย่างไร','ใบเหลือง ต้นอ่อนแอ','ใบเขียวสด โตเร็วขึ้น','พืชขาดแสงแดดแล้วจะสบายดีไหม'],
+ ['ถ้ารดน้ำต้นไม้มากเกินไป จะเป็นอย่างไร','รากเน่า ต้นไม้ตายได้','ต้นไม้โตเร็วขึ้นเสมอ','น้ำต้องพอดี ไม่น้อย ไม่มากไป'],
+ ['ทำไมไม่ควรปลูกต้นไม้ในดินแห้งแล้ง ที่ขาดธาตุอาหาร','ต้นไม้จะไม่โต ต้นเล็กแคระแกร็น','ต้นไม้จะออกดอกเยอะขึ้น','ดินแบบนี้ไม่มีน้ำและอาหารให้พืช'],
+ ['เห็นต้นไม้ใบเหลือง เหี่ยวเฉา โตช้า ออกัสควรทำอย่างไร','รดน้ำพอดี ให้โดนแดด ใส่ปุ๋ย','ย้ายไปไว้ในตู้มืด ๆ','ต้นไม้ต้องการน้ำ แสง และอาหาร'],
+ ['อยากให้ต้นไม้โตแข็งแรง ควรดูแลอย่างไร','ให้น้ำ แสงแดด อากาศ และดินดี','ไม่รดน้ำ ไม่ให้โดนแดด','นึกถึงสิ่งที่พืชต้องการ'],
+ ['ต้นไม้ที่ไม่ได้รดน้ำหลายวัน จะเป็นอย่างไร','เหี่ยวเฉา','ใบสีเขียวสดใส','ขาดน้ำแล้วใบจะตกลงมา'],
+ ['เอาต้นไม้ไปไว้ในกล่องทึบ ไม่โดนแสง ใบจะเปลี่ยนเป็นสีอะไร','สีเหลืองซีด','สีเขียวสดใส','ขาดแสงแล้วใบจะไม่สดนะ'],
+ ['เอาพืชใส่ภาชนะที่ปิดสนิท ไม่มีอากาศ นาน ๆ พืชจะเป็นอย่างไร','เน่าตาย','โตเร็วขึ้น','พืชต้องหายใจเหมือนเรานะ'],
+ ['พืชที่ปลูกในดินที่ขาดธาตุอาหาร จะเป็นอย่างไร','แคระแกร็น ต้นเล็ก ไม่โต','ต้นสูงใหญ่ ใบเขียวสด','ไม่มีอาหาร ต้นจะโตได้ไหม']
+];
+
+/* ---------- 3. ส่วนของดอก ---------- */
+var FPARTS=['กลีบดอก','กลีบเลี้ยง','ก้านดอก','เกสรเพศผู้','อับเรณู','เกสรเพศเมีย','ยอดเกสรเพศเมีย','รังไข่'];
+/* คู่ที่ไม่ควรให้เป็นตัวลวงของกันและกัน (ส่วนย่อยกับส่วนใหญ่) */
+var FNEAR={'เกสรเพศผู้':['อับเรณู'],'อับเรณู':['เกสรเพศผู้'],'เกสรเพศเมีย':['ยอดเกสรเพศเมีย','รังไข่'],'ยอดเกสรเพศเมีย':['เกสรเพศเมีย'],'รังไข่':['เกสรเพศเมีย']};
+/* [หน้าที่/ลักษณะ จากใบงาน, ส่วนของดอก] */
+var FDEF=[
+ ['ส่วนของดอกที่มีสีสวยงาม ช่วยดึงดูดแมลง','กลีบดอก'],
+ ['ถ้าดอกไม้ไม่มีส่วนที่มีสีสวย แมลงจะมาหาน้อยลง ส่วนนั้นคือ','กลีบดอก'],
+ ['ส่วนที่ห่อหุ้มและป้องกันดอก ตอนยังเป็นดอกตูม','กลีบเลี้ยง'],
+ ['ส่วนสีเขียวชั้นนอกสุด ช่วยบังแดด ลม และแมลง ตอนดอกยังไม่บาน','กลีบเลี้ยง'],
+ ['ส่วนที่รองรับ และยึดดอกไว้กับลำต้น','ก้านดอก'],
+ ['ส่วนที่ทำหน้าที่สร้างละอองเรณู','เกสรเพศผู้'],
+ ['ส่วนที่สร้างเซลล์สืบพันธุ์เพศผู้','เกสรเพศผู้'],
+ ['ส่วนของเกสรเพศผู้ ที่สร้างละอองเรณู','อับเรณู'],
+ ['ส่วนที่อยู่ตรงกลางในสุดของดอก สร้างเซลล์สืบพันธุ์เพศเมีย','เกสรเพศเมีย'],
+ ['ส่วนบนสุดของเกสรเพศเมีย ที่รับละอองเรณู','ยอดเกสรเพศเมีย'],
+ ['ส่วนของเกสรเพศเมีย ที่ข้างในมีออวุล','รังไข่']
+];
+var FHINT={'กลีบดอก':'ส่วนที่เราเห็นสีสวย ๆ ชัดที่สุด','กลีบเลี้ยง':'ส่วนสีเขียวเล็ก ๆ ใต้กลีบดอก','ก้านดอก':'ส่วนที่ต่อดอกกับต้น','เกสรเพศผู้':'เป็นก้านเล็ก ๆ มีอับเรณูอยู่ปลาย','อับเรณู':'อยู่ปลายเกสรเพศผู้ มีผงละเอียดสีเหลือง','เกสรเพศเมีย':'อยู่ตรงกลางดอก','ยอดเกสรเพศเมีย':'อยู่ข้างบนสุดตรงกลางดอก','รังไข่':'อยู่ข้างล่าง โคนตรงกลางดอก'};
+/* หน้าที่แบบสั้น สำหรับถามกลับ "X มีหน้าที่อะไร" */
+var FJOB={'กลีบดอก':'มีสีสวย ดึงดูดแมลง','กลีบเลี้ยง':'ห่อหุ้มดอกตูม','ก้านดอก':'ยึดดอกไว้กับลำต้น','อับเรณู':'สร้างละอองเรณู','ยอดเกสรเพศเมีย':'รับละอองเรณู','รังไข่':'มีออวุลอยู่ข้างใน'};
+
+/* ---------- 4. การถ่ายละอองเรณู และการปฏิสนธิ ---------- */
+var RF=[
+ ['การถ่ายละอองเรณู คือ ละอองเรณูเคลื่อนจากอับเรณู ไปยัง ___','ยอดเกสรเพศเมีย','ก้านดอก','ไปยังส่วนที่รับละอองเรณู'],
+ ['ละอองเรณู ถูกสร้างขึ้นที่ ___','อับเรณู','รังไข่','อยู่ปลายเกสรเพศผู้'],
+ ['สัตว์ที่ช่วยถ่ายละอองเรณูได้ คือ ___','ผึ้ง ผีเสื้อ','ปลาทอง','สัตว์ที่บินไปเกาะดอกไม้'],
+ ['นอกจากแมลงแล้ว ___ ก็ช่วยพาละอองเรณูไปดอกอื่นได้','ลม','ก้อนหิน','สิ่งที่พัดผ่านดอกไม้ได้'],
+ ['การถ่ายละอองเรณูเกิดขึ้นได้ ___','ทั้งกลางวันและกลางคืน','เฉพาะกลางคืน','ผึ้งบินหาดอกไม้ตอนไหน'],
+ ['ดอกไม้ ___ ต้องให้แมลงช่วยถ่ายละอองเรณูเท่านั้น','ไม่ใช่ทุกชนิด','ทุกชนิด','ลมก็ช่วยได้นะ'],
+ ['หลังการถ่ายละอองเรณู อาจเกิด ___ ขึ้นได้','การปฏิสนธิ','ดอกตูม','ขั้นต่อไปของการสืบพันธุ์'],
+ ['การปฏิสนธิ เกี่ยวกับ ___ ของพืชดอก','การสืบพันธุ์','การหายใจ','การทำให้เกิดต้นใหม่'],
+ ['หลังการปฏิสนธิ ออวุลจะเจริญเป็น ___','เมล็ด','ใบ','สิ่งที่เอาไปปลูกได้'],
+ ['หลังการปฏิสนธิ รังไข่จะเจริญเป็น ___','ผล','ราก','สิ่งที่เรากินได้ เช่น มะม่วง'],
+ ['ถ้าไม่มีการถ่ายละอองเรณู พืชดอกอาจ ___','ไม่มีเมล็ด','มีผลมากขึ้น','ไม่มีถ่ายละอองเรณู ก็ไม่มีปฏิสนธิ'],
+ ['เมล็ดจะงอกเป็นต้นใหม่ได้ เมื่อ ___','อยู่ในที่ที่เหมาะสม มีน้ำ มีอากาศ','ถูกเก็บไว้ในที่แห้ง ๆ ตลอดไป','เมล็ดต้องการอะไรถึงจะงอก'],
+ ['การถ่ายละอองเรณู กับ การปฏิสนธิ เป็น ___','คนละขั้นตอนกัน','ขั้นตอนเดียวกัน','ถ่ายละอองเรณูเกิดก่อน แล้วอีกอย่างเกิดตามมา']
+];
+
+/* ---------- 5. วัฏจักรของพืชดอก (ตอนที่ 5) ---------- */
+var CYC=['เมล็ด','ต้นอ่อน','ต้นโตจนมีดอก','ผล']; /* ใบงาน: ต้นโตเต็มวัยจนมีดอก */
+var CYI=['🌰','🌱','🌷','🍎'];
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+
+function $(id){return document.getElementById('vt-'+id);}
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(n){return Math.floor(Math.random()*n);}
+
+/* ---- Thai voice ---- */
+var TV=null;
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i,b=null;for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang)){if(!b||/premium|enhanced|kanya|narisa/i.test(vs[i].name))b=vs[i];}}return b;}catch(e){return null;}}
+try{TV=pickTh();if(window.speechSynthesis&&window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',function(){TV=pickTh();});}catch(e){}
+function clean(t){return String(t).replace(/<[^>]+>/g,' ').replace(/_{2,}/g,' ว่างไว้ ').replace(/[^฀-๿0-9A-Za-z ,.]/g,' ').replace(/\s+/g,' ');}
+function speak(t){try{if(!TV)TV=pickTh();var u=new SpeechSynthesisUtterance(clean(t));u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- ทุกข้อ 2 ตัวเลือก: q = {key, ask, html, say, opts, ans, ok, okSay, hint} ---- */
+function ab(a,b){return Math.random()<0.5?[a,b]:[b,a];}
+function mk(key,ask,html,say,right,wrong,ok,okSay,hint){var o=ab(right,wrong);
+  return {key:key,ask:ask,html:html,say:say+' '+o[0]+' หรือ '+o[1],opts:o,ans:right,ok:ok,okSay:okSay,hint:hint};}
+function blank(s){return esc(s).replace('___','<span class="gap">?</span>');}
+function filled(s,w){return s.replace('___',w);}
+function fillQ(key,it){var full=filled(it[0],it[1]);
+  return mk(key,'เลือกคำเติมในช่อง ?',blank(it[0]),it[0].replace('___',' อะไร '),it[1],it[2],esc(full),full,it[3]);}
+
+/* ---- รูปดอกไม้ (วาดเอง ใช้กับคำถาม "ลูกศรชี้ส่วนไหน") ---- */
+var FARROW={'กลีบดอก':[22,58,40,80],'กลีบเลี้ยง':[18,168,68,150],'ก้านดอก':[182,200,108,196],'เกสรเพศผู้':[184,112,124,104],'อับเรณู':[184,50,136,64],'เกสรเพศเมีย':[22,118,90,112],'ยอดเกสรเพศเมีย':[150,18,108,52],'รังไข่':[182,150,118,138]};
+function flower(hl){
+  var R='#e11d48',W=function(p){return hl===p?' stroke="'+R+'" stroke-width="4"':' stroke="#6b5b3a" stroke-width="1.5"';};
+  var pist=hl==='เกสรเพศเมีย',stam=hl==='เกสรเพศผู้';
+  var s='<svg viewBox="0 0 200 222" width="210" height="233" style="display:block;margin:0 auto">';
+  s+='<rect x="95" y="150" width="10" height="70" rx="4" fill="#4caf50"'+W('ก้านดอก')+'/>';
+  s+='<path d="M100 150 Q70 160 56 138 Q80 136 100 146 Z" fill="#66bb6a"'+W('กลีบเลี้ยง')+'/>';
+  s+='<path d="M100 150 Q130 160 144 138 Q120 136 100 146 Z" fill="#66bb6a"'+W('กลีบเลี้ยง')+'/>';
+  s+='<path d="M92 142 Q30 140 20 70 Q70 80 96 128 Z" fill="#f9a8d4"'+W('กลีบดอก')+'/>';
+  s+='<path d="M108 142 Q170 140 180 70 Q130 80 104 128 Z" fill="#f9a8d4"'+W('กลีบดอก')+'/>';
+  var sw=stam?' stroke="'+R+'" stroke-width="4"':' stroke="#8d6e63" stroke-width="2.5"';
+  s+='<line x1="92" y1="138" x2="64" y2="70"'+sw+'/><line x1="108" y1="138" x2="136" y2="70"'+sw+'/>';
+  s+='<ellipse cx="62" cy="64" rx="9" ry="6" fill="#fbbf24"'+(stam?W('เกสรเพศผู้'):W('อับเรณู'))+'/>';
+  s+='<ellipse cx="138" cy="64" rx="9" ry="6" fill="#fbbf24"'+(stam?W('เกสรเพศผู้'):W('อับเรณู'))+'/>';
+  var pw=pist?' stroke="'+R+'" stroke-width="4"':'';
+  s+='<rect x="96" y="58" width="8" height="70" fill="#aed581"'+(pist?pw:' stroke="#6b5b3a" stroke-width="1.5"')+'/>';
+  s+='<ellipse cx="100" cy="54" rx="11" ry="6" fill="#cddc39"'+(pist?pw:W('ยอดเกสรเพศเมีย'))+'/>';
+  s+='<ellipse cx="100" cy="136" rx="16" ry="12" fill="#c5e1a5"'+(pist?pw:W('รังไข่'))+'/>';
+  s+='<circle cx="94" cy="136" r="3" fill="#fff"/><circle cx="102" cy="134" r="3" fill="#fff"/><circle cx="106" cy="140" r="3" fill="#fff"/>';
+  if(hl&&FARROW[hl]){var a=FARROW[hl],dx=a[2]-a[0],dy=a[3]-a[1],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L;
+    var hx=a[2]-ux*10,hy=a[3]-uy*10;
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+hx+'" y2="'+hy+'" stroke="'+R+'" stroke-width="4"/>';
+    s+='<polygon points="'+a[2]+','+a[3]+' '+(hx-uy*7)+','+(hy+ux*7)+' '+(hx+uy*7)+','+(hy-ux*7)+'" fill="'+R+'"/>';}
+  return s+'</svg>';}
+function flowerLabeled(){
+  /* [ชื่อ, x ป้าย, y ป้าย, x จุด, y จุด, ชิดซ้าย/ขวา] */
+  var L=[['ยอดเกสรเพศเมีย',200,22,108,52,'start'],['อับเรณู',-20,40,54,62,'end'],['กลีบดอก',-20,98,34,86,'end'],['เกสรเพศผู้',-20,128,74,96,'end'],['เกสรเพศเมีย',200,94,104,96,'start'],['รังไข่',200,140,116,138,'start'],['กลีบเลี้ยง',-20,166,64,146,'end'],['ก้านดอก',200,196,105,196,'start']];
+  var s=flower('').replace('viewBox="0 0 200 222"','viewBox="-112 0 424 222"').replace('width="210" height="233"','width="100%" height="230"').replace('</svg>','');
+  for(var i=0;i<L.length;i++){var l=L[i],ex=l[5]==='end'?l[1]+4:l[1]-4;
+    s+='<line x1="'+ex+'" y1="'+(l[2]-5)+'" x2="'+l[3]+'" y2="'+l[4]+'" stroke="#2b2160" stroke-width="1.2"/><circle cx="'+l[3]+'" cy="'+l[4]+'" r="2.5" fill="#2b2160"/>';
+    s+='<text x="'+l[1]+'" y="'+l[2]+'" font-size="18" text-anchor="'+l[5]+'" fill="#2b2160" font-weight="bold">'+l[0]+'</text>';}
+  return s+'</svg>';}
+
+/* ---------- 1. แสง ---------- */
+var HL='แสงเดินทางเป็นเส้นตรง ออกไปทุกทิศทาง เรามองเห็นของได้เพราะแสงกระทบของแล้วสะท้อนเข้าตา';
+function gLFill(){var i=ri(LF.length);return fillQ('LF'+i,LF[i]);}
+function gLMatch(){var i=ri(LM.length),m=LM[i],w=ri(3);if(w>=m[1])w++;var r=LR[m[1]];
+  return mk('LM'+i+'-'+w,'เพราะอะไร?',esc(m[0]),m[0]+' เพราะอะไร',r,LR[w],esc(r),r,m[2]);}
+function gLSrc(){var i=ri(LSRC.length),j=ri(LNOT.length);
+  return mk('LS'+i+'-'+j,'ข้อไหนมีแสงในตัวเอง?','ข้อไหนเป็น <b>แหล่งกำเนิดแสง</b>','ข้อไหนมีแสงในตัวเอง',LSRC[i],LNOT[j],esc(LSRC[i])+' มีแสงในตัวเอง เป็นแหล่งกำเนิดแสง',LSRC[i]+' เป็นแหล่งกำเนิดแสง','อันไหนส่องแสงออกมาเองได้ ตอนอยู่ในที่มืด');}
+function gLNot(){var i=ri(LSRC.length),j=ri(LNOT.length);
+  return mk('LN'+i+'-'+j,'ข้อไหนไม่มีแสงในตัวเอง?','ข้อไหน <b>ไม่ใช่</b> แหล่งกำเนิดแสง','ข้อไหนไม่มีแสงในตัวเอง',LNOT[j],LSRC[i],esc(LNOT[j])+' ไม่มีแสงในตัวเอง เราเห็นได้เพราะแสงสะท้อน',LNOT[j]+' ไม่มีแสงในตัวเอง','ถ้าปิดไฟมืดสนิท อันไหนมองไม่เห็น');}
+function gLEye(){var i=ri(LEYE.length),e=LEYE[i];
+  return mk('LE'+i,'ข้อไหนถนอมสายตา?','ข้อไหน <b>ดีต่อดวงตา</b>','ข้อไหนถนอมสายตา',e[0],e[1],esc(e[0]),e[0],'แสงจ้าเกินไปหรือมืดเกินไป ไม่ดีกับตานะ');}
+
+/* ---------- 2. สิ่งที่พืชต้องการ ---------- */
+var HP='พืชต้องการ น้ำ แสงแดด อากาศ และธาตุอาหารในดิน เพื่อการเจริญเติบโต';
+function gPNeed(){var i=ri(PNEED.length),j=ri(PNOT.length);
+  return mk('PN'+i+'-'+j,'พืชต้องการอะไร?','ข้อไหนที่ <b>พืชต้องการ</b> เพื่อเจริญเติบโต','พืชต้องการอะไร เพื่อเจริญเติบโต',PNEED[i],PNOT[j],'พืชต้องการ<b>'+esc(PNEED[i])+'</b>','พืชต้องการ'+PNEED[i],'นึกถึงสิ่งที่ต้นไม้ในสวนได้รับทุกวัน จากฟ้าและดิน');}
+function gPQ(){var i=ri(PQ.length),q=PQ[i];
+  return mk('PQ'+i,'เลือกคำตอบที่ถูก',esc(q[0]),q[0],q[1],q[2],esc(q[1]),q[1],q[3]);}
+
+/* ---------- 3. ส่วนของดอก ---------- */
+function wrongPart(p,pool){var c=[],i;pool=pool||FPARTS;for(i=0;i<pool.length;i++)if(pool[i]!==p&&!has(FNEAR[p]||[],pool[i]))c.push(pool[i]);return rnd(c);}
+function gFDef(){var i=ri(FDEF.length),d=FDEF[i],w=wrongPart(d[1]);
+  return mk('FD'+i+'-'+w,'ส่วนไหนของดอก?',esc(d[0]),d[0],d[1],w,'<b>'+esc(d[1])+'</b>',d[1],FHINT[d[1]]);}
+function gFPic(){var p=rnd(FPARTS),w=wrongPart(p);
+  return mk('FP'+p+'-'+w,'ลูกศรสีแดงชี้ส่วนไหน?',flower(p)+'<div class="cap">ส่วนที่มีขอบสีแดง</div>','ลูกศรสีแดงชี้ส่วนไหนของดอก',p,w,'ลูกศรชี้ <b>'+esc(p)+'</b>',p,FHINT[p]);}
+function gFJob(){var ks=[],k;for(k in FJOB)ks.push(k);var p=rnd(ks),w=rnd(ks);while(w===p)w=rnd(ks);
+  return mk('FJ'+p+'-'+w,p+' มีหน้าที่อะไร?','<b>'+esc(p)+'</b> มีหน้าที่อะไร',p+' มีหน้าที่อะไร',FJOB[p],FJOB[w],esc(p)+' '+esc(FJOB[p]),p+' '+FJOB[p],FHINT[p]);}
+
+/* ---------- 4. ถ่ายละอองเรณู ---------- */
+var HR='ละอองเรณูจากอับเรณู ไปตกที่ยอดเกสรเพศเมีย เรียกว่า การถ่ายละอองเรณู แล้วจึงเกิดการปฏิสนธิ ออวุลกลายเป็นเมล็ด รังไข่กลายเป็นผล';
+function gRFill(){var i=ri(RF.length);return fillQ('RF'+i,RF[i]);}
+function gRFirst(){var f=Math.random()<0.5,a='การถ่ายละอองเรณู',b='การปฏิสนธิ';
+  return mk('RO'+(f?1:2),'อะไรเกิด'+(f?'ก่อน':'ทีหลัง')+'?','ข้อไหนเกิด<b>'+(f?'ก่อน':'ทีหลัง')+'</b>','ข้อไหนเกิด'+(f?'ก่อน':'ทีหลัง'),f?a:b,f?b:a,(f?'<b>'+a+'</b> เกิดก่อน แล้วจึงเกิด'+b:a+' เกิดก่อน แล้วจึงเกิด<b>'+b+'</b>'),a+' เกิดก่อน แล้วจึงเกิด'+b,'ละอองเรณูต้องไปถึงยอดเกสรเพศเมียก่อนนะ');}
+
+/* ---------- 5. วัฏจักรพืชดอก ---------- */
+var HC='เมล็ด งอกเป็นต้นอ่อน โตเต็มวัยจนมีดอก ดอกกลายเป็นผล ในผลมีเมล็ด แล้ววนใหม่';
+function cyc(miss){var h='<div class="cyc">',i;for(i=0;i<4;i++){h+='<span class="cb'+(i===miss?' qm':'')+'">'+(i===miss?'❓':'<i>'+CYI[i]+'</i>'+esc(CYC[i]))+'</span>';if(i<3)h+='<span class="ca">➜</span>';}return h+'<span class="ca">↩</span></div>';}
+function CL(i){return CYI[i]+' '+CYC[i];}
+function gCMiss(){var m=ri(4),w=ri(3);if(w>=m)w++;
+  return mk('CM'+m+'-'+w,'ช่อง ❓ คืออะไร?',cyc(m),'วัฏจักรของพืชดอก ช่องที่หายไปคืออะไร',CL(m),CL(w),'ช่องนั้นคือ <b>'+esc(CL(m))+'</b>',CYC[m],'ดูช่องก่อนหน้า แล้วคิดว่าโตเป็นอะไรต่อ');}
+function gCNext(){var a=ri(4),n=(a+1)%4,w;do{w=ri(4);}while(w===a||w===n);
+  return mk('CN'+a+'-'+w,'ขั้นต่อไปคืออะไร?','ต่อจาก <b>'+esc(CL(a))+'</b> คือ',CYC[a]+' แล้วจะเป็นอะไรต่อ',CL(n),CL(w),esc(CL(a))+' ➜ <b>'+esc(CL(n))+'</b>',CYC[a]+' แล้วเป็น'+CYC[n],a===3?'ในผลมีอะไรอยู่ข้างใน':'คิดถึงต้นไม้ที่ค่อย ๆ โตขึ้น');}
+function gCPrev(){var a=ri(4),p=(a+3)%4,w;do{w=ri(4);}while(w===a||w===p);
+  return mk('CP'+a+'-'+w,'ก่อนหน้านี้คืออะไร?','ก่อนจะเป็น <b>'+esc(CL(a))+'</b> คือ','ก่อนจะเป็น'+CYC[a]+' คืออะไร',CL(p),CL(w),'<b>'+esc(CL(p))+'</b> ➜ '+esc(CL(a)),CYC[p]+' แล้วเป็น'+CYC[a],'ย้อนกลับไปหนึ่งขั้น');}
+
+var TOPICS={
+ light:[gLFill,gLFill,gLFill,gLMatch,gLMatch,gLSrc,gLNot,gLEye],
+ plant:[gPNeed,gPQ,gPQ,gPQ],
+ flower:[gFDef,gFDef,gFPic,gFPic,gFJob],
+ pollen:[gRFill,gRFill,gRFill,gRFirst],
+ cycle:[gCMiss,gCMiss,gCNext,gCPrev]
+};
+TOPICS.mix=[].concat(TOPICS.light,TOPICS.plant,TOPICS.plant,TOPICS.flower,TOPICS.pollen,TOPICS.pollen,TOPICS.cycle);
+var RK='vtRecent1',RMEM=[];
+function loadR(){try{var r=window.localStorage.getItem(RK);return r?r.split('|'):RMEM;}catch(e){return RMEM;}}
+function saveR(l){RMEM=l.slice(-60);try{window.localStorage.setItem(RK,RMEM.join('|'));}catch(e){}}
+function build(m){var g=TOPICS[m],out=[],keys=[],says=[],n=0,q,lastType='',recent=loadR(),N=m==='cycle'?10:(m==='pollen'?15:20);
+  while(out.length<N&&n<3000){q=rnd(g)();n++;
+    var tp=q.key.slice(0,2);
+    if(has(keys,q.key)||has(says,q.say))continue;
+    if(tp===lastType&&n<2000)continue;
+    if(n<1500&&has(recent,q.key))continue;
+    keys.push(q.key);says.push(q.say);out.push(q);lastType=tp;}
+  saveR(recent.concat(keys));
+  return out;}
+
+/* ---- game engine (same as other Thai subjects) ---- */
+var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++){hide($(s[i]),s[i]!==id);}window.scrollTo(0,0);}
+function start(m){mode=m;var qs=build(m);queue=[];
+  for(var i=0;i<qs.length;i++)queue.push({q:qs[i],retry:false});
+  total=queue.length;idx=0;score=0;firstTry=0;retried=[];show('game');ask();}
+function ask(){
+  locked=false;cur=queue[idx].q;curRetry=queue[idx].retry;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';
+  $('score').innerHTML=score+' ดาว';
+  hide($('fb'),true);hide($('next'),true);
+  $('ask').innerHTML=esc(cur.ask);
+  $('word').innerHTML=cur.html;
+  $('word').className='word th sent';
+  var h='',i,lg=cur.opts[0].length>12||cur.opts[1].length>12;
+  for(i=0;i<2;i++)h+='<button class="choice th'+(lg?' long':'')+'" data-w="'+esc(cur.opts[i])+'"><b class="kk">'+(i?'ข.':'ก.')+'</b> '+esc(cur.opts[i])+'</button>';
+  $('choices').className=lg?'':'two';$('choices').innerHTML=h;
+}
+function good(btn){
+  locked=true;if(btn)btn.className+=' right';
+  if(!curRetry){score++;firstTry++;}
+  var pr=rnd(PRAISE);
+  $('pupGame').innerHTML=PUP('happy');
+  $('msg').innerHTML='<b>'+pr+'</b><br>'+cur.ok;
+  hide($('fb'),false);hide($('next'),false);
+  $('score').innerHTML=score+' ดาว';
+  speak(pr+' '+cur.okSay);
+}
+function bad(btn){
+  if(btn){btn.className+=' wrong';btn.disabled=true;}
+  var o=rnd(OOPS);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>คำใบ้: '+cur.hint;
+  hide($('fb'),false);
+  speak(o);
+  if(!has(retried,cur.key)){retried.push(cur.key);queue.push({q:cur,retry:true});}
+  curRetry=true;
+}
+function answer(btn){if(locked||btn.disabled)return;if(btn.getAttribute('data-w')===cur.ans)good(btn);else bad(btn);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){
+  var pct=firstTry/total,n=pct>=0.9?3:(pct>=0.6?2:1),s='',i;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';
+  $('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  $('endText').innerHTML='ตอบถูกตั้งแต่ครั้งแรก '+firstTry+' จาก '+total+' ข้อ'+(retried.length?'<br>มี '+retried.length+' ข้อที่ควรฝึกอีกนิด ลองเล่นอีกรอบนะ':'');
+  if(APP.addStars)$('endText').innerHTML+=APP.addStars(score,'vt');
+  $('pupEnd').innerHTML=PUP('happy');
+  show('end');speak(t+' ได้ '+n+' ดาว');
+}
+
+/* ---- summary page ---- */
+function card(say,body){return '<div class="rule pcard" data-say="'+esc(say)+'">'+body+'</div>';}
+function row(t){return '<div class="drow">'+t+'</div>';}
+function sumHTML(){
+  var h='',i,b,s,k;
+  h+='<h2 class="grp">1. แสงและการมองเห็น</h2>';
+  h+=card(HL+'. แหล่งกำเนิดแสง เช่น '+LSRC.join(' ')+'. ถนอมสายตา อย่าอ่านหนังสือในที่แสงจ้าหรือมืดเกินไป อย่ามองแสงเชื่อมเหล็กหรือดวงอาทิตย์ด้วยตาเปล่า',
+    row('➡️ แสงเดินทางเป็น<b>เส้นตรง</b> ออกไป<b>ทุกทิศทาง</b> เลี้ยวโค้งเองไม่ได้')+row('💡 <b>แหล่งกำเนิดแสง</b> = มีแสงในตัวเอง เช่น '+esc(LSRC.join(' ')))+row('👀 เรามองเห็นของได้ เพราะแสงกระทบของ แล้ว<b>สะท้อนเข้าตา</b>')+row('😎 ถนอมสายตา: อ่านหนังสือในที่แสงพอดี ไม่มองแสงเชื่อมเหล็กหรือดวงอาทิตย์ด้วยตาเปล่า'));
+  h+='<h2 class="grp">2. สิ่งที่พืชต้องการ</h2>';
+  h+=card(HP+'. ขาดน้ำ ใบเหี่ยวเฉา. ขาดแสง ใบเหลืองซีด. ขาดอากาศ เน่าตาย. ขาดธาตุอาหาร แคระแกร็น. น้ำมากเกินไป รากเน่า',
+    row('🌱 พืชต้องการ <b>น้ำ แสงแดด อากาศ ธาตุอาหารในดิน</b>')+row('💧 ขาดน้ำ → <b>เหี่ยวเฉา</b> · น้ำมากไป → รากเน่า')+row('☀️ ขาดแสง → <b>ใบเหลืองซีด</b>')+row('🌬️ ขาดอากาศ → <b>เน่าตาย</b>')+row('🪨 ขาดธาตุอาหาร → <b>แคระแกร็น</b> (ต้นเล็ก ไม่โต)'));
+  h+='<h2 class="grp">3. ส่วนของดอก</h2>';b=flowerLabeled();s='ส่วนของดอก. ';
+  for(i=0;i<FPARTS.length;i++){k=FPARTS[i];var d='';for(var j=0;j<FDEF.length;j++)if(FDEF[j][1]===k){d=FDEF[j][0];break;}b+=row('<b>'+k+'</b> = '+esc(d));s+=k+' คือ '+d+'. ';}
+  h+=card(s,b);
+  h+='<h2 class="grp">4. การถ่ายละอองเรณู</h2>';
+  h+=card(HR+'. ผึ้ง ผีเสื้อ และลม ช่วยถ่ายละอองเรณูได้',
+    row('🐝 ละอองเรณู จาก<b>อับเรณู</b> ไปตกที่<b>ยอดเกสรเพศเมีย</b> = การถ่ายละอองเรณู')+row('ผู้ช่วย: ผึ้ง ผีเสื้อ และ<b>ลม</b> (ไม่ใช่แมลงอย่างเดียว)')+row('1️⃣ ถ่ายละอองเรณู ➜ 2️⃣ ปฏิสนธิ (คนละขั้นตอน)')+row('หลังปฏิสนธิ: <b>ออวุล → เมล็ด</b> · <b>รังไข่ → ผล</b>'));
+  h+='<h2 class="grp">5. วัฏจักรของพืชดอก</h2>';
+  h+=card(HC,cyc(-1));
+  return h;
+}
+
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){try{window.speechSynthesis.cancel();}catch(e){}show('home');}
+$('pupHome').innerHTML=PUP('happy');
+$('sumBody').innerHTML=sumHTML();
+$('home').addEventListener('click',function(e){
+  var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='vt-home')t=t.parentNode;
+  if(!t||t.tagName!=='BUTTON')return;
+  var m=t.getAttribute('data-mode');
+  if(m==='sum')show('sum');else if(m&&TOPICS[m])start(m);
+},false);
+on('back',function(){try{window.speechSynthesis.cancel();}catch(e){}APP.go('app-home');});
+on('home1',goHome);on('home2',goHome);on('home3',goHome);
+on('again',function(){start(mode);});
+on('next',next);
+on('say',function(){if(cur)speak(cur.say);});
+on('sum',function(e){var t=e.target;while(t&&t.id!=='vt-sum'&&!/\bpcard\b/.test(t.className||''))t=t.parentNode;if(t&&t.id!=='vt-sum')speak(t.getAttribute('data-say'));});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='vt-choices')t=t.parentNode;
+  if(t&&t.tagName==='BUTTON')answer(t);});
+(function(){var st=document.createElement('style');st.innerHTML='#vt-choices .kk{color:#ff6f91;margin-right:4px}#subj-vt .gap{display:inline-block;min-width:54px;border-bottom:3px solid #ff6f91;color:#ff6f91;text-align:center}#subj-vt .cap{font-size:15px;color:#5a4f8f}#subj-vt .cyc{text-align:center;line-height:1.2;font-size:15px}#subj-vt .cb{display:inline-block;vertical-align:middle;width:21%;min-height:72px;background:#fffdf5;border:2px solid #c9c2ea;border-radius:12px;padding:4px 2px;margin:2px 0}#subj-vt .cb i{display:block;font-style:normal;font-size:26px}#subj-vt .cb.qm{font-size:34px;line-height:64px;background:#fff0f5;border-color:#ff6f91}#subj-vt .ca{display:inline-block;vertical-align:middle;width:4%;color:#7a6fb0;font-size:14px}#vt-sumBody svg{margin-bottom:6px}';document.head.appendChild(st);})();
+APP.vtHome=function(){show('home');};
+APP._vtCur=function(){return cur;};
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie'],NAMES={tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt'],NAMES={vt:'วิทยาศาสตร์',tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
 var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -4686,7 +5064,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
