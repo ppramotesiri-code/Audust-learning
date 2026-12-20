@@ -5538,12 +5538,14 @@ function today(){return ds(new Date());}
 function weekDays(off){var d=new Date(),g=d.getDay(),back=(g===0?6:g-1)+7*(off||0),mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-back),o=[],i;
   for(i=0;i<5;i++)o.push(ds(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)));return o;}
 function load(){var o=null;try{var r=window.localStorage.getItem(KEY);if(r)o=JSON.parse(r);}catch(e){}
-  o=o||MEM||{};if(!o.ex)o.ex=[];if(!o.wk)o.wk={};if(!o.wc)o.wc=[];if(!o.red)o.red=[];MEM=o;return o;}
+  o=o||MEM||{};if(!o.ex)o.ex=[];if(!o.wk)o.wk={};if(!o.wc)o.wc=[];if(!o.red)o.red=[];if(!o.fss){o.fss={};if(o.fs)o.fss._first=o.fs;}MEM=o;return o;}
 function save(o){MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-/* learning points: +1 once for the very first subject round with stars (o.fs), +1 for every STP stars earned (all devices, stars are NOT spent) */
+/* learning points: +1 the first time each subject earns stars (o.fss[subj]; '_first' = the old one-time bonus from before Dec 20), +1 for every STP stars earned (all devices, stars are NOT spent) */
 var STP=500;
 function allStars(){try{return APP._stars.sum(APP._stars.load()).t||0;}catch(e){return 0;}}
-function learnPts(o){return (o.fs?1:0)+Math.floor(allStars()/STP);}
+function nFirst(o){var n=0,k;for(k in o.fss)if(o.fss.hasOwnProperty(k))n++;return n;}
+function sName(k){var b=document.querySelector('#app-home .tiles4 [data-subj="subj-'+k+'"] .tx'),c=b?b.firstChild:null;return c&&c.nodeType===3?c.nodeValue:'วิชาใหม่';}
+function learnPts(o){return nFirst(o)+Math.floor(allStars()/STP);}
 function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*WK+learnPts(o);t-=o.red.length*GOAL;return t;}
 function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*WK+learnPts(o);}
 function getPin(){try{return window.localStorage.getItem(PKEY)||PMEM;}catch(e){return PMEM;}}
@@ -5551,7 +5553,7 @@ function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
 function stars(){try{return APP._stars.load();}catch(e){return {days:[]};}}
 /* นับดาวรายสัปดาห์ (เฉพาะเครื่องนี้) */
 var a0=APP.addStars;
-APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];var aS=allStars(),nn=Math.max(0,Math.round(n||0));if(nn>0&&Math.floor(aS/STP)>Math.floor((aS-nn)/STP))h+='<span class="earn">💎 ครบ '+(Math.floor(aS/STP)*STP)+' ดาว! ได้แต้ม Robux +1</span>';if(!o.fs&&(n||0)>0){o.fs=stamp();h+='<span class="earn">🎉 เริ่มเรียนวิชาแรกแล้ว! ได้แต้ม Robux +1</span>';}o.wk[w]=(o.wk[w]||0)+Math.max(0,Math.round(n||0));
+APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];var aS=allStars(),nn=Math.max(0,Math.round(n||0));if(nn>0&&Math.floor(aS/STP)>Math.floor((aS-nn)/STP))h+='<span class="earn">💎 ครบ '+(Math.floor(aS/STP)*STP)+' ดาว! ได้แต้ม Robux +1</span>';if(s&&(n||0)>0&&!o.fss[s]){o.fss[s]=stamp();h+='<span class="earn">🎉 เริ่มเรียน'+sName(s)+'ครั้งแรก! ได้แต้ม Robux +1</span>';}o.wk[w]=(o.wk[w]||0)+Math.max(0,Math.round(n||0));
   var ks=[],k;for(k in o.wk)if(o.wk.hasOwnProperty(k))ks.push(k);if(ks.length>12){ks.sort();delete o.wk[ks[0]];}save(o);}catch(e){}return h;};
 function weekState(off){var o=load(),w=weekDays(off),st=stars(),d=0,i;for(i=0;i<5;i++)if((st.days||[]).indexOf(w[i])>=0)d++;
   return {key:w[0],days:d,w:w,stars:o.wk[w[0]]||0,claimed:o.wc.indexOf(w[0])>=0};}
@@ -5574,7 +5576,7 @@ function pageHTML(){var o=load(),t=total(o),need=Math.max(0,GOAL-t),h='',i,j;
   /* learning points */
   var as=allStars(),nx=STP-(as%STP);
   h+='<div class="rbbox"><h3>📚 แต้มจากการเรียน <b style="float:right;color:#14713f">+'+learnPts(o)+'</b></h3>'+
-    (o.fs?'✅ เริ่มเรียนวิชาแรก +1 (ได้แล้ว '+o.fs+')':'🎯 เล่นวิชาแรกให้จบรอบ ได้ +1 แต้ม')+
+    '🎯 เล่นวิชาใหม่ให้จบรอบครั้งแรก ได้ +1 แต้ม ทุกวิชา'+(nFirst(o)?'<br>✅ ได้แล้ว '+nFirst(o)+' แต้ม':'')+
     '<br>⭐ ดาวทุก '+STP+' ดวง ได้ +1 แต้ม (ดาวไม่ถูกหัก ยังแลกเวลาเล่นเกมได้)'+
     '<div class="rbmeter"><i style="width:'+Math.round((STP-nx)/STP*100)+'%"></i></div><small>ดาวสะสม '+as+' ดวง · อีก '+nx+' ดวง ได้ +1 แต้ม</small></div>';
   /* missions */
@@ -5589,7 +5591,7 @@ function pageHTML(){var o=load(),t=total(o),need=Math.max(0,GOAL-t),h='',i,j;
     '<div class="rbrule"><b class="pt">+10</b>สอบได้ 17</div>'+
     '<div class="rbrule"><b class="pt">+10</b>ดีขึ้นจากเทอม 1 ทุก 3 คะแนน (สูงสุด +20)</div>'+
     '<div class="rbrule"><b class="pt">+25</b>ภารกิจพิเศษ: วิชาที่เคยได้ 10-11 ได้ 15 ขึ้นไป</div>'+
-    '<div class="rbrule"><b class="pt">+1</b>เริ่มเรียนวิชาแรก (ครั้งเดียว)</div>'+
+    '<div class="rbrule"><b class="pt">+1</b>เริ่มเรียนแต่ละวิชาครั้งแรก (วิชาละครั้ง)</div>'+
     '<div class="rbrule"><b class="pt">+1</b>ดาวทุก '+STP+' ดวง</div>'+
     '<div class="rbrule"><b class="pt">'+GOAL.toLocaleString()+'</b>แต้ม = '+RBX+' Robux</div></div>';
   /* goals per subject */
