@@ -392,6 +392,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="mode big" data-sm="mix">เล่นเลย!<small>สุ่มข้อจากเรื่องที่ 1 และ 2</small></button>
   <button class="mode lmode" data-listen="ss" data-sm="listen">🎧 Listening test<small>ไม่เห็นโจทย์ ต้องฟังเสียงแล้วเลือกคำตอบ เหมือนสอบฟังที่โรงเรียน (9 ข้อ)</small></button>
   <button class="mode lmode" data-listen="ss" data-sm="listen2">🎧 Listening test 2 (Revision)<small>ฟังนิทาน 2 เรื่อง แล้วตอบ (8 ข้อ) · Time ในนิทานคือชื่อเด็กผู้ชาย (ไทม์)</small></button>
+  <button class="mode lmode" data-listen="ss" data-sm="listen3">🎧 Listening practice (นิทานใหม่)<small>สุ่มนิทานใหม่ 3 เรื่อง สลับตัวเลือกทุกรอบ (9 ข้อ)</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-sm="nw">1. Needs and Wants<small>สิ่งที่จำเป็น และสิ่งที่อยากได้: food, water, clothing, shelter, medicine</small></button>
   <button class="mode" data-sm="ec">2. Economic System<small>Producer, Distributor, Consumer, goods, services, market</small></button>
@@ -3040,6 +3041,61 @@ var LR=[[1,'What are the things that Time needs to stay alive in this story?',['
     html:(first?'<span class="cue">📖 '+esc(st)+'</span>':'')+esc(q[1]),cls:'word sent',
     say:(first?'Listen to the story. '+st+' ':'')+'Number '+(i+1)+'. '+q[1],story:first?'':st,okSay:q[1]+' '+q[2][q[3]],
     ok:q[4]+'<br><small>นิทาน: '+th+'</small>',hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้ง หรือกด "ฟังนิทานอีกครั้ง" นะ'});}})();
+
+/* 3c. Listening practice: new stories written in the same style as the worksheets (parent asked Dec 20).
+   Each round = 3 random stories (avoid recent), choices shuffled and re-lettered A-D. */
+var LP=[
+ {s:'Nina is sick today. Her mother takes her to the doctor. The doctor gives Nina some medicine. Nina drinks water and eats warm soup. The next day, she feels better.',
+  th:'นีน่าไม่สบาย แม่พาไปหาหมอ หมอให้ยานีน่า นีน่าดื่มน้ำและกินซุปอุ่น ๆ วันต่อมาเธอรู้สึกดีขึ้น',
+  q:[['What does the doctor give Nina?',['Medicine','Toys','Candy','A book'],'หมอให้อะไรนีน่า → <b>Medicine</b> ยา'],
+     ['Who provides a service in this story?',['The doctor','Nina','The soup','The water'],'ใครให้บริการ → <b>The doctor</b> หมอ'],
+     ['Why does Nina take medicine?',['To feel better','To play games','To watch TV','To buy toys'],'ทำไมนีน่ากินยา → <b>เพื่อให้หายป่วย</b>']]},
+ {s:'A farmer grows apples on his farm. A truck driver takes the apples to the market. Lily and her dad go to the market. Lily\'s dad buys a bag of apples.',
+  th:'ชาวสวนปลูกแอปเปิลในฟาร์ม คนขับรถบรรทุกเอาแอปเปิลไปส่งที่ตลาด ลิลลี่กับพ่อไปตลาด พ่อของลิลลี่ซื้อแอปเปิลหนึ่งถุง',
+  q:[['Who is the producer in this story?',['The farmer','Lily','The truck driver','Lily\'s dad'],'ใครเป็นผู้ผลิต → <b>The farmer</b> ชาวสวน เกษตรกร (ปลูกแอปเปิล)'],
+     ['Who is the distributor in this story?',['The truck driver','The farmer','Lily','The apples'],'ใครเป็นผู้จัดจำหน่าย → <b>The truck driver</b> (ขนแอปเปิลไปตลาด)'],
+     ['Where does the truck driver take the apples?',['To the market','To the school','To the hospital','To the farm'],'คนขับรถเอาแอปเปิลไปที่ไหน → <b>To the market</b> ตลาด']]},
+ {s:'Sam has fifty baht. He is very hungry. At the shop, he sees a toy car and a healthy lunch. Sam buys the healthy lunch first. He saves the rest of his money for the toy car.',
+  th:'แซมมีเงินห้าสิบบาท เขาหิวมาก ที่ร้านเขาเห็นรถของเล่นกับอาหารกลางวันที่มีประโยชน์ แซมซื้ออาหารกลางวันก่อน แล้วเก็บเงินที่เหลือไว้ซื้อรถของเล่น',
+  q:[['How does Sam feel?',['Hungry','Sleepy','Angry','Bored'],'แซมรู้สึกอย่างไร → <b>Hungry</b> หิว'],
+     ['What does Sam buy first?',['A healthy lunch','A toy car','A video game','A television'],'แซมซื้ออะไรก่อน → <b>A healthy lunch</b> อาหารกลางวันที่มีประโยชน์ (need)'],
+     ['Is the toy car a need or a want?',['A want','A need','A shelter','A service'],'รถของเล่นเป็น <b>A want</b> สิ่งที่อยากได้']]},
+ {s:'It is raining heavily. Mia and her brother are at the park. They run home quickly. Their house keeps them dry and safe. Mom gives them dry clothes and hot milk.',
+  th:'ฝนตกหนัก มีอากับน้องชายอยู่ที่สวนสาธารณะ พวกเขาวิ่งกลับบ้านอย่างเร็ว บ้านทำให้พวกเขาไม่เปียกและปลอดภัย แม่ให้เสื้อผ้าแห้งและนมอุ่น ๆ',
+  q:[['What is the weather like?',['Raining heavily','Sunny','Snowing','Windy'],'อากาศเป็นอย่างไร → <b>Raining heavily</b> ฝนตกหนัก'],
+     ['What keeps Mia and her brother dry and safe?',['Their house','A toy','The park','A television'],'อะไรทำให้ไม่เปียกและปลอดภัย → <b>Their house</b> บ้าน (shelter)'],
+     ['What does Mom give them?',['Dry clothes and hot milk','Toys and candy','A video game','Medicine'],'แม่ให้อะไร → <b>Dry clothes and hot milk</b> เสื้อผ้าแห้งและนมอุ่น']]},
+ {s:'There is a fire in a building. A firefighter comes quickly and puts out the fire. A police officer helps people move to a safe place. Everyone is safe.',
+  th:'เกิดไฟไหม้ในตึก นักดับเพลิงมาอย่างรวดเร็วและดับไฟ ตำรวจช่วยพาผู้คนไปที่ปลอดภัย ทุกคนปลอดภัย',
+  q:[['Who puts out the fire?',['A firefighter','A doctor','A farmer','A waiter'],'ใครดับไฟ → <b>A firefighter</b> นักดับเพลิง'],
+     ['What does the police officer do?',['Helps people move to a safe place','Sells toys','Makes bread','Grows vegetables'],'ตำรวจทำอะไร → <b>ช่วยพาผู้คนไปที่ปลอดภัย</b>'],
+     ['Police officers and firefighters provide a ...',['Public safety service','Goods','Shelter','Medicine'],'ตำรวจและนักดับเพลิงให้ → <b>Public safety service</b> บริการความปลอดภัยสาธารณะ']]},
+ {s:'Mr. Lee is a baker. He makes bread and cakes every morning. A delivery man takes the cakes to a shop. Anna goes to the shop and buys a cake for her birthday.',
+  th:'คุณลีเป็นคนทำขนมปัง เขาทำขนมปังและเค้กทุกเช้า คนส่งของเอาเค้กไปส่งที่ร้าน แอนนาไปร้านแล้วซื้อเค้กวันเกิด',
+  q:[['Who is the producer in this story?',['Mr. Lee','Anna','The delivery man','The shop'],'ใครเป็นผู้ผลิต → <b>Mr. Lee</b> (ทำขนมปังและเค้ก)'],
+     ['Who is the distributor in this story?',['The delivery man','Mr. Lee','Anna','The cake'],'ใครเป็นผู้จัดจำหน่าย → <b>The delivery man</b> คนส่งของ'],
+     ['Who is the consumer in this story?',['Anna','Mr. Lee','The delivery man','The bread'],'ใครเป็นผู้บริโภค → <b>Anna</b> (ซื้อเค้ก)']]},
+ {s:'Ken eats lunch at a restaurant with his family. A waiter brings their food. Ken eats rice, chicken, and vegetables. He drinks a glass of water. Now he has a lot of energy to play.',
+  th:'เคนกินข้าวกลางวันที่ร้านอาหารกับครอบครัว พนักงานเสิร์ฟนำอาหารมาให้ เคนกินข้าว ไก่ และผัก ดื่มน้ำหนึ่งแก้ว ตอนนี้เขามีแรงเล่นเยอะเลย',
+  q:[['Who brings the food?',['The waiter','Ken','A farmer','Ken\'s mother'],'ใครนำอาหารมา → <b>The waiter</b> พนักงานเสิร์ฟ'],
+     ['What does the waiter provide?',['A service','Goods','Medicine','Shelter'],'พนักงานเสิร์ฟให้อะไร → <b>A service</b> บริการ<br><small>พนักงานเสิร์ฟไม่ได้ขายของ แต่ช่วยยกอาหารมาให้ = บริการ</small>'],
+     ['Why does Ken eat healthy food?',['To get energy','To watch TV','To feel sleepy','To buy toys'],'ทำไมเคนกินอาหารที่มีประโยชน์ → <b>To get energy</b> เพื่อให้มีแรง']]}];
+var LPK='ssRecentLP1';
+function buildLP(){var r=[];try{r=JSON.parse(localStorage.getItem(LPK)||'[]');}catch(e){}
+  var ids=[],i,a=[],b=[];for(i=0;i<LP.length;i++)(has(r,i)?b:a).push(i);
+  ids=shuffle(a).concat(shuffle(b)).slice(0,3);
+  try{localStorage.setItem(LPK,JSON.stringify(r.concat(ids).slice(-4)));}catch(e){}
+  var out=[],n=0,L='ABCD';
+  for(i=0;i<ids.length;i++){var S=LP[ids[i]];
+    for(var j=0;j<S.q.length;j++){var q=S.q[j],ch=shuffle(q[1]),o=[],k,first=j===0;n++;
+      for(k=0;k<ch.length;k++)o.push({k:ch[k],h:L.charAt(k)+'. '+esc(ch[k])});
+      out.push({key:'lp'+ids[i]+'_'+j,fixed:true,opts:o,ans:q[1][0],long:true,
+        ask:'Listening practice · Story '+(i+1)+' · ข้อ '+n,
+        html:(first?'<span class="cue">📖 '+esc(S.s)+'</span>':'')+esc(q[0]),cls:'word sent',
+        say:(first?'Listen to the story. '+S.s+' ':'')+'Number '+n+'. '+q[0],story:first?'':S.s,okSay:q[0]+' '+q[1][0],
+        ok:q[2]+'<br><small>นิทาน: '+S.th+'</small>',
+        hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้ง หรือกด "ฟังนิทานอีกครั้ง" นะ'});}}
+  return out;}
 var RK='ssRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
 function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-40)));}catch(e){}}
@@ -3051,9 +3107,10 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
 function build(m){var qs;
   if(m==='listen')return LS.slice();
   if(m==='listen2')return LS2.slice();
+  if(m==='listen3')return buildLP();
   if(m==='nw')qs=pick(NW,20);else if(m==='ec')qs=pick(EC,20);else qs=pick(NW.concat(EC),20);
   var k=[];for(var i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
-APP._ss={build:build,NW:NW,EC:EC,LS:LS,LS2:LS2};
+APP._ss={build:build,NW:NW,EC:EC,LS:LS,LS2:LS2,LP:LP};
 
 /* ---- game engine ---- */
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,got=[];
