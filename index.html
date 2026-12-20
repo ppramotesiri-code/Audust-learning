@@ -545,7 +545,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <p>ออกัส มาทบทวน Interactive English กันนะ! อากาศ อาหาร เสื้อผ้า และ I like / I don't like เหมือนใบงานที่โรงเรียน กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
   <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากทุกเรื่อง</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
-  <button class="mode" data-cm="wx">1. Weather<small>อากาศ: เติมตัวอักษร และประโยค It is sunny.</small></button>
+  <button class="mode" data-cm="wx">1. Weather<small>อากาศ: สะกดคำ เติมตัวอักษร และประโยค It is sunny.</small></button>
   <button class="mode" data-cm="fd">2. Food<small>อาหาร: ดูรูปเลือกชื่อ, a หรือ an</small></button>
   <button class="mode" data-cm="cl">3. Clothing<small>เสื้อผ้า: What is this? และ Clothes หรือ Food</small></button>
   <button class="mode" data-cm="lk">4. I like / I don't like<small>ชอบ ไม่ชอบ: เรียงคำเป็นประโยค</small></button>
@@ -3455,6 +3455,11 @@ var W=[];
     say:t[0],word:t[0],mask:t[2],ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],
     hint:'ดูรูปแล้วนึกคำ กด "ฟังโจทย์" ฟังคำอีกทีนะ ตัวอักษรบางตัวไม่ได้ใช้',
     mk:function(){return letterTiles(t[0],t[2]);}});
+  /* สะกดทั้งคำ (คุณพ่อขอ 20 ธ.ค.): แตะตัวอักษรที่สลับไว้เรียงเป็นคำ */
+  W.push({key:'iewf'+i,grp:'f'+i,ask:'Spell the word. แตะตัวอักษรเรียงเป็นคำ',html:img(t[1]),cls:'word',
+    say:t[0],word:t[0],mask:t[0].replace(/./g,'_'),ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],
+    hint:'คำนี้มี '+t[0].length+' ตัวอักษร กด "ฟังโจทย์" ฟังคำอีกทีนะ',
+    mk:function(){var a=t[0].split(''),b,n=0;do{b=shuffle(a);n++;}while(b.join('')===t[0]&&n<20);return b;}});
   if(i<6)mc(W,{key:'iewp'+i,grp:'w'+i,ask:"What's the weather like? อากาศเป็นยังไง",html:img(t[1]),cls:'word',
     say:"What's the weather like?",choices:[t[0]].concat(others(WXA,t[0],1)),ans:t[0],okSay:'It is '+t[0]+'.',
     ok:'It is <b>'+t[0]+'</b>. = '+t[3],hint:'ดูรูปดี ๆ นะ มีแดด ฝน เมฆ ลม หิมะ หรือฟ้าผ่า?'});
@@ -3530,7 +3535,7 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
   return out;}
 function build(m){var qs,i;
-  if(m==='wx')qs=pick(W,12);else if(m==='fd')qs=pick(F,14);else if(m==='cl')qs=pick(C,12);else if(m==='lk')qs=pick(L,10);
+  if(m==='wx')qs=pick(W,15);else if(m==='fd')qs=pick(F,14);else if(m==='cl')qs=pick(C,12);else if(m==='lk')qs=pick(L,10);
   else qs=shuffle(pick(W,6).concat(pick(F,5),pick(C,5),pick(L,4)));
   for(i=0;i<qs.length;i++){if(qs[i].mk)qs[i].spell=qs[i].mk();}
   var k=[];for(i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
