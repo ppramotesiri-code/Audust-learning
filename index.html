@@ -406,6 +406,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
     <div class="ask" id="ss-ask"></div>
     <div class="word" id="ss-word"></div>
     <button class="small" id="ss-say">ฟังโจทย์</button>
+    <button class="small hidden" id="ss-story" style="margin-left:6px;background:#e9f1ff">📖 ฟังนิทานอีกครั้ง</button>
   </div>
   <div class="built hidden" id="ss-built"></div>
   <div id="ss-choices"></div>
@@ -3013,8 +3014,8 @@ var LQ=[['Which of these is a want?',['Shelter','Clothes','Toys','Medicine'],'To
   LS.push({key:'ls'+i,fixed:true,opts:o,ans:q[2],long:true,
     ask:'Listening · Part '+(st?'2 (ฟังนิทาน)':'1')+' · ข้อ '+(i+1),
     html:(i===5?'<span class="cue">📖 '+esc(STORY)+'</span>':'')+esc(q[0]),cls:'word sent',
-    say:(i===5?'Listen to the story. '+STORY+' ':'')+'Number '+(i+1)+'. '+q[0],okSay:q[0]+' '+q[2],
-    ok:q[3]+(st?'<br><small>นิทาน: '+STORYTH+'</small>':''),hint:i===5?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้งนะ'});}})();
+    say:(i===5?'Listen to the story. '+STORY+' ':'')+'Number '+(i+1)+'. '+q[0],story:(st&&i!==5)?STORY:'',okSay:q[0]+' '+q[2],
+    ok:q[3]+(st?'<br><small>นิทาน: '+STORYTH+'</small>':''),hint:i===5?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':(st?'กด "ฟังโจทย์" ฟังคำถามอีกครั้ง หรือกด "ฟังนิทานอีกครั้ง" นะ':'กด "ฟังโจทย์" ฟังคำถามอีกครั้งนะ')});}})();
 
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
 
@@ -3037,8 +3038,8 @@ var LR=[[1,'What are the things that Time needs to stay alive in this story?',['
   LS2.push({key:'lr'+i,fixed:true,opts:o,ans:q[2][q[3]],long:true,
     ask:'Listening 2 · Story '+q[0]+' · ข้อ '+(i+1),
     html:(first?'<span class="cue">📖 '+esc(st)+'</span>':'')+esc(q[1]),cls:'word sent',
-    say:(first?'Listen to the story. '+st+' ':'')+'Number '+(i+1)+'. '+q[1],okSay:q[1]+' '+q[2][q[3]],
-    ok:q[4]+'<br><small>นิทาน: '+th+'</small>',hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้งนะ'});}})();
+    say:(first?'Listen to the story. '+st+' ':'')+'Number '+(i+1)+'. '+q[1],story:first?'':st,okSay:q[1]+' '+q[2][q[3]],
+    ok:q[4]+'<br><small>นิทาน: '+th+'</small>',hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้ง หรือกด "ฟังนิทานอีกครั้ง" นะ'});}})();
 var RK='ssRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
 function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-40)));}catch(e){}}
@@ -3072,6 +3073,7 @@ function ask(){
   $('word').innerHTML=cur.html;
   $('word').className=cur.cls||'word';
   hide($('built'),!cur.spell);
+  hide($('story'),!cur.story);
   if(cur.spell){renderTiles();return;}
   var o=cur.fixed?cur.opts:shuffle(cur.opts),h='',i;
   for(i=0;i<o.length;i++)h+='<button class="choice'+(cur.long?' long':'')+'" data-w="'+esc(o[i].k)+'">'+o[i].h+'</button>';
@@ -3150,6 +3152,7 @@ on('home1',goHome);on('home2',goHome);on('home3',goHome);
 on('again',function(){start(mode);});
 on('next',next);
 on('say',function(){if(cur)speak([['en',cur.say]]);});
+on('story',function(){if(cur&&cur.story)speak([['en','Listen to the story. '+cur.story]]);});
 on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='ss-choices')t=t.parentNode;
   if(t&&t.tagName==='BUTTON'){if(cur&&cur.spell)tileTap(t);else answer(t);}});
 APP.ssHome=function(){show('home');};
