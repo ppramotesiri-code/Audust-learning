@@ -391,6 +391,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <p>ออกัส มาทบทวน Social Studies กันนะ! โจทย์เป็นภาษาอังกฤษเหมือนใบงานที่โรงเรียน ตอบแล้วมีคำแปลภาษาไทย กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
   <button class="mode big" data-sm="mix">เล่นเลย!<small>สุ่มข้อจากเรื่องที่ 1 และ 2</small></button>
   <button class="mode lmode" data-listen="ss" data-sm="listen">🎧 Listening test<small>ไม่เห็นโจทย์ ต้องฟังเสียงแล้วเลือกคำตอบ เหมือนสอบฟังที่โรงเรียน (9 ข้อ)</small></button>
+  <button class="mode lmode" data-listen="ss" data-sm="listen2">🎧 Listening test 2 (Revision)<small>ฟังนิทาน 2 เรื่อง แล้วตอบ (8 ข้อ) · Time ในนิทานคือชื่อเด็กผู้ชาย (ไทม์)</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-sm="nw">1. Needs and Wants<small>สิ่งที่จำเป็น และสิ่งที่อยากได้: food, water, clothing, shelter, medicine</small></button>
   <button class="mode" data-sm="ec">2. Economic System<small>Producer, Distributor, Consumer, goods, services, market</small></button>
@@ -3011,11 +3012,33 @@ var LQ=[['Which of these is a want?',['Shelter','Clothes','Toys','Medicine'],'To
   for(j=0;j<q[1].length;j++)o.push({k:q[1][j],h:L.charAt(j)+'. '+esc(q[1][j])});
   LS.push({key:'ls'+i,fixed:true,opts:o,ans:q[2],long:true,
     ask:'Listening · Part '+(st?'2 (ฟังนิทาน)':'1')+' · ข้อ '+(i+1),
-    html:(st?'<span class="cue">📖 '+esc(STORY)+'</span>':'')+esc(q[0]),cls:'word sent',
-    say:(st?'Listen to the story. '+STORY+' ':'')+'Number '+(i+1)+'. '+q[0],okSay:q[0]+' '+q[2],
-    ok:q[3]+(st?'<br><small>นิทาน: '+STORYTH+'</small>':''),hint:st?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังอีกครั้งนะ'});}})();
+    html:(i===5?'<span class="cue">📖 '+esc(STORY)+'</span>':'')+esc(q[0]),cls:'word sent',
+    say:(i===5?'Listen to the story. '+STORY+' ':'')+'Number '+(i+1)+'. '+q[0],okSay:q[0]+' '+q[2],
+    ok:q[3]+(st?'<br><small>นิทาน: '+STORYTH+'</small>':''),hint:i===5?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้งนะ'});}})();
 
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
+
+/* 3b. Listening test 2 (ใบ "ทบทวน Social คาบปกติ" Revision: หน้า 2 = โจทย์+นิทานที่ได้ยิน, หน้า 1 = ตัวเลือก A-D) */
+var LS2=[];
+var ST1='Time stays healthy because he drinks water and eats healthy food every day. When the weather is cool, he wears warm clothes to protect his body. He also lives in a shelter with his family and in his shelter he has a lot of toys. He loves to play with them because they make him feel happy and enjoy.';
+var ST1TH='ไทม์แข็งแรงเพราะดื่มน้ำและกินอาหารที่มีประโยชน์ทุกวัน เวลาอากาศเย็น เขาใส่เสื้อผ้าอุ่น ๆ เพื่อปกป้องร่างกาย เขาอยู่ในบ้าน (ที่พักพิง) กับครอบครัว ในบ้านมีของเล่นเยอะ เขาชอบเล่นเพราะทำให้มีความสุข';
+var ST2='A factory makes toy robots. A toy store takes the robots and sells them. Tom goes to the toy store and buys a new robot. He plays with the robot after school.';
+var ST2TH='โรงงานผลิตหุ่นยนต์ของเล่น ร้านของเล่นรับหุ่นยนต์ไปขาย ทอมไปร้านของเล่นและซื้อหุ่นยนต์ตัวใหม่ แล้วเล่นหุ่นยนต์หลังเลิกเรียน';
+var LR=[[1,'What are the things that Time needs to stay alive in this story?',['Water, food, clothing, and shelter','Toys, TV, and candy','Pencil, book, and eraser','Computer, phone, and bike'],0,'สิ่งที่ไทม์ต้องมีเพื่อมีชีวิตอยู่ → <b>น้ำ อาหาร เสื้อผ้า ที่พักพิง</b> (needs)'],
+  [1,'Why does Time need shelter?',['To play games','To protect his body and stay safe','To watch TV','To do homework'],1,'ทำไมไทม์ต้องมีที่พักพิง → <b>เพื่อปกป้องร่างกายและปลอดภัย</b>'],
+  [1,'What does Time wear when the weather is cool?',['Shelter','Clothes','Toys','Umbrella'],1,'อากาศเย็นไทม์ใส่อะไร → <b>Clothes</b> เสื้อผ้า'],
+  [1,'What did Time need to eat to get energy?',['Healthy food','Books','Toys','Clothing'],0,'ไทม์ต้องกินอะไรเพื่อให้มีแรง → <b>Healthy food</b> อาหารที่มีประโยชน์'],
+  [1,'How does Time feel when he plays with his toys?',['Angry','Sleepy','Bored','Happy'],3,'ไทม์รู้สึกอย่างไรเวลาเล่นของเล่น → <b>Happy</b> มีความสุข'],
+  [2,'Who is the producer in this story?',['Tom','The toy store','The factory','The robot'],2,'ใครเป็นผู้ผลิต → <b>The factory</b> โรงงาน (ทำหุ่นยนต์)'],
+  [2,'Who is the distributor in this story?',['The toy store','Tom','The school','The factory'],0,'ใครเป็นผู้จัดจำหน่าย → <b>The toy store</b> ร้านของเล่น (รับมาขาย)'],
+  [2,'Who is the consumer in this story?',['The robot','Tom','The factory','The toy store'],1,'ใครเป็นผู้บริโภค → <b>Tom</b> (ซื้อหุ่นยนต์ไปเล่น)']];
+(function(){var L='ABCD';for(var i=0;i<LR.length;i++){var q=LR[i],o=[],j,st=q[0]===1?ST1:ST2,th=q[0]===1?ST1TH:ST2TH,first=(i===0||i===5);
+  for(j=0;j<q[2].length;j++)o.push({k:q[2][j],h:L.charAt(j)+'. '+esc(q[2][j])});
+  LS2.push({key:'lr'+i,fixed:true,opts:o,ans:q[2][q[3]],long:true,
+    ask:'Listening 2 · Story '+q[0]+' · ข้อ '+(i+1),
+    html:(first?'<span class="cue">📖 '+esc(st)+'</span>':'')+esc(q[1]),cls:'word sent',
+    say:(first?'Listen to the story. '+st+' ':'')+'Number '+(i+1)+'. '+q[1],okSay:q[1]+' '+q[2][q[3]],
+    ok:q[4]+'<br><small>นิทาน: '+th+'</small>',hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้งนะ'});}})();
 var RK='ssRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
 function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-40)));}catch(e){}}
@@ -3026,9 +3049,10 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   return out;}
 function build(m){var qs;
   if(m==='listen')return LS.slice();
+  if(m==='listen2')return LS2.slice();
   if(m==='nw')qs=pick(NW,20);else if(m==='ec')qs=pick(EC,20);else qs=pick(NW.concat(EC),20);
   var k=[];for(var i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
-APP._ss={build:build,NW:NW,EC:EC,LS:LS};
+APP._ss={build:build,NW:NW,EC:EC,LS:LS,LS2:LS2};
 
 /* ---- game engine ---- */
 var mode,queue,idx,score,firstTry,total,retried,locked,cur,curRetry,got=[];
