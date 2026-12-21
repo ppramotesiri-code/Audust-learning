@@ -5850,15 +5850,15 @@ var STP=500;
 function allStars(){try{return APP._stars.sum(APP._stars.load()).t||0;}catch(e){return 0;}}
 function nFirst(o){var n=0,k;for(k in o.fss)if(o.fss.hasOwnProperty(k))n++;return n;}
 function sName(k){var b=document.querySelector('#app-home .tiles4 [data-subj="subj-'+k+'"] .tx'),c=b?b.firstChild:null;return c&&c.nodeType===3?c.nodeValue:'วิชาใหม่';}
-function learnPts(o){return nFirst(o)+Math.floor(allStars()/STP);}
-function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*WK+learnPts(o);t-=o.red.length*GOAL;return t;}
-function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*WK+learnPts(o);}
+function learnPts(o){return Math.max(0,nFirst(o)-(o.fsk||0))+Math.floor(allStars()/STP);}
+function total(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;t+=o.wc.length*WK+learnPts(o)+(o.adj||0);t-=o.red.length*GOAL;return t;}
+function earned(o){var t=0,i;for(i=0;i<o.ex.length;i++)t+=o.ex[i].p;return t+o.wc.length*WK+learnPts(o)+(o.adj||0);}
 function getPin(){try{return window.localStorage.getItem(PKEY)||PMEM;}catch(e){return PMEM;}}
 function setPin(v){PMEM=v;try{window.localStorage.setItem(PKEY,v);}catch(e){}}
 function stars(){try{return APP._stars.load();}catch(e){return {days:[]};}}
 /* นับดาวรายสัปดาห์ (เฉพาะเครื่องนี้) */
 var a0=APP.addStars;
-APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];var aS=allStars(),nn=Math.max(0,Math.round(n||0));if(nn>0&&Math.floor(aS/STP)>Math.floor((aS-nn)/STP))h+='<span class="earn">💎 ครบ '+(Math.floor(aS/STP)*STP)+' ดาว! ได้แต้ม Robux +1</span>';if(s&&(n||0)>0&&!o.fss[s]){o.fss[s]=stamp();h+='<span class="earn">🎉 เริ่มเรียน'+sName(s)+'ครั้งแรก! ได้แต้ม Robux +1</span>';}o.wk[w]=(o.wk[w]||0)+Math.max(0,Math.round(n||0));
+APP.addStars=function(n,s){var h=a0?a0(n,s):'';try{var o=load(),w=weekDays()[0];var aS=allStars(),nn=Math.max(0,Math.round(n||0));if(nn>0&&Math.floor(aS/STP)>Math.floor((aS-nn)/STP))h+='<span class="earn">💎 ครบ '+(Math.floor(aS/STP)*STP)+' ดาว! ได้แต้ม Robux +1</span>';if(s&&(n||0)>0&&!o.fss[s]){o.fss[s]=stamp();if(nFirst(o)>(o.fsk||0))h+='<span class="earn">🎉 เริ่มเรียน'+sName(s)+'ครั้งแรก! ได้แต้ม Robux +1</span>';}o.wk[w]=(o.wk[w]||0)+Math.max(0,Math.round(n||0));
   var ks=[],k;for(k in o.wk)if(o.wk.hasOwnProperty(k))ks.push(k);if(ks.length>12){ks.sort();delete o.wk[ks[0]];}save(o);}catch(e){}return h;};
 function weekState(off){var o=load(),w=weekDays(off),st=stars(),d=0,i;for(i=0;i<5;i++)if((st.days||[]).indexOf(w[i])>=0)d++;
   return {key:w[0],days:d,w:w,stars:o.wk[w[0]]||0,claimed:o.wc.indexOf(w[0])>=0};}
@@ -6034,5 +6034,85 @@ APP._lock={isOff:isOff,getOff:getOff};
 })();
 </script>
 
+<script>
+(function(){
+/* ===== สำรองข้อมูลอัตโนมัติขึ้น Google Sheet ของคุณพ่อ (Apps Script web app) =====
+   ส่ง: ดาว แต้ม Robux วิชาที่ปิด (ไม่ส่งรหัส 4 ตัว) ทุกครั้งที่ข้อมูลเปลี่ยน ทุกคำขอต้องแนบรหัส 4 ตัวของคุณพ่อ
+   ฝั่ง Apps Script เก็บแค่ hash ของรหัส รับ/ส่งข้อมูลเฉพาะรหัสที่ตรง ผิด 5 ครั้งล็อก 1 ชั่วโมง
+   กู้คืน: กดปุ่ม "กู้คืนจากออนไลน์" ในหน้าตั้งค่าผู้ปกครองเท่านั้น (ต้องใส่รหัสก่อน) */
+var BURL='https://script.google.com/macros/s/AKfycbxBGEGrQ1w7W2ovwtLyI7BTzgnfqXKdI4W4BnZCbmK7PrgNtYuJ2WXbQqOGXBlE5L7bzg/exec';
+var KEYS=['augStars1','augRbx1','augOff1'],ST='augBk1',busy=false,last='';
+if(!BURL||BURL.indexOf('http')!==0)return;
+function get(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+function pin(){return get('augPin1')||'';}
+var CLOUD={};
+function hasR(v){try{var r=JSON.parse(v||'{}');return !!((r.ex&&r.ex.length)||(r.red&&r.red.length));}catch(e){return false;}}
+/* what to back up: this device's data, but never let a second device without exam/Robux data (or locks) blank out what the cloud already has */
+function snap(){var d={},i,v;for(i=0;i<KEYS.length;i++){v=get(KEYS[i]);if(v!==null)d[KEYS[i]]=v;}
+  if(!hasR(d.augRbx1)&&hasR(CLOUD.augRbx1))d.augRbx1=CLOUD.augRbx1;
+  if(d.augOff1===undefined&&CLOUD.augOff1!==undefined)d.augOff1=CLOUD.augOff1;
+  return d;}
+function stars(){try{return APP._stars.sum(APP._stars.load()).t||0;}catch(e){return 0;}}
+function hasData(){if(stars()>0)return true;try{var r=JSON.parse(get('augRbx1')||'{}');return !!((r.ex&&r.ex.length)||(r.red&&r.red.length));}catch(e){return false;}}
+function info(){try{return JSON.parse(get(ST)||'{}');}catch(e){return {};}}
+function setInfo(o){put(ST,JSON.stringify(o));}
+function post(body,cb){var x=new XMLHttpRequest();x.open('POST',BURL,true);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+  x.onreadystatechange=function(){if(x.readyState!==4)return;var r=null;try{if(x.status===200)r=JSON.parse(x.responseText);}catch(e){}cb(r);};
+  try{x.send(JSON.stringify(body));}catch(e){cb(null);}}
+function send(force){var p=pin();if(busy||!p||!hasData())return;var I0=info();if(!force&&I0.badPin===p)return; /* stop auto-sending with a PIN the server refused, until the PIN changes or the parent taps "back up now" */var d=snap(),s=JSON.stringify(d);if(s===last)return;
+  busy=true;post({pin:p,stars:stars(),data:d},function(r){busy=false;var o=info();if(r&&r.ok){last=s;o.t=new Date().getTime();o.err='';o.badPin='';}else{o.err=r?r.err:'net';if(o.err==='bad'||o.err==='locked')o.badPin=p;}setInfo(o);});}
+/* merge a backup into this device: stars merged (never counted twice), other data filled in where missing */
+function apply(d){var n=0;if(!d)return 0;
+  if(d.augStars1){try{var b=JSON.parse(d.augStars1);n=APP._stars.mergeIn(APP._stars.load(),{dev:b.dev||{},days:b.days||[]});}catch(e){}}
+  try{var lr=JSON.parse(get('augRbx1')||'{}');if(d.augRbx1&&!((lr.ex&&lr.ex.length)||(lr.red&&lr.red.length)||lr.fss&&Object.keys&&Object.keys(lr.fss).length))put('augRbx1',d.augRbx1);}catch(e){}
+  if(d.augOff1&&get('augOff1')===null)put('augOff1',d.augOff1);
+  return n;}
+APP.backupNow=function(){last='';send(true);};
+APP.restoreBackup=function(cb){var p=pin();if(!p){cb('nopin');return;}post({op:'get',pin:p},function(r){if(!r)cb('net');else if(!r.ok)cb(r.err||'bad');else if(!r.data)cb('empty');else cb(apply(r.data));});};
+APP.backupInfo=function(){return info();};
+/* keep stars the same on every device: pull the cloud copy and merge (stars are never counted twice), then back up the merged result */
+var syncing=false;
+function sync(){var p=pin();if(syncing||busy||!p||info().badPin===p)return;syncing=true;
+  post({op:'get',pin:p},function(r){syncing=false;var o=info();
+    if(!r){return;}
+    if(!r.ok){if(r.err==='nohash')return; /* nobody has backed up yet: wait for the first real backup */
+      o.err=r.err;if(r.err==='bad'||r.err==='locked')o.badPin=p;setInfo(o);return;}
+    o.s=new Date().getTime();setInfo(o);if(r.data){if(r.data.augRbx1)CLOUD.augRbx1=r.data.augRbx1;if(r.data.augOff1!==undefined)CLOUD.augOff1=r.data.augOff1;}
+    var n=0;if(r.data&&r.data.augStars1){try{var b=JSON.parse(r.data.augStars1);n=APP._stars.mergeIn(APP._stars.load(),{dev:b.dev||{},days:b.days||[]});}catch(e){}}
+    if(n>0){var h=document.getElementById('app-home');if(h&&!/hidden/.test(h.className)&&!document.querySelector('.pmask'))APP.go('app-home');}
+    send();});}
+APP.syncNow=sync;
+setTimeout(sync,1500);
+setInterval(function(){send();},20000);
+setInterval(sync,60000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)send();else sync();},false);
+window.addEventListener('pagehide',function(){send();},false);
+/* status line + buttons inside the parent settings panel (shown only after the PIN was entered) */
+document.addEventListener('click',function(e){setTimeout(function(){var box=document.querySelector('.pmask .pbox');if(!box||!box.querySelector('.plrow')||box.querySelector('.bkrow'))return;
+  var I=info(),el=document.createElement('div');el.className='bkrow';el.style.cssText='margin:14px 0 0;padding:10px;border-radius:14px;background:#eef3ff;font-size:15px';
+  el.innerHTML='☁️ สำรองข้อมูลขึ้น Google Sheet อัตโนมัติ<br><small>สำรองล่าสุด: '+(I.t?new Date(I.t).toLocaleString('th-TH'):'ยังไม่เคย')+(I.err==='bad'?' · รหัสไม่ตรงกับที่ใช้สำรองครั้งแรก':I.err==='locked'?' · ใส่รหัสผิดหลายครั้ง รอ 1 ชั่วโมง':'')+'</small><br><button class="small" data-bk="now" style="margin:6px 6px 0 0">สำรองตอนนี้</button><button class="small" data-bk="get" style="margin:6px 0 0">กู้คืนจากออนไลน์</button><div class="bkmsg" style="font-weight:bold;margin-top:6px"></div>';
+  var done=box.querySelector('[data-p="x"]');box.insertBefore(el,done&&done.parentNode===box?done:null);
+  el.addEventListener('click',function(ev){var b=ev.target.getAttribute&&ev.target.getAttribute('data-bk'),m=el.querySelector('.bkmsg');if(!b)return;ev.stopPropagation();
+    if(b==='now'){if(!hasData()){m.innerHTML='ยังไม่มีดาวในเครื่องนี้ให้สำรอง';return;}APP.backupNow();m.innerHTML='กำลังสำรอง...';setTimeout(function(){var J=info();m.innerHTML=J.t&&new Date().getTime()-J.t<15000?'✅ สำรองแล้ว':(J.err==='bad'?'รหัสไม่ตรงกับที่ใช้สำรองครั้งแรก':J.err==='locked'?'ใส่รหัสผิดหลายครั้ง รอ 1 ชั่วโมงนะครับ':'ยังส่งไม่ได้ ลองเช็กอินเทอร์เน็ต');},5000);}
+    else{m.innerHTML='กำลังดึงข้อมูล...';APP.restoreBackup(function(n){
+      if(typeof n==='number'){m.innerHTML=n>0?'✅ ได้ดาวคืน '+n+' ดวง กำลังโหลดใหม่...':'✅ ข้อมูลในเครื่องนี้ครบอยู่แล้ว';if(n>0)setTimeout(function(){window.location.reload();},1500);}
+      else m.innerHTML={nopin:'ตั้งรหัส 4 ตัวก่อนนะครับ',net:'ดึงข้อมูลไม่ได้ ลองเช็กอินเทอร์เน็ต',bad:'รหัสไม่ตรงกับที่ใช้สำรองไว้',locked:'ใส่รหัสผิดหลายครั้ง รอ 1 ชั่วโมงนะครับ',empty:'ยังไม่มีข้อมูลที่สำรองไว้'}[n]||'ดึงข้อมูลไม่ได้';});}},false);},50);},false);
+})();
+</script>
+<script>
+(function(){
+/* ===== คืนค่าที่หายหลังล้าง Safari (21 ธ.ค. 2569, คุณพ่อขอ): ดาว 160 ดวง (= เวลาเล่นเกม 40 นาที) + แต้ม Robux 5 แต้ม =====
+   ดาวใส่เป็นเครื่อง "gift" รหัสเดียวกันทุกเครื่อง จึงไม่นับซ้ำเวลารวมดาวข้ามเครื่อง ทำครั้งเดียวต่อเครื่อง */
+var F='augGift1';
+try{if(window.localStorage.getItem(F))return;}catch(e){return;}
+try{APP._stars.mergeIn(APP._stars.load(),{dev:{gift:{t:160,s:{},u:0}},days:[]});}catch(e){}
+try{var r=JSON.parse(window.localStorage.getItem('augRbx1')||'{}');
+  if(r.adj===undefined){r.adj=5;r.fsk=5;
+    window.localStorage.setItem('augRbx1',JSON.stringify(r));}}catch(e){}
+try{window.localStorage.setItem(F,'1');}catch(e){}
+try{APP.go('app-home');}catch(e){}
+})();
+</script>
 </body>
 </html>
