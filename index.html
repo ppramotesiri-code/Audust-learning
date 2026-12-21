@@ -546,7 +546,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h1>Interactive English</h1>
   <p>ออกัส มาทบทวน Interactive English กันนะ! อากาศ อาหาร เสื้อผ้า และ I like / I don't like เหมือนใบงานที่โรงเรียน กดเล่นเลย หรือเลือกเรื่องที่อยากฝึก</p>
   <button class="mode big" data-cm="mix">เล่นเลย!<small>สุ่มข้อจากทุกเรื่อง</small></button>
-  <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
+  <p class="sub">หรือเลือกฝึกทีละเรื่อง (มีแบบเลือกรูป ฟังเสียง Yes/No และคำไหนไม่เข้าพวก สุ่มใหม่ทุกรอบ)</p>
   <button class="mode" data-cm="wx">1. Weather<small>อากาศ: สะกดคำ เติมตัวอักษร และประโยค It is sunny.</small></button>
   <button class="mode" data-cm="fd">2. Food<small>อาหาร: ดูรูปเลือกชื่อ, a หรือ an</small></button>
   <button class="mode" data-cm="cl">3. Clothing<small>เสื้อผ้า: What is this? และ Clothes หรือ Food</small></button>
@@ -3617,6 +3617,9 @@ function letterTiles(word,mask){var miss=[],i,d=[];for(i=0;i<mask.length;i++)if(
   var pool=shuffle(word.length<=3?'lmnrtdpbc'.split(''):DECOY);  /* คำสั้น (hat): ตัวลวงเป็นพยัญชนะ กันต่อเป็น hot/hit */for(i=0;i<pool.length&&d.length<2;i++)if(!has(miss,pool[i]))d.push(pool[i]);
   return shuffle(miss.concat(d));}
 
+/* ช่องว่างสุ่มใหม่ทุกรอบ (คุณพ่อ 21 ธ.ค.: ออกัสจำคำตอบได้แล้ว): 2 ตัวถ้าคำยาว ≤5 ตัว, 3 ตัวถ้ายาวกว่า */
+function randMask(w){var pos=[],k,n=w.replace(/-/g,'').length>5?3:2,m='';for(k=0;k<w.length;k++)if(w.charAt(k)!=='-')pos.push(k);
+  pos=shuffle(pos).slice(0,n);for(k=0;k<w.length;k++)m+=has(pos,k)?'_':w.charAt(k);return m;}
 /* A. Weather: เติมตัวอักษรที่หายไป ตามใบงาน (ตัวที่ให้ไว้ตรงกับใบงาน) */
 var WX=[['sunny','sun','s____','มีแดด แดดจ้า'],['rainy','rain','r___y','ฝนตก'],['cloudy','cloud','cl____','มีเมฆมาก'],
   ['windy','wind','w____','ลมแรง'],['snowy','snow','sn__y','หิมะตก'],['stormy','storm','st__my','มีพายุ ฟ้าคะนอง'],['rainbow','rainbow','r___bow','รุ้งกินน้ำ']];
@@ -3626,14 +3629,14 @@ var W=[];
   W.push({key:'iews'+i,grp:'w'+i,ask:'Fill in the missing letters. แตะตัวอักษรเติมคำให้ครบ',html:img(t[1]),cls:'word',
     say:t[0],word:t[0],mask:t[2],ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],
     hint:'ดูรูปแล้วนึกคำ กด "ฟังโจทย์" ฟังคำอีกทีนะ ตัวอักษรบางตัวไม่ได้ใช้',
-    mk:function(){return letterTiles(t[0],t[2]);}});
+    mk:function(){this.mask=randMask(t[0]);return letterTiles(t[0],this.mask);}});
   /* สะกดทั้งคำ (คุณพ่อขอ 20 ธ.ค.): แตะตัวอักษรที่สลับไว้เรียงเป็นคำ */
   W.push({key:'iewf'+i,grp:'f'+i,ask:'Spell the word. แตะตัวอักษรเรียงเป็นคำ',html:img(t[1]),cls:'word',
     say:t[0],word:t[0],mask:t[0].replace(/./g,'_'),ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],
     hint:'คำนี้มี '+t[0].length+' ตัวอักษร กด "ฟังโจทย์" ฟังคำอีกทีนะ',
     mk:function(){var a=t[0].split(''),b,n=0;do{b=shuffle(a);n++;}while(b.join('')===t[0]&&n<20);return b;}});
   if(i<6)mc(W,{key:'iewp'+i,grp:'w'+i,ask:"What's the weather like? อากาศเป็นยังไง",html:img(t[1]),cls:'word',
-    say:"What's the weather like?",choices:[t[0]].concat(others(WXA,t[0],1)),ans:t[0],okSay:'It is '+t[0]+'.',
+    say:"What's the weather like?",choices:[t[0]].concat(others(WXA,t[0],1)),re:function(){this.opts=opts([t[0]].concat(others(WXA,t[0],1)));},ans:t[0],okSay:'It is '+t[0]+'.',
     ok:'It is <b>'+t[0]+'</b>. = '+t[3],hint:'ดูรูปดี ๆ นะ มีแดด ฝน เมฆ ลม หิมะ หรือฟ้าผ่า?'});
 })(WX[i],i);}
 /* E. Weather sentence: It is + คำจากกล่องคำ (sunny windy stormy cloudy rainy) */
@@ -3657,7 +3660,7 @@ var F=[];
   var NO={apple:['orange','tomato'],pizza:['cake'],cake:['pizza']}[t[0]]||[];
   for(j=0;j<FDW.length;j++)if(FDW[j]!==t[0]&&FDW[j]!=='chicken'&&FDW[j]!=='fries'&&!has(NO,FDW[j]))pool.push(FDW[j]);
   mc(F,{key:'iefn'+i,ask:'What is this? นี่คืออะไร',html:img(t[1]),cls:'word',say:'What is this?',
-    choices:[t[0],t[2]||rnd(pool)],ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],hint:'ดูรูปดี ๆ แล้วอ่านทั้ง 2 คำนะ'});}
+    choices:[t[0],t[2]||rnd(pool)],re:(function(t,pool){return function(){this.opts=opts([t[0],Math.random()<0.5&&t[2]?t[2]:rnd(pool)]);};})(t,pool),ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[3],hint:'ดูรูปดี ๆ แล้วอ่านทั้ง 2 คำนะ'});}
 /* a หรือ an: ประโยคในใบงาน This is an apple / This is an ice cream / This is a pizza */
 var AN=[['apple','apple','an'],['ice cream','icecream','an'],['orange',null,'an'],['pizza','pizza','a'],['hamburger','burger','a'],['banana','banana','a'],['cake','cake','a'],['tomato',null,'a']];
 for(i=0;i<AN.length;i++){var a=AN[i];
@@ -3672,9 +3675,10 @@ var CLO=[['shirt','tshirt',['hat','shirt','dress'],'เสื้อยืด (T-
   ['jacket','jacket',['jacket','skirt','shorts'],'เสื้อแจ็กเก็ต'],['dress','dress',['dress','shirt','pants'],'ชุดกระโปรง'],
   ['socks','socks',['socks','shoes','hat'],'ถุงเท้า'],['hat','hat',['hat','shoes','dress'],'หมวก']];
 var C=[];
+var CLW=['shirt','pants','dress','socks','hat','shoes','skirt','scarf','boots','gloves'];  /* คำเสื้อผ้าจากใบงาน (ไม่เอาคำที่รูปคล้าย jacket/sweater/raincoat/shorts) */
 var CFO=[{k:'Clothes',h:'Clothes<br><small>เสื้อผ้า ใส่</small>'},{k:'Food',h:'Food<br><small>อาหาร กิน</small>'}];
 (function(){var i;for(i=0;i<CLO.length;i++){var t=CLO[i];
-  mc(C,{key:'iecn'+i,ask:'What is this? นี่คืออะไร',html:img(t[1]),cls:'word',say:'What is this?',choices:t[2],ans:t[0],okSay:t[0],
+  mc(C,{key:'iecn'+i,ask:'What is this? นี่คืออะไร',html:img(t[1]),cls:'word',say:'What is this?',choices:t[2],re:(function(t){return function(){var cw=[],j;for(j=0;j<CLW.length;j++)if(!(t[0]==='dress'&&CLW[j]==='skirt'))cw.push(CLW[j]);this.opts=opts(Math.random()<0.5?t[2]:[t[0]].concat(others(cw,t[0],2)));};})(t),ans:t[0],okSay:t[0],
     ok:'<b>'+t[0]+'</b> = '+t[3],hint:'ดูรูปดี ๆ แล้วอ่านทั้ง 3 คำนะ'});
   mc(C,{key:'iecf'+i,ask:'Clothes or Food? ใส่ หรือ กิน',html:img(t[1]),cls:'word',say:'Is it clothes or food?',opts:CFO,fixed:true,ans:'Clothes',
     okSay:'Clothes. Clothes we wear.',ok:'<b>'+t[0]+'</b> ('+t[3]+') = <b>Clothes</b><br>Clothes we wear. เสื้อผ้าเอาไว้ใส่',hint:'ของนี้เอาไว้ใส่ หรือเอาไว้กิน?'});}
@@ -3706,7 +3710,7 @@ var U6W=[];(function(){for(var i=0;i<U6.length;i++)U6W.push(U6[i][0]);})();
 var U=[];
 (function(){var i;for(i=0;i<U6.length;i++){(function(t,i){
   mc(U,{key:'ieum'+i,grp:'u'+i,ask:'What is this? นี่คืออะไร',html:img(t[1]),cls:'word',say:'What is this?',
-    choices:[t[0]].concat(others(U6W,t[0],2)),ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[2],
+    choices:[t[0]].concat(others(U6W,t[0],2)),re:(function(t){return function(){this.opts=opts([t[0]].concat(others(U6W,t[0],2)));};})(t),ans:t[0],okSay:t[0],ok:'<b>'+t[0]+'</b> = '+t[2],
     hint:t[0]==='mittens'||t[0]==='gloves'?'ดูนิ้วดี ๆ นะ mittens ไม่แยกนิ้ว · gloves แยกนิ้ว':(t[0]==='jacket'||t[0]==='raincoat'||t[0]==='sweater'?'raincoat มีหมวกคลุมหัว · jacket มีปกและซิป · sweater เป็นเสื้อไหมพรม':'ดูรูปดี ๆ แล้วอ่านทั้ง 3 คำนะ')});
   /* เติมตัวอักษร 2-3 ตัว (คุณพ่อ 20 ธ.ค.: น้องยังจำไม่ค่อยได้) ช่องว่างสุ่มใหม่ทุกรอบ + ตัวลวง 2 ตัว */
   U.push({key:'ieus'+i,grp:'u'+i,ask:'Fill in the missing letters. แตะตัวอักษรเติมคำให้ครบ',html:img(t[1]),cls:'word',
@@ -3715,6 +3719,47 @@ var U=[];
     mk:function(){var w=t[0],pos=[],k,n=w.replace(/-/g,'').length>5?3:2;for(k=0;k<w.length;k++)if(w.charAt(k)!=='-')pos.push(k);
       pos=shuffle(pos).slice(0,n);var m='';for(k=0;k<w.length;k++)m+=has(pos,k)?'_':w.charAt(k);this.mask=m;return letterTiles(w,m);}});
 })(U6[i],i);}})();
+
+/* ===== แบบใหม่ (คุณพ่อ 21 ธ.ค.: ออกัสจำคำตอบได้แล้ว) ใช้คำและรูปจากใบงานเดิม สุ่มใหม่ทุกรอบ =====
+   1 เห็นคำ เลือกรูป  2 ฟังเสียง เลือกรูป  3 Yes/No แบบใบงานข้อ B (รูปกับคำจับคู่สุ่ม)  6 ข้อไหนไม่เข้าพวก */
+var VOC=[];   /* [word, pic, category, thai, pool] */
+(function(){var i;
+  for(i=0;i<6;i++)VOC.push([WX[i][0],WX[i][1],'wx',WX[i][3],W]);
+  for(i=0;i<FD.length;i++)VOC.push([FD[i][0],FD[i][1],'fd',FD[i][3],F]);
+  VOC.push(['pants','pants','cl','กางเกงขายาว',C],['dress','dress','cl','ชุดกระโปรง',C],['socks','socks','cl','ถุงเท้า',C]);
+  for(i=0;i<U6.length;i++)VOC.push([U6[i][0],U6[i][1],'cl',U6[i][2],U]);})();
+/* รูปที่หน้าตาคล้ายกัน ไม่ให้มาเป็นตัวเลือกพร้อมกัน */
+var LOOK=[['apple','pizza'],['pizza','cake'],['mittens','gloves'],['jacket','raincoat'],['jacket','sweater'],['raincoat','sweater'],['cloudy','rainy'],['cloudy','windy'],['rainy','stormy'],['cloudy','stormy'],['windy','stormy'],['pants','shorts'],['socks','boots']];
+function alike(a,b){for(var i=0;i<LOOK.length;i++)if((LOOK[i][0]===a&&LOOK[i][1]===b)||(LOOK[i][0]===b&&LOOK[i][1]===a))return true;return false;}
+function sameCat(v,n){var o=[],i,j,ok;for(i=0;i<VOC.length;i++){if(VOC[i][2]!==v[2]||VOC[i][0]===v[0]||alike(VOC[i][0],v[0]))continue;o.push(VOC[i]);}
+  o=shuffle(o);var out=[];for(i=0;i<o.length&&out.length<n;i++){ok=true;for(j=0;j<out.length;j++)if(alike(out[j][0],o[i][0]))ok=false;if(ok)out.push(o[i]);}return out;}
+function picOpts(v){var c=[v].concat(sameCat(v,2)),o=[],i;for(i=0;i<c.length;i++)o.push({k:c[i][0],h:img(c[i][1],1)});return o;}
+var PLUR={pants:1,socks:1,boots:1,shorts:1,mittens:1,gloves:1,fries:1};
+function thisIs(w){if(PLUR[w])return 'These are '+w+'.';if(w.indexOf('carton')===0||w.indexOf('loaf')===0)return 'This is a '+w+'.';if(w==='sunny'||w==='rainy'||w==='cloudy'||w==='windy'||w==='snowy'||w==='stormy')return 'It is '+w+'.';return 'This is '+(/^[aeiou]/.test(w)?'an ':'a ')+w+'.';}
+var YN=[{k:'Yes',h:'Yes<br><small>ใช่</small>'},{k:'No',h:'No<br><small>ไม่ใช่</small>'}];
+(function(){var i;for(i=0;i<VOC.length;i++){(function(v,i){
+  /* 1 เห็นคำ เลือกรูป */
+  v[4].push({key:'ierv'+i,grp:'v'+i,ask:'Choose the picture. แตะรูปที่ตรงกับคำ',html:'<span style="font-size:34px">'+esc(v[0])+'</span>',cls:'word',
+    say:v[0],opts:[],re:function(){this.opts=picOpts(v);},ans:v[0],okSay:v[0],ok:'<b>'+esc(v[0])+'</b> = '+v[3],hint:'อ่านคำทีละตัว แล้วนึกภาพดูนะ'});
+  /* 2 ฟังเสียง เลือกรูป */
+  v[4].push({key:'ieli'+i,grp:'v'+i,listen:true,ask:'Listen and choose. ฟังแล้วแตะรูปที่ได้ยิน',html:'<span style="font-size:44px">🎧</span><span class="cue">กด "ฟังโจทย์" ฟังได้หลายครั้ง</span>',cls:'word',
+    say:v[0],opts:[],re:function(){this.opts=picOpts(v);},ans:v[0],okSay:v[0],ok:'<b>'+esc(v[0])+'</b> = '+v[3],hint:'กด "ฟังโจทย์" ฟังอีกทีนะ'});
+  /* 3 Yes/No แบบใบงานข้อ B: ครึ่งหนึ่งคำถูก ครึ่งหนึ่งคำผิด สุ่มทุกรอบ (ไม่ใช้ chicken: This is a chicken = ไก่ทั้งตัว) */
+  if(v[0]!=='chicken')v[4].push({key:'ieyn'+i,grp:'y'+i,ask:'Yes or No? รูปกับประโยคตรงกันไหม',html:img(v[1]),cls:'word',say:'',opts:YN,fixed:true,
+    re:function(){var yes=Math.random()<0.5,w=yes?v[0]:sameCat(v,1)[0][0],s=thisIs(w);this.ans=yes?'Yes':'No';this.say=s;
+      this.html=img(v[1])+'<span class="cue" style="font-size:24px;color:#2b2160;font-weight:bold">'+esc(s)+'</span>';
+      this.okSay=yes?'Yes. '+s:'No. '+thisIs(v[0]);this.ok=(yes?'<b>Yes</b> ใช่ รูปนี้คือ ':'<b>No</b> ไม่ใช่ รูปนี้คือ ')+'<b>'+esc(v[0])+'</b> ('+v[3]+')';},
+    ans:'Yes',hint:'ดูรูป แล้วอ่านคำสุดท้ายของประโยคดี ๆ ตรงกับรูปไหม'});
+})(VOC[i],i);}})();
+/* 6 ข้อไหนไม่เข้าพวก: 3 คำจากหมวดเดียวกัน + 1 คำต่างหมวด (Clothes we wear. Food we eat!) */
+var CATN={wx:'Weather อากาศ',fd:'Food อาหาร',cl:'Clothes เสื้อผ้า'};
+function catWords(c){var o=[];for(var i=0;i<VOC.length;i++)if(VOC[i][2]===c)o.push(VOC[i]);return o;}
+(function(){var i,P=[['cl','fd',C],['fd','cl',F],['cl','wx',U],['wx','cl',W],['fd','wx',F],['cl','fd',U]];for(i=0;i<P.length;i++){(function(p,i){
+  p[2].push({key:'ieod'+i,ask:'Which one is different? คำไหนไม่เข้าพวก',html:'',cls:'word',say:'Which one is different?',opts:[],ans:'',
+    re:function(){var g=shuffle(catWords(p[0])).slice(0,3),x=rnd(catWords(p[1])),o=[],j;for(j=0;j<g.length;j++)o.push({k:g[j][0],h:esc(g[j][0])});o.push({k:x[0],h:esc(x[0])});
+      this.opts=o;this.ans=x[0];this.okSay=x[0];this.html='<span class="cue">3 คำเป็นพวกเดียวกัน อีก 1 คำไม่ใช่</span>';
+      this.ok='<b>'+esc(x[0])+'</b> ('+x[3]+') เป็น '+CATN[p[1]]+'<br>คำอื่นเป็น '+CATN[p[0]];},
+    hint:'ดูว่าคำไหนเป็นอาหาร เสื้อผ้า หรืออากาศ'});})(P[i],i);}})();
 
 /* ---- choose a round: no repeats, max 1 per similar group, avoid recently seen ---- */
 var RK='ieRecent1';
@@ -3726,9 +3771,11 @@ function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
   return out;}
 function build(m){var qs,i;
-  if(m==='wx')qs=pick(W,15);else if(m==='fd')qs=pick(F,14);else if(m==='cl')qs=pick(C,12);else if(m==='lk')qs=pick(L,10);else if(m==='u6')qs=pick(U,10);
+  if(m==='wx')qs=pick(W,16);else if(m==='fd')qs=pick(F,16);else if(m==='cl')qs=pick(C,14);else if(m==='lk')qs=pick(L,10);else if(m==='u6')qs=pick(U,14);
   else qs=shuffle(pick(W,5).concat(pick(F,4),pick(C,4),pick(L,3),pick(U,4)));
-  for(i=0;i<qs.length;i++){if(qs[i].mk)qs[i].spell=qs[i].mk();}
+  /* กระจายประเภทข้อ: ไม่ให้แบบเดียวกัน (เช่น ฟังเสียง) ติดกัน */
+  for(var tr=0;tr<40;tr++){var okk=true;for(i=1;i<qs.length;i++)if(qs[i].key.slice(0,4)===qs[i-1].key.slice(0,4)){okk=false;break;}if(okk)break;qs=shuffle(qs);}
+  for(i=0;i<qs.length;i++){if(qs[i].re)qs[i].re();if(qs[i].mk)qs[i].spell=qs[i].mk();}
   var k=[];for(i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
 APP._ie={build:build,W:W,F:F,C:C,L:L,U:U};
 
@@ -3758,6 +3805,7 @@ function ask(){
   $('word').innerHTML=cur.html;
   $('word').className=cur.cls||'word';
   hide($('built'),!cur.spell);
+  if(cur.listen)setTimeout(function(){speak([['en',cur.say]]);},300);
   if(cur.spell){renderTiles();return;}
   var o=cur.fixed?cur.opts:shuffle(cur.opts),h='',i;
   for(i=0;i<o.length;i++)h+='<button class="choice" data-w="'+esc(o[i].k)+'">'+o[i].h+'</button>';
