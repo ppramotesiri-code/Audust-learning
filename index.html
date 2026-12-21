@@ -250,6 +250,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 .choice .psym{font-size:36px}
 .subj.sci{background:#ffe2a8}.tiles4 .subj.sci{background:#f39c12}#sc-choices.tiles{text-align:center}
 .subj.ie{background:#d6f0ff}.tiles4 .subj.ie{background:#2e86de}#ie-choices.tiles{text-align:center}
+#ss-story.hidden{display:none}
 </style>
 </head>
 <body class="onhome">
@@ -392,7 +393,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="mode big" data-sm="mix">เล่นเลย!<small>สุ่มข้อจากเรื่องที่ 1 และ 2</small></button>
   <button class="mode lmode" data-listen="ss" data-sm="listen">🎧 Listening test<small>ไม่เห็นโจทย์ ต้องฟังเสียงแล้วเลือกคำตอบ เหมือนสอบฟังที่โรงเรียน (9 ข้อ)</small></button>
   <button class="mode lmode" data-listen="ss" data-sm="listen2">🎧 Listening test 2 (Revision)<small>ฟังนิทาน 2 เรื่อง แล้วตอบ (8 ข้อ) · Time ในนิทานคือชื่อเด็กผู้ชาย (ไทม์)</small></button>
-  <button class="mode lmode" data-listen="ss" data-sm="listen3">🎧 Listening practice (นิทานใหม่)<small>สุ่มนิทานใหม่ 3 เรื่อง สลับตัวเลือกทุกรอบ (9 ข้อ)</small></button>
+  <button class="mode lmode" data-listen="ss" data-sm="listen3">🎧 Listening practice (นิทานใหม่)<small>สุ่มนิทานใหม่ 3 เรื่องจาก 14 เรื่อง สลับตัวเลือกทุกรอบ (9 ข้อ)</small></button>
   <p class="sub">หรือเลือกฝึกทีละเรื่อง</p>
   <button class="mode" data-sm="nw">1. Needs and Wants<small>สิ่งที่จำเป็น และสิ่งที่อยากได้: food, water, clothing, shelter, medicine</small></button>
   <button class="mode" data-sm="ec">2. Economic System<small>Producer, Distributor, Consumer, goods, services, market</small></button>
@@ -3085,7 +3086,7 @@ var LPK='ssRecentLP1';
 function buildLP(){var r=[];try{r=JSON.parse(localStorage.getItem(LPK)||'[]');}catch(e){}
   var ids=[],i,a=[],b=[];for(i=0;i<LP.length;i++)(has(r,i)?b:a).push(i);
   ids=shuffle(a).concat(shuffle(b)).slice(0,3);
-  try{localStorage.setItem(LPK,JSON.stringify(r.concat(ids).slice(-4)));}catch(e){}
+  try{localStorage.setItem(LPK,JSON.stringify(r.concat(ids).slice(-8)));}catch(e){}
   var out=[],n=0,L='ABCD';
   for(i=0;i<ids.length;i++){var S=LP[ids[i]];
     for(var j=0;j<S.q.length;j++){var q=S.q[j],ch=shuffle(q[1]),o=[],k,first=j===0;n++;
@@ -3097,20 +3098,133 @@ function buildLP(){var r=[];try{r=JSON.parse(localStorage.getItem(LPK)||'[]');}c
         ok:q[2]+'<br><small>นิทาน: '+S.th+'</small>',
         hint:first?'ฟังนิทานอีกครั้งนะ กด "ฟังโจทย์"':'กด "ฟังโจทย์" ฟังคำถามอีกครั้ง หรือกด "ฟังนิทานอีกครั้ง" นะ'});}}
   return out;}
+
+/* ===== Dec 21: more question types so August can't memorise answers (parent chose all 5 ideas) ===== */
+function pickN(a,n,not){var o=[],s=shuffle(a);for(var i=0;i<s.length&&o.length<n;i++)if(!has(not||[],s[i]))o.push(s[i]);return o;}
+/* 1. reverse: word -> meaning */
+var DEF={producer:'A person who grows or makes goods',distributor:'A person who brings goods to shops',consumer:'A person who buys or uses goods and services',
+  goods:'Things that we can buy, like toys or food',services:'Things people do to help us, like a doctor or a hairdresser',market:'A place where people buy and sell goods',
+  needs:'Things we must have to stay alive',wants:'Things we would like to have but do not really need',shelter:'A place that protects us from danger and bad weather',
+  medicine:'Something used to treat illnesses','public safety service':'A service that protects people from danger, like police officers'};
+var DEFTH={producer:'ผู้ผลิต: คนที่ปลูกหรือทำสินค้า',distributor:'ผู้จัดจำหน่าย: คนที่นำสินค้าไปส่งร้าน',consumer:'ผู้บริโภค: คนที่ซื้อหรือใช้สินค้าและบริการ',
+  goods:'สินค้า: ของที่ซื้อได้ เช่น ของเล่น อาหาร',services:'บริการ: สิ่งที่คนทำเพื่อช่วยเรา เช่น หมอ ช่างตัดผม',market:'ตลาด: ที่ที่คนซื้อขายสินค้า',
+  needs:'สิ่งจำเป็น: สิ่งที่ต้องมีเพื่อมีชีวิตอยู่',wants:'สิ่งที่อยากได้: อยากมีแต่ไม่จำเป็นจริง ๆ',shelter:'ที่พักพิง: ที่ที่ปกป้องเราจากอันตรายและอากาศไม่ดี',
+  medicine:'ยา: สิ่งที่ใช้รักษาอาการป่วย','public safety service':'บริการความปลอดภัยสาธารณะ: ปกป้องผู้คนจากอันตราย เช่น ตำรวจ'};
+var CONF=[['needs','shelter','medicine'],['services','public safety service'],['wants','goods'],['goods','medicine']];
+function conf(w){var o=[w];for(var i=0;i<CONF.length;i++)if(has(CONF[i],w))o=o.concat(CONF[i]);return o;}
+var DGRP={producer:'epro',distributor:'edis',consumer:'econ',shelter:'gshel',medicine:'gmed',wants:'gwant','public safety service':'esaf'};
+(function(){var ks=[],k;for(k in DEF)if(DEF.hasOwnProperty(k))ks.push(k);
+  for(var i=0;i<ks.length;i++){(function(w){var bank=/^(needs|wants|shelter|medicine)$/.test(w)?NW:EC;
+    bank.push({key:'xdef_'+w.replace(/ /g,''),grp:DGRP[w]||'',ask:'What does it mean? (คำนี้แปลว่าอะไร)',html:'<b>'+esc(w)+'</b>',cls:'word',say:'What does '+w+' mean?',long:true,
+      mk:function(q){var o=[DEF[w]],x=pickN(ks,3,conf(w));for(var j=0;j<x.length;j++)o.push(DEF[x[j]]);q.opts=opts(o);q.ans=DEF[w];},
+      okSay:w+'. '+DEF[w],ok:'<b>'+esc(w)+'</b> = '+DEFTH[w],hint:'ลองนึกถึงตัวอย่างในใบงานนะ'});})(ks[i]);}})();
+
+/* 2. new examples: need or want? (more items in the same categories as the worksheet) */
+var NW2=[['🍚','rice','ข้าว',1],['🍞','bread','ขนมปัง',1],['🧥','a warm jacket','เสื้อกันหนาว',1],['💊','medicine','ยา',1],['🥦','vegetables','ผัก',1],
+  ['🍦','ice cream','ไอศกรีม',0],['📱','a tablet','แท็บเล็ต',0],['🍫','chocolate','ช็อกโกแลต',0],['🍬','candy','ลูกอม',0],['🛹','a skateboard','สเก็ตบอร์ด',0],['🎈','a balloon','ลูกโป่ง',0]];
+(function(){for(var i=0;i<NW2.length;i++){var p=NW2[i],need=p[3]===1;
+  mc(NW,{key:'nwx'+i,ask:'Is it a NEED or a WANT? (สิ่งที่จำเป็น หรือ สิ่งที่อยากได้)',html:'<span style="font-size:64px">'+p[0]+'</span><span class="cue">'+esc(p[1])+'</span>',cls:'word',
+    say:p[1]+'. Is it a need or a want?',choices:['NEED','WANT'],ans:need?'NEED':'WANT',grp:p[1]==='medicine'?'gmed':'',
+    ok:p[0]+' <b>'+esc(p[1])+'</b> = '+p[2]+' เป็น <b>'+(need?'NEED':'WANT')+'</b><br>'+(need?'ต้องมีเพื่อให้มีชีวิตอยู่ได้':'อยากได้ แต่ไม่มีก็ยังมีชีวิตอยู่ได้'),
+    hint:'NEED = สิ่งที่ต้องมีเพื่อมีชีวิตอยู่ (อาหาร น้ำ เสื้อผ้า ที่อยู่อาศัย ยา)<br>WANT = สิ่งที่อยากได้ แต่ไม่มีก็อยู่ได้'});}})();
+/* new jobs: producer / distributor / consumer */
+var JOBS=[['🎣🐟','a fisherman catching fish','ชาวประมงจับปลา','Producer'],['🧵👕','a tailor making clothes','ช่างตัดเสื้อทำเสื้อผ้า','Producer'],['👩‍🌾🍓','a woman growing strawberries','ผู้หญิงปลูกสตรอว์เบอร์รี','Producer'],
+  ['🚛🍚','a truck driver taking rice to the market','คนขับรถบรรทุกขนข้าวไปตลาด','Distributor'],['🛵📦','a rider bringing boxes of goods to a shop','คนขี่มอเตอร์ไซค์ส่งกล่องสินค้าไปร้าน','Distributor'],
+  ['👵🥬','a grandma buying vegetables','คุณยายซื้อผัก','Consumer'],['👦🧸','a boy buying a teddy bear','เด็กผู้ชายซื้อตุ๊กตาหมี','Consumer']];
+(function(){for(var i=0;i<JOBS.length;i++){var p=JOBS[i];
+  mc(EC,{key:'ecx'+i,ask:'Who is this? PRODUCER, DISTRIBUTOR or CONSUMER?',html:'<span style="font-size:60px">'+p[0]+'</span><span class="cue">'+esc(p[1])+'</span>',cls:'word',
+    say:p[1]+'. Is this a producer, a distributor or a consumer?',choices:['Producer','Distributor','Consumer'],ans:p[3],
+    ok:p[0]+' '+p[2]+' = <b>'+p[3]+'</b>',hint:'Producer = ผู้ผลิต (ทำ/ปลูก/จับ) · Distributor = ผู้จัดจำหน่าย (ขนส่ง) · Consumer = ผู้บริโภค (ซื้อ/ใช้)'});}})();
+/* goods or service? */
+var GS=[['🧸','a toy','ของเล่น','Goods'],['🍎','apples','แอปเปิล','Goods'],['👕','a T-shirt','เสื้อยืด','Goods'],['🍞','bread','ขนมปัง','Goods'],
+  ['💇','a hairdresser cuts your hair','ช่างตัดผมตัดผมให้','Service'],['🩺','a doctor checks you','หมอตรวจร่างกาย','Service'],['🍽️','a waiter serves you at a restaurant','พนักงานเสิร์ฟคอยบริการที่ร้านอาหาร','Service'],['🧑‍🏫','a teacher teaches you','ครูสอนหนังสือ','Service']];
+(function(){for(var i=0;i<GS.length;i++){var p=GS[i];
+  mc(EC,{key:'ecg'+i,ask:'Is it GOODS or a SERVICE? (สินค้า หรือ บริการ)',html:'<span style="font-size:60px">'+p[0]+'</span><span class="cue">'+esc(p[1])+'</span>',cls:'word',
+    say:p[1]+'. Is it goods or a service?',choices:['Goods','Service'],ans:p[3],
+    ok:p[0]+' '+p[2]+' = <b>'+(p[3]==='Goods'?'Goods สินค้า (ของที่ซื้อได้ จับต้องได้)':'Service บริการ (มีคนทำให้เรา)')+'</b>',hint:'Goods = ของที่ซื้อได้ จับได้ · Service = มีคนทำอะไรให้เรา'});}})();
+
+/* 3. "Which one is NOT ...?" (options change every round) */
+var NEEDL=['clean water','healthy food','clothing','shelter','medicine','rice','a warm jacket'],WANTL=['a toy robot','a video game','a television','a teddy bear','ice cream','candy','a tablet','a balloon'];
+var PROL=['a farmer','a baker','a fisherman','a factory worker','a tailor'],DISL=['a delivery man','a truck driver','a shopkeeper'],CONL=['a customer','a family buying food','a boy buying a toy'];
+function notQ(key,ask,say,inL,outL,th,grp,bank){bank.push({key:key,grp:grp||'',ask:ask,html:esc(say),cls:'word sent',say:say,long:true,
+  mk:function(q){var o=pickN(inL,3),a=rnd(outL);o.push(a);q.opts=opts(o);q.ans=a;q.ok='<b>'+esc(a)+'</b> '+th;q.okSay=a;},hint:'ดูทีละตัวเลือก 3 ตัวเหมือนกัน มีอยู่ 1 ตัวที่ต่างจากพวก'});}
+notQ('nwn1','Which one is NOT a need? (ข้อไหนไม่ใช่สิ่งจำเป็น)','Which one is NOT a need?',NEEDL,WANTL,'ไม่ใช่ need เพราะเป็น want (อยากได้ แต่ไม่จำเป็น)','',NW);
+notQ('nwn2','Which one is NOT a want? (ข้อไหนไม่ใช่สิ่งที่อยากได้)','Which one is NOT a want?',WANTL,NEEDL,'ไม่ใช่ want เพราะเป็น need (ต้องมีเพื่อมีชีวิตอยู่)','',NW);
+notQ('ecn1','Which one is NOT a producer? (ข้อไหนไม่ใช่ผู้ผลิต)','Which one is NOT a producer?',PROL,DISL.concat(CONL),'ไม่ใช่ producer (ไม่ได้ปลูกหรือทำสินค้า)','',EC);
+notQ('ecn2','Which one is NOT a consumer? (ข้อไหนไม่ใช่ผู้บริโภค)','Which one is NOT a consumer?',CONL,PROL,'ไม่ใช่ consumer เพราะเป็น producer (ผู้ผลิต)','',EC);
+notQ('ecn3','Which one gives a SERVICE? (ข้อไหนให้บริการ)','Which one gives a service?',['a toy','a T-shirt','apples','bread','a cake'],['a doctor','a hairdresser','a waiter','a teacher'],'ให้บริการ (มีคนทำให้เรา) ส่วนข้ออื่นเป็นสินค้า (goods)','',EC);
+
+/* 4. worksheet sentences with a different word blanked out */
+var MV=[[NW,'Food and ___ are basic needs that help us survive.','water',['water','toys','candy','television'],'อาหารและ<b>น้ำ</b>เป็นสิ่งจำเป็นพื้นฐาน',''],
+  [NW,'Toys and ___ are examples of wants.','video games',['video games','food','water','medicine'],'ของเล่นและ<b>วิดีโอเกม</b>เป็นตัวอย่างของสิ่งที่อยากได้','gwant'],
+  [NW,'A ___ gives us shelter from rain and bad weather.','house',['house','toy','television','game'],'<b>บ้าน</b>ให้ที่พักพิงกันฝนและอากาศไม่ดี','gshel'],
+  [NW,'We take medicine to help treat ___.','illnesses',['illnesses','toys','games','shops'],'เรากินยาเพื่อรักษา<b>อาการป่วย</b>','gmed'],
+  [NW,'Food, clothing, and ___ are examples of basic needs.','shelter',['shelter','toys','television','candy'],'อาหาร เสื้อผ้า และ<b>ที่พักพิง</b> เป็นสิ่งจำเป็นพื้นฐาน','gshel'],
+  [NW,'Water is a basic need because we need it to ___.','survive',['survive','play','watch TV','go shopping'],'น้ำเป็นสิ่งจำเป็นเพราะเราต้องใช้เพื่อ<b>มีชีวิตรอด</b>',''],
+  [EC,'Police officers and ___ provide a public safety service.','firefighters',['firefighters','farmers','bakers','shopkeepers'],'ตำรวจและ<b>นักดับเพลิง</b>ให้บริการความปลอดภัยสาธารณะ','esaf'],
+  [EC,'A person who ___ goods and services is called a consumer.','buys or uses',['buys or uses','grows or makes','delivers','protects'],'คนที่<b>ซื้อหรือใช้</b>สินค้าและบริการ เรียกว่า consumer','econ'],
+  [EC,'A farmer grows ___ and fruits.','vegetables',['vegetables','toys','cars','medicine'],'ชาวสวนปลูก<b>ผัก</b>และผลไม้',''],
+  [EC,'A distributor moves goods from producers to ___.','shops',['shops','the sea','the sky','the moon'],'ผู้จัดจำหน่ายขนสินค้าจากผู้ผลิตไป<b>ร้านค้า</b>','edis'],
+  [EC,'A doctor and a hairdresser give ___ to people.','services',['services','goods','toys','markets'],'หมอและช่างตัดผมให้<b>บริการ</b>กับผู้คน','']];
+(function(){for(var i=0;i<MV.length;i++){var m=MV[i];
+  mc(m[0],{key:'xmv'+i,grp:m[5],ask:'Complete the sentence. (เติมคำให้ถูก)',html:gapS(m[1]),cls:'word sent',say:sayS(m[1]),choices:m[3],ans:m[2],okSay:m[1].replace('___',m[2]),long:true,
+    ok:esc(m[1].replace('___',m[2]))+'<br>'+m[4],hint:'อ่านประโยคทั้งประโยค แล้วลองใส่คำทีละคำดูนะ'});}})();
+
+/* 5. listening: 7 more new stories */
+LP.push(
+ {s:'Grandma goes to the market every Saturday. She buys fish, rice, and vegetables. A fisherman catches the fish in the sea. A truck brings the fish to the market.',
+  th:'คุณยายไปตลาดทุกวันเสาร์ ซื้อปลา ข้าว และผัก ชาวประมงจับปลาในทะเล รถบรรทุกนำปลามาส่งที่ตลาด',
+  q:[['Who is the consumer in this story?',['Grandma','The fisherman','The truck','The sea'],'ใครเป็นผู้บริโภค → <b>Grandma</b> คุณยาย (ซื้ออาหาร)'],
+     ['Who is the producer of the fish?',['The fisherman','Grandma','The market','The truck'],'ใครเป็นผู้ผลิตปลา → <b>The fisherman</b> ชาวประมง (จับปลา)'],
+     ['Where does Grandma buy food?',['At the market','At the hospital','At the school','At the park'],'คุณยายซื้ออาหารที่ไหน → <b>At the market</b> ที่ตลาด']]},
+ {s:'Pim wants a new doll. But her shoes are too small and they hurt her feet. Her mother says, we need to buy new shoes first. Pim gets new shoes today. She will get the doll next month.',
+  th:'พิมอยากได้ตุ๊กตาตัวใหม่ แต่รองเท้าคับจนเจ็บเท้า แม่บอกว่าเราต้องซื้อรองเท้าใหม่ก่อน วันนี้พิมได้รองเท้าใหม่ แล้วจะได้ตุ๊กตาเดือนหน้า',
+  q:[['What does Pim want?',['A new doll','New shoes','A new house','Medicine'],'พิมอยากได้อะไร → <b>A new doll</b> ตุ๊กตาตัวใหม่'],
+     ['Why do they buy shoes first?',['Shoes are a need','Shoes are a toy','Shoes are more fun','Shoes are a service'],'ทำไมซื้อรองเท้าก่อน → <b>รองเท้าเป็นสิ่งจำเป็น (need)</b>'],
+     ['When will Pim get the doll?',['Next month','Today','Tomorrow','On Sunday'],'พิมจะได้ตุ๊กตาเมื่อไร → <b>Next month</b> เดือนหน้า']]},
+ {s:'Leo has a toothache. He goes to the dentist. The dentist checks his teeth and helps him. Leo says thank you. On the way home, he buys a toothbrush at a shop.',
+  th:'ลีโอปวดฟัน เขาไปหาหมอฟัน หมอฟันตรวจฟันและช่วยรักษา ลีโอขอบคุณ ระหว่างทางกลับบ้านเขาซื้อแปรงสีฟันที่ร้าน',
+  q:[['What is wrong with Leo?',['He has a toothache','He is hungry','He is cold','He is sleepy'],'ลีโอเป็นอะไร → <b>He has a toothache</b> ปวดฟัน'],
+     ['Who gives Leo a service?',['The dentist','Leo','The toothbrush','Leo\'s teeth'],'ใครให้บริการลีโอ → <b>The dentist</b> หมอฟัน'],
+     ['What does Leo buy?',['A toothbrush','A toy','A cake','A book'],'ลีโอซื้ออะไร → <b>A toothbrush</b> แปรงสีฟัน']]},
+ {s:'Mr. Tan has a clothing factory. His workers make warm jackets. A truck takes the jackets to a big store. In winter, Joy buys a jacket at the store to keep warm.',
+  th:'คุณตันมีโรงงานเสื้อผ้า คนงานทำเสื้อกันหนาว รถบรรทุกขนเสื้อไปห้างใหญ่ หน้าหนาวจอยซื้อเสื้อกันหนาวที่ห้างเพื่อให้ตัวอุ่น',
+  q:[['What does the factory make?',['Jackets','Toys','Bread','Shoes'],'โรงงานทำอะไร → <b>Jackets</b> เสื้อกันหนาว'],
+     ['Who is the consumer in this story?',['Joy','Mr. Tan','The truck','The workers'],'ใครเป็นผู้บริโภค → <b>Joy</b> จอย (ซื้อเสื้อ)'],
+     ['Why does Joy buy a jacket?',['To keep warm','To play games','To watch TV','To sell it'],'ทำไมจอยซื้อเสื้อกันหนาว → <b>To keep warm</b> เพื่อให้ตัวอุ่น']]},
+ {s:'It is very hot today. Max is thirsty after playing football. He wants a soda, but his dad gives him a bottle of clean water. Dad says, water is what your body needs.',
+  th:'วันนี้อากาศร้อนมาก แม็กซ์กระหายน้ำหลังเล่นฟุตบอล เขาอยากได้น้ำอัดลม แต่พ่อให้น้ำสะอาดหนึ่งขวด พ่อบอกว่าน้ำคือสิ่งที่ร่างกายต้องการ',
+  q:[['Why is Max thirsty?',['He played football','He watched TV','He slept','He read a book'],'ทำไมแม็กซ์กระหายน้ำ → <b>He played football</b> เล่นฟุตบอล'],
+     ['What does Max want?',['A soda','Clean water','Medicine','A jacket'],'แม็กซ์อยากได้อะไร → <b>A soda</b> น้ำอัดลม (want)'],
+     ['What does Max\'s body need?',['Clean water','A soda','Candy','A toy'],'ร่างกายแม็กซ์ต้องการอะไร → <b>Clean water</b> น้ำสะอาด (need)']]},
+ {s:'Ploy\'s family goes to a restaurant. A cook makes noodles in the kitchen. A waiter brings the noodles to their table. Ploy\'s father pays money for the food.',
+  th:'ครอบครัวของพลอยไปร้านอาหาร พ่อครัวทำก๋วยเตี๋ยวในครัว พนักงานเสิร์ฟยกก๋วยเตี๋ยวมาที่โต๊ะ พ่อของพลอยจ่ายเงินค่าอาหาร',
+  q:[['Who makes the noodles?',['A cook','A waiter','Ploy','Ploy\'s father'],'ใครทำก๋วยเตี๋ยว → <b>A cook</b> พ่อครัว'],
+     ['Who brings the noodles to the table?',['A waiter','A cook','Ploy','A farmer'],'ใครยกก๋วยเตี๋ยวมาที่โต๊ะ → <b>A waiter</b> พนักงานเสิร์ฟ'],
+     ['Who pays money for the food?',['Ploy\'s father','The waiter','The cook','Ploy'],'ใครจ่ายเงินค่าอาหาร → <b>Ploy\'s father</b> พ่อของพลอย']]},
+ {s:'A strong wind breaks the window of Jay\'s house. Rain comes into the house. Jay\'s family is cold and wet. A builder comes and fixes the window. Now the house keeps them warm and dry again.',
+  th:'ลมแรงพัดหน้าต่างบ้านเจย์แตก ฝนสาดเข้าบ้าน ครอบครัวเจย์หนาวและเปียก ช่างมาซ่อมหน้าต่าง ตอนนี้บ้านทำให้พวกเขาอบอุ่นและไม่เปียกอีกครั้ง',
+  q:[['What breaks the window?',['A strong wind','A ball','A cat','A car'],'อะไรทำให้หน้าต่างแตก → <b>A strong wind</b> ลมแรง'],
+     ['Who fixes the window?',['A builder','Jay','A doctor','A farmer'],'ใครซ่อมหน้าต่าง → <b>A builder</b> ช่างก่อสร้าง'],
+     ['What does the house give Jay\'s family?',['Shelter','Toys','Food','Medicine'],'บ้านให้อะไรครอบครัวเจย์ → <b>Shelter</b> ที่พักพิง']]});
+
+/* listening tests 1 and 2: shuffle and re-letter A-D every round */
+function reletter(list){var out=[],L='ABCD';for(var i=0;i<list.length;i++){var q=list[i],c={},k;for(k in q)if(q.hasOwnProperty(k))c[k]=q[k];
+  var o=shuffle(q.opts),n=[];for(var j=0;j<o.length;j++)n.push({k:o[j].k,h:L.charAt(j)+'. '+esc(o[j].k)});c.opts=n;out.push(c);}return out;}
 var RK='ssRecent1';
 function recent(){try{return JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){return [];}}
-function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-40)));}catch(e){}}
+function remember(keys){try{var r=recent().concat(keys);localStorage.setItem(RK,JSON.stringify(r.slice(-60)));}catch(e){}}
 function pick(pool,n){var r=recent(),a=[],b=[],i,out=[],g=[];
   pool=shuffle(pool);for(i=0;i<pool.length;i++)(has(r,pool[i].key)?b:a).push(pool[i]);
   var all=a.concat(b);
   for(i=0;i<all.length&&out.length<n;i++){var q=all[i];if(q.grp){if(has(g,q.grp))continue;g.push(q.grp);}out.push(q);}
   return out;}
 function build(m){var qs;
-  if(m==='listen')return LS.slice();
-  if(m==='listen2')return LS2.slice();
+  if(m==='listen')return reletter(LS);
+  if(m==='listen2')return reletter(LS2);
   if(m==='listen3')return buildLP();
   if(m==='nw')qs=pick(NW,20);else if(m==='ec')qs=pick(EC,20);else qs=pick(NW.concat(EC),20);
-  var k=[];for(var i=0;i<qs.length;i++)k.push(qs[i].key);remember(k);return qs;}
+  var k=[];for(var i=0;i<qs.length;i++){k.push(qs[i].key);if(qs[i].mk)qs[i].mk(qs[i]);}remember(k);return qs;}
 APP._ss={build:build,NW:NW,EC:EC,LS:LS,LS2:LS2,LP:LP};
 
 /* ---- game engine ---- */
