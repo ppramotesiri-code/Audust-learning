@@ -275,6 +275,16 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #subj-dt .cmp.ok{color:#1f9d55}
 #dt-redo{background:#4a8cff}
 @media (max-height:600px){#dt-keys button{min-height:43px}#dt-keys .kr{margin-bottom:6px}#dt-game .card{padding:6px 10px;margin-bottom:8px}#dt-game .bar{margin-bottom:8px}#dt-built{min-height:50px;padding:2px;margin-bottom:8px}}
+#dt-tiles{text-align:center}
+#dt-tiles button{display:inline-block;width:auto;min-width:48px;min-height:52px;margin:0 4px 10px;padding:4px 10px;font-size:26px;font-weight:bold;border-radius:14px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#dt-tiles .used{opacity:.2}
+#dt-tiles .kd{font-size:18px;background:#ffd6d0}
+#dt-built .wd{display:inline-block;white-space:nowrap;margin:0 6px}
+#dt-built .wd i{display:inline-block;font-style:normal;min-width:18px;margin:0 1px;font-size:27px;letter-spacing:0;color:#2b2160}
+#dt-built .wd i.bl{color:#4a8cff;border-bottom:3px solid #b9b0e0;min-width:20px;line-height:1.2}
+#dt-built .wd i.at{border-color:#ff6f91}
+#dt-steps .nowst{background:#ff6f91;color:#fff}#dt-steps .nowst small{color:#fff}
+#subj-dt .upg{color:#1f9d55;font-size:20px}
 /* dt css end */
 </style>
 </head>
@@ -674,15 +684,15 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div class="top"><button class="small" id="dt-back">← เลือกวิชา</button></div>
   <div class="pupbox" id="dt-pupHome"></div>
   <h1>Dictation</h1>
-  <p>ออกัส ฟังเสียง แล้วเขียนคำให้ถูกทุกตัวนะ! เลือกชุด ดูคำก่อน แล้วค่อยเริ่มเขียน</p>
+  <p>ออกัส ค่อย ๆ ไต่ไปทีละขั้นนะ! เติมตัวที่หาย เรียงตัวอักษร แล้วเขียนเองทั้งคำ</p>
   <div id="dt-sets"></div>
   <button class="mode" id="dt-hard" data-dm="hard">🔥 กองคำยาก<small id="dt-hardN"></small></button>
   <button class="mode big" data-dm="mix">ซ้อมสอบรวม<small>สุ่ม 15 คำจากทุกชุด</small></button>
-  <p class="note">สำหรับคุณพ่อคุณแม่: 60 คำจากการ์ด 6 ชุด ได้ดาวเฉพาะคำที่เขียนถูกตั้งแต่ครั้งแรก คำที่ผิดจะวนกลับมาในรอบเดียวกัน และเก็บไว้ในกองคำยาก</p>
+  <p class="note">สำหรับคุณพ่อคุณแม่: 60 คำจากการ์ด 6 ชุด ทำถูก 7 คำจึงเปิดขั้นต่อไป นับดาวเฉพาะคำที่ถูกตั้งแต่ครั้งแรก ขั้น 1 ถูก 3 คำได้ 1 ดาว ขั้น 2 ถูก 2 คำได้ 1 ดาว ขั้น 3 ถูก 1 คำได้ 1 ดาว ถ้าผิดจะได้ลองแบบที่ง่ายลง แล้วคำนั้นจะวนกลับมาอีก และเก็บไว้ในกองคำยาก</p>
 </div>
 
 <div id="dt-game" class="hidden">
-  <div class="top"><button class="small" id="dt-home1">หน้าแรก</button><span class="score" id="dt-score">0 ดาว</span></div>
+  <div class="top"><button class="small" id="dt-home1">หน้าแรก</button><span class="score" id="dt-score"></span></div>
   <div class="bar"><i id="dt-prog"></i></div>
   <div class="card">
     <div class="ask" id="dt-ask"></div>
@@ -691,9 +701,10 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
     <button class="small" id="dt-slow-say">🐢 ฟังช้า ๆ</button>
   </div>
   <div class="built" id="dt-built"></div>
+  <div id="dt-tiles"></div>
   <div id="dt-keys"></div>
   <div class="fb hidden" id="dt-fb"><div class="pupbox" id="dt-pupGame"></div><div class="msg" id="dt-msg"></div></div>
-  <button class="next hidden" id="dt-redo">จำได้แล้ว เขียนอีกครั้ง</button>
+  <button class="next hidden" id="dt-redo">ลองอีกครั้ง</button>
   <button class="next hidden" id="dt-next">คำต่อไป</button>
 </div>
 
@@ -711,10 +722,10 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 <div id="dt-sum" class="hidden">
   <div class="top"><button class="small" id="dt-home3">หน้าแรก</button></div>
   <h1 id="dt-sumTitle"></h1>
-  <p>แตะที่คำเพื่อฟังเสียง ตัวสีชมพูคือจุดที่พลาดง่าย จำให้ดีนะ</p>
-  <button class="next" id="dt-go1">พร้อมแล้ว เริ่มเขียน</button>
+  <div id="dt-steps"></div>
+  <p>ดูคำก่อนเล่นนะ แตะที่คำเพื่อฟังเสียง ตัวสีชมพูคือจุดที่พลาดง่าย จำให้ดีนะ</p>
   <div id="dt-sumBody"></div>
-  <button class="next" id="dt-go2">พร้อมแล้ว เริ่มเขียน</button>
+  <button class="next" id="dt-go2">พร้อมแล้ว เริ่มเล่น</button>
 </div>
 
 </div>
@@ -5717,16 +5728,27 @@ function rnd(a){return a[Math.floor(Math.random()*a.length)];}
 /* ---- words ---- */
 var ALL=[];
 (function(){for(var s=0;s<SETS.length;s++)for(var i=0;i<SETS[s][2].length;i++){var r=SETS[s][2][i];
-  ALL.push({set:s,w:r[0].replace(/[\-\[\]]/g,''),th:r[1],
+  ALL.push({set:s,raw:r[0],w:r[0].replace(/[\-\[\]]/g,''),th:r[1],
     syl:r[0].replace(/-/g,'<i>·</i>').replace(/\[/g,'<em>').replace(/\]/g,'</em>')});}})();
 
-/* ---- progress of each word: ok = last first try was right, need = right answers still needed to leave the hard pile ---- */
+/* ---- progress of each word ----
+   ok = last first try was right at step 3 (write it all), o1 / o2 = same for steps 1 and 2
+   need = right answers still needed to leave the hard pile, hs = the step where it was missed
+   MEM._u[set] = highest step opened in that set (never closes again) */
+var STEP=['','เติมตัวที่หาย','เรียงตัวอักษร','เขียนเองทั้งคำ'],PASS=7,WT=[0,2,3,6]; /* 6 = 1 ดาว: ขั้น 1 ถูก 3 คำ, ขั้น 2 ถูก 2 คำ, ขั้น 3 ถูก 1 คำ */
 var KEY='dtWord1',MEM={};
 function load(){try{var r=window.localStorage.getItem(KEY);if(r)MEM=JSON.parse(r)||{};}catch(e){}return MEM;}
-function record(w,right){var o=load(),r=o[w]||{ok:0,need:0};if(right){r.ok=1;if(r.need>0)r.need--;}else{r.ok=0;r.need=2;}
-  o[w]=r;MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-function isOk(q){var r=load()[q.w];return !!(r&&r.ok);}
+function store(o){MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function fld(st){return st===3?'ok':'o'+st;}
+function record(q,right,st){var o=load(),r=o[q.w]||{ok:0,need:0};r[fld(st)]=right?1:0;
+  if(!right){r.need=2;r.hs=st;}else if(r.need>0&&st>=(r.hs||1))r.need--;
+  o[q.w]=r;store(o);}
+function isOk(q,st){var r=load()[q.w];return !!(r&&r[fld(st)]);}
 function isHard(q){var r=load()[q.w];return !!(r&&r.need>0);}
+function count(set,st){var n=0,i;for(i=0;i<ALL.length;i++)if(ALL[i].set===set&&isOk(ALL[i],st))n++;return n;}
+function open(set){var o=load(),u=(o._u||{})[set]||1,v=u;
+  if(count(set,3)>=PASS)v=3;else while(v<3&&count(set,v)>=PASS)v++;
+  if(v>u){o._u=o._u||{};o._u[set]=v;store(o);}return v;}
 function only(f){var o=[],i;for(i=0;i<ALL.length;i++)if(f(ALL[i]))o.push(ALL[i]);return o;}
 
 /* ---- voices ---- */
@@ -5755,28 +5777,65 @@ function diff(a,b){var n=a.length,m=b.length,L=[],i,j,x='',y='';
     else{y+='<em>'+sp(b.charAt(j))+'</em>';j++;}}
   return {typed:x,word:y};}
 
-/* ---- rounds ---- */
-function build(m){
-  if(m==='hard')return shuffle(only(isHard)).slice(0,15);
-  if(m==='mix'){var a=shuffle(only(isHard)).slice(0,5),
-      b=shuffle(only(function(q){return !isHard(q)&&!isOk(q);})),c=shuffle(only(function(q){return !isHard(q)&&isOk(q);}));
-    return shuffle(a.concat(b,c).slice(0,15));}
-  return shuffle(only(function(q){return q.set===+m;}));}
+/* ---- letters to tap: step 1 = 2-3 missing letters (tricky ones first) + 2 extra letters, step 2 = all letters but the first of each word ---- */
+function puzzle(q,st){var w=q.w,i,a=[],blank=[],tricky=[],rest=[],g=0,tiles=[[]],miss=[],inTrap=false,k=0,raw=q.raw;
+  for(i=0;i<raw.length;i++){var c=raw.charAt(i);if(c==='[')inTrap=true;else if(c===']')inTrap=false;else if(c!=='-'){if(c!==' ')(inTrap?tricky:rest).push(k);k++;}}
+  if(st===1)blank=shuffle(tricky).slice(0,2).concat(shuffle(rest)).slice(0,w.replace(' ','').length>5?3:2);
+  for(i=0;i<w.length;i++){var ch=w.charAt(i),b;
+    if(ch===' '){if(st===2){g++;tiles[g]=[];}a.push({c:ch,fix:1,g:g});continue;}
+    b=st===1?blank.indexOf(i)>=0:(i>0&&w.charAt(i-1)!==' ');
+    a.push({c:ch,fix:b?0:1,g:g});if(b){tiles[g].push(ch);miss.push(ch);}}
+  if(st===1){var d=shuffle('aeioulmnrtdpbchsy'.split(''));for(i=0,k=0;k<2;i++)if(miss.indexOf(d[i])<0){tiles[0].push(d[i]);k++;}}
+  for(i=0;i<tiles.length;i++){var t=tiles[i].join(''),n=0;do{tiles[i]=shuffle(tiles[i]);}while(tiles[i].join('')===t&&n++<20);}
+  return {a:a,tiles:tiles};}
 
-var mode,queue,idx,score,total,missed,cur,txt='',state='',fails=0,setNo=0;
+/* ---- rounds: list of {q, st} ---- */
+function build(m,st){var i,qs;
+  function at(q){var r=load()[q.w];return isHard(q)?(r.hs||open(q.set)):open(q.set);}
+  if(m==='hard')qs=shuffle(only(isHard)).slice(0,10);
+  else if(m==='mix'){var a=shuffle(only(isHard)).slice(0,5),
+      b=shuffle(only(function(q){return !isHard(q)&&!isOk(q,open(q.set));})),c=shuffle(only(function(q){return !isHard(q)&&isOk(q,open(q.set));}));
+    qs=shuffle(a.concat(b,c).slice(0,15));}
+  else qs=shuffle(only(function(q){return q.set===+m;}));
+  for(i=0;i<qs.length;i++)qs[i]={q:qs[i],st:/^\d$/.test(m)?st:at(qs[i]),n:0};
+  return qs;}
+
+var mode,stp,queue,idx,score,pts,total,missed,cur,now,pz,got=[],txt='',state='',fails=0,setNo=0,was=1;
 function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++)hide($(s[i]),s[i]!==id);window.scrollTo(0,0);}
-function start(m){var qs=build(m),i;if(!qs.length){home();return;}
-  mode=m;queue=[];for(i=0;i<qs.length;i++)queue.push({q:qs[i],n:0});
-  total=queue.length;idx=0;score=0;missed=[];show('game');ask();}
-function draw(){$('built').innerHTML=(txt?txt.replace(/ /g,'<u>&nbsp;</u>'):'')+(state==='type'?'<b class="cur"></b>':'');}
+function start(m,st){var qs=build(m,st);if(!qs.length){home();return;}
+  mode=m;stp=st;was=/^\d$/.test(m)?open(+m):0;queue=qs;
+  total=queue.length;idx=0;score=0;pts=0;missed=[];show('game');ask();}
+function draw(){
+  if(now===3){$('built').innerHTML=(txt?txt.replace(/ /g,'<u>&nbsp;</u>'):'')+(state==='type'?'<b class="cur"></b>':'');return;}
+  var h='<span class="wd">',i,j=0,x,g,t;
+  for(i=0;i<pz.a.length;i++){x=pz.a[i];
+    if(x.c===' ')h+='</span> <span class="wd">';
+    else if(x.fix)h+='<i>'+x.c+'</i>';
+    else{h+='<i class="bl'+(j===got.length?' at':'')+'">'+(j<got.length?letter(got[j]):'&nbsp;')+'</i>';j++;}}
+  $('built').innerHTML=h+'</span>';
+  g=group();t=pz.tiles[g];h='';
+  for(i=0;i<t.length;i++)h+='<button data-t="'+g+'.'+i+'"'+(got.indexOf(g+'.'+i)>=0?' class="used"':'')+'>'+t[i]+'</button>';
+  $('tiles').innerHTML=h+'<button class="kd" data-t="del">ลบ</button>';}
+function letter(id){var p=id.split('.');return pz.tiles[+p[0]][+p[1]];}
+/* two words: the letters of one word at a time */
+function group(){var i,j=0,g=0;for(i=0;i<pz.a.length;i++)if(!pz.a[i].fix){g=pz.a[i].g;if(j===got.length)break;j++;}return g;}
+function tap(id){if(state!=='type')return;
+  if(id==='del')got.pop();else if(got.indexOf(id)<0)got.push(id);
+  var i,j=0,t='',n=0;for(i=0;i<pz.a.length;i++)if(!pz.a[i].fix)n++;
+  draw();if(got.length<n)return;
+  for(i=0;i<pz.a.length;i++)t+=pz.a[i].fix?pz.a[i].c:letter(got[j++]);
+  txt=t;check();}
 function hear(rate){speak([['en',cur.q.w,rate]]);}
-function typing(){state='type';txt='';hide($('keys'),false);hide($('fb'),true);hide($('next'),true);hide($('redo'),true);hide($('built'),false);draw();}
+var ASK=['','ฟังแล้วแตะตัวที่หายไป','ฟังแล้วแตะตัวอักษรเรียงเป็นคำ','ฟังแล้วเขียนคำเองทั้งคำ'];
+function typing(st){now=st;state='type';txt='';got=[];if(st<3)pz=puzzle(cur.q,st);
+  hide($('keys'),st<3);hide($('tiles'),st===3);hide($('fb'),true);hide($('next'),true);hide($('redo'),true);hide($('built'),false);
+  $('ask').innerHTML=(cur.n?'คำนี้กลับมาอีกครั้ง ':'')+ASK[st];
+  $('word').innerHTML=cur.q.th+(st===3&&cur.q.w.indexOf(' ')>0?'<small>มี 2 คำ อย่าลืมกดเว้นวรรค</small>':'');
+  draw();}
 function ask(){cur=queue[idx];fails=0;
-  $('prog').style.width=Math.round(idx/queue.length*100)+'%';$('score').innerHTML=score+' ดาว';
-  $('ask').innerHTML=cur.n?'คำนี้กลับมาอีกครั้ง ฟังแล้วเขียน':'ฟังแล้วเขียนคำภาษาอังกฤษ';
-  $('word').innerHTML=cur.q.th+(cur.q.w.indexOf(' ')>0?'<small>มี 2 คำ อย่าลืมกดเว้นวรรค</small>':'');
-  typing();hear();}
-function key(k){if(state!=='type')return;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';$('score').innerHTML='ถูก '+score+' คำ';
+  typing(cur.st);hear();}
+function key(k){if(state!=='type'||now!==3)return;
   if(k==='del')txt=txt.slice(0,-1);
   else if(k==='ok'){check();return;}
   else if(k===' '){if(txt&&txt.charAt(txt.length-1)!==' ')txt+=' ';}
@@ -5784,42 +5843,49 @@ function key(k){if(state!=='type')return;
   draw();}
 function check(){var t=txt.replace(/\s+$/,''),q=cur.q,right=t===q.w,first=cur.n===0&&fails===0;
   if(!t)return;
-  if(first){record(q.w,right);if(right)score++;}
-  hide($('keys'),true);hide($('fb'),false);$('score').innerHTML=score+' ดาว';
+  if(first){record(q,right,cur.st);if(right){score++;pts+=WT[cur.st];}}
+  hide($('keys'),true);hide($('tiles'),true);hide($('fb'),false);$('score').innerHTML='ถูก '+score+' คำ';
   if(right){state='done';$('built').innerHTML='<span class="good">'+q.w+' ✓</span>';
     var pr=rnd(PRAISE);$('pupGame').innerHTML=PUP('happy');
     $('msg').innerHTML='<b>'+pr+'</b><br><span class="syl">'+q.syl+'</span><br>'+q.th;
     hide($('next'),false);speak([['th',pr],['en',q.w]]);return;}
   state='wrong';fails++;
   if(fails===1){if(missed.indexOf(q)<0)missed.push(q);
-    if(cur.n<2)queue.splice(Math.min(idx+4,queue.length),0,{q:q,n:cur.n+1});}
+    if(cur.n<2)queue.splice(Math.min(idx+4,queue.length),0,{q:q,st:cur.st,n:cur.n+1});}
   var d=diff(t,q.w),o=rnd(OOPS);hide($('built'),true);
   $('pupGame').innerHTML=PUP('sad');
   $('msg').innerHTML='<b>'+o+'</b><br>ออกัสเขียน <span class="cmp">'+d.typed+'</span>คำที่ถูก <span class="cmp ok">'+d.word+'</span>แบ่งท่อน<br><span class="syl">'+q.syl+'</span>';
-  hide($('redo'),false);hide($('next'),fails<3);
+  hide($('redo'),false);hide($('next'),fails<2);
   speak([['th',o],['en',q.w],['en',q.w,0.5]]);}
 function next(){idx++;if(idx<queue.length)ask();else finish();}
 function finish(){quiet();
   var p=score/total,n=p>=0.9?3:(p>=0.6?2:1),s='',i,h;
   for(i=1;i<=3;i++)s+=i<=n?'★':'☆';$('stars').innerHTML=s;
+  var stars=Math.floor(pts/6),up=was&&open(+mode)>was&&stp===was;
   var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
   $('endTitle').innerHTML=t;
-  h='เขียนถูกตั้งแต่ครั้งแรก '+score+' จาก '+total+' คำ';
+  h='ถูกตั้งแต่ครั้งแรก '+score+' จาก '+total+' คำ';
   if(missed.length){h+='<br>คำที่ต้องฝึกอีก (เก็บไว้ในกองคำยากแล้ว)<br>';for(i=0;i<missed.length;i++)h+='<span class="kw">'+missed[i].w+'</span>';}
-  if(APP.addStars)h+=APP.addStars(score,'dt');
+  if(up)h+='<br><b class="upg">🎉 เปิดขั้น '+open(+mode)+' แล้ว! '+STEP[open(+mode)]+'</b>';
+  else if(was&&stp===was&&was<3)h+='<br>ถูกครบ '+PASS+' คำเมื่อไหร่ จะเปิดขั้น '+(was+1);
+  if(APP.addStars)h+=APP.addStars(stars,'dt');
+  $('again').innerHTML=up?'ไปขั้น '+open(+mode)+' เลย':'เล่นอีกรอบ';
   $('endText').innerHTML=h;$('pupEnd').innerHTML=PUP('happy');
   hide($('again'),mode==='hard'&&!only(isHard).length);
-  show('end');speak([['th',t]]);}
+  show('end');speak([['th',t+(up?' เปิดขั้นใหม่แล้ว':'')]]);}
 
 /* ---- pages ---- */
 function home(){quiet();state='';var h='',i,n=only(isHard).length;
-  for(i=0;i<SETS.length;i++){var k=0,j;for(j=0;j<ALL.length;j++)if(ALL[j].set===i&&isOk(ALL[j]))k++;
-    h+='<button class="mode" data-set="'+i+'">'+SETS[i][1]+' ชุด '+(i+1)+': '+SETS[i][0]+'<small>เขียนถูกแล้ว '+k+' จาก '+SETS[i][2].length+' คำ</small></button>';}
-  $('sets').innerHTML=h;$('hardN').innerHTML=n?'มี '+n+' คำ เขียนถูก 2 รอบ คำจะออกจากกอง':'ยังไม่มีคำยาก คำที่เขียนผิดจะมาอยู่ที่นี่';
+  for(i=0;i<SETS.length;i++){var u=open(i);
+    h+='<button class="mode" data-set="'+i+'">'+SETS[i][1]+' ชุด '+(i+1)+': '+SETS[i][0]+'<small>ขั้น '+u+' '+STEP[u]+' ถูกแล้ว '+count(i,u)+' จาก 10 คำ</small></button>';}
+  $('sets').innerHTML=h;$('hardN').innerHTML=n?'มี '+n+' คำ ทำถูก 2 รอบ คำจะออกจากกอง':'ยังไม่มีคำยาก คำที่ผิดจะมาอยู่ที่นี่';
   $('hard').disabled=!n;$('hard').style.opacity=n?'':'.5';show('home');}
 function cards(s){setNo=s;var h='',i;$('sumTitle').innerHTML='ชุด '+(s+1)+': '+SETS[s][0];
   for(i=0;i<ALL.length;i++)if(ALL[i].set===s)h+='<div class="rule pcard" data-i="'+i+'"><span class="syl">'+ALL[i].syl+'</span><br>🔊 '+ALL[i].th+'</div>';
-  $('sumBody').innerHTML=h;show('sum');}
+  $('sumBody').innerHTML=h;var u=open(s);h='';
+  for(i=1;i<=3;i++)h+='<button class="mode'+(i===u?' nowst':'')+'" data-st="'+i+'"'+(i>u?' disabled style="opacity:.5"':'')+'>'+(i>u?'🔒 ':'')+'ขั้น '+i+': '+STEP[i]+
+    '<small>'+(i>u?'ทำขั้น '+(i-1)+' ให้ถูก '+PASS+' คำก่อน':'ถูกแล้ว '+count(s,i)+' จาก 10 คำ')+'</small></button>';
+  $('steps').innerHTML=h;show('sum');}
 function on(id,f){$(id).addEventListener('click',f,false);}
 function btn(t,stop){while(t&&t!==stop){if(t.tagName==='BUTTON')return t;t=t.parentNode;}return null;}
 
@@ -5832,21 +5898,25 @@ function btn(t,stop){while(t&&t!==stop){if(t.tagName==='BUTTON')return t;t=t.par
   var last=0;
   $('keys').addEventListener('touchstart',function(e){var b=btn(e.target,this);if(!b)return;e.preventDefault();last=new Date().getTime();key(b.getAttribute('data-k'));},false);
   $('keys').addEventListener('click',function(e){var b=btn(e.target,this);if(b&&new Date().getTime()-last>700)key(b.getAttribute('data-k'));},false);
-  document.addEventListener('keydown',function(e){if(state!=='type'||/hidden/.test(document.getElementById('subj-dt').className)||e.ctrlKey||e.metaKey||e.altKey)return;
+  $('tiles').addEventListener('touchstart',function(e){var b=btn(e.target,this);if(!b)return;e.preventDefault();last=new Date().getTime();tap(b.getAttribute('data-t'));},false);
+  $('tiles').addEventListener('click',function(e){var b=btn(e.target,this);if(b&&new Date().getTime()-last>700)tap(b.getAttribute('data-t'));},false);
+  document.addEventListener('keydown',function(e){if(state!=='type'||now!==3||/hidden/.test(document.getElementById('subj-dt').className)||e.ctrlKey||e.metaKey||e.altKey)return;
     var k=e.key||'';if(/^[a-z ]$/i.test(k))k=k.toLowerCase();else if(k==='Backspace')k='del';else if(k==='Enter')k='ok';else return;
     e.preventDefault();key(k);},false);})();
 $('pupHome').innerHTML=PUP('happy');
 $('home').addEventListener('click',function(e){var b=btn(e.target,this);if(!b||b.disabled)return;
-  if(b.getAttribute('data-set'))cards(+b.getAttribute('data-set'));else if(b.getAttribute('data-dm'))start(b.getAttribute('data-dm'));},false);
+  if(b.getAttribute('data-set'))cards(+b.getAttribute('data-set'));else if(b.getAttribute('data-dm'))start(b.getAttribute('data-dm'),0);},false);
 $('sumBody').addEventListener('click',function(e){var t=e.target;while(t&&t!==this){if(t.getAttribute('data-i')){var q=ALL[+t.getAttribute('data-i')];speak([['en',q.w],['en',q.w,0.5]]);return;}t=t.parentNode;}},false);
 on('back',function(){quiet();state='';APP.go('app-home');});
 on('home1',home);on('home2',home);on('home3',home);
-on('go1',function(){start(setNo);});on('go2',function(){start(setNo);});
-on('again',function(){start(mode);});on('next',next);
-on('redo',function(){typing();hear();});
+on('steps',function(e){var b=btn(e.target,this);if(b&&!b.disabled)start(String(setNo),+b.getAttribute('data-st'));});
+on('go2',function(){start(String(setNo),open(setNo));});
+on('again',function(){start(mode,was&&stp===was?open(+mode):stp);});on('next',next);
+/* after a mistake the same word comes one step easier */
+on('redo',function(){typing(Math.max(1,now-1));hear();});
 on('say',function(){hear();});on('slow-say',function(){hear(0.4);});
 APP.dtHome=home;
-APP._dt={ALL:ALL,SETS:SETS,build:build,diff:diff,cur:function(){return cur?{w:cur.q.w,n:cur.n,state:state}:null;}};
+APP._dt={ALL:ALL,SETS:SETS,build:build,diff:diff,cur:function(){return cur?{w:cur.q.w,n:cur.n,st:now,state:state,pz:pz,got:got}:null;},puzzle:puzzle,open:open,start:start};
 /* ===== end Dictation ===== */
 })();
 </script>
