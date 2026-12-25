@@ -251,6 +251,31 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 .subj.sci{background:#ffe2a8}.tiles4 .subj.sci{background:#f39c12}#sc-choices.tiles{text-align:center}
 .subj.ie{background:#d6f0ff}.tiles4 .subj.ie{background:#2e86de}#ie-choices.tiles{text-align:center}
 #ss-story.hidden{display:none}
+/* dt css */
+.subj.dt{background:#f3e3d3}.tiles4 .subj.dt{background:#8d5524}
+#dt-game .card{padding:10px 12px;margin-bottom:12px}
+#dt-game .top{margin-bottom:8px}
+#dt-word{font-size:26px;color:#2b2160;line-height:1.3;margin:2px 0 8px}
+#dt-word small{display:block;font-size:15px;font-weight:normal;color:#e2553f}
+#dt-built{font-size:32px;letter-spacing:2px;min-height:62px;padding:6px;margin-bottom:12px}
+#dt-built .good{color:#1f9d55}
+#dt-built u{text-decoration:none;border-bottom:4px solid #c9c2e8;margin:0 3px}
+#dt-built .cur{display:inline-block;width:3px;height:30px;background:#ff6f91;vertical-align:middle;margin-left:2px}
+#dt-keys .kr{text-align:center;white-space:nowrap;margin-bottom:8px;font-size:0}
+#dt-keys button{display:inline-block;width:9.4%;min-height:48px;margin:0 .3%;padding:0;font-size:23px;font-weight:bold;border-width:2px;border-radius:10px;-webkit-box-shadow:0 3px 0 #2b2160;box-shadow:0 3px 0 #2b2160;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#dt-keys .kd{width:18%;font-size:18px;background:#ffd6d0}
+#dt-keys .ks{width:48%;font-size:18px;background:#e9f1ff}
+#dt-keys .ko{width:48%;font-size:21px;background:#1f9d55;color:#fff}
+#subj-dt .syl{font-size:26px;font-weight:bold;color:#4a8cff}
+#subj-dt .syl i{font-style:normal;color:#b9b0e0;margin:0 2px}
+#subj-dt em{font-style:normal;color:#e6336a}
+#subj-dt .cmp{display:block;font-size:22px;line-height:1.3;font-weight:bold;word-wrap:break-word}
+#dt-msg .syl{font-size:22px}
+#subj-dt .cmp s{color:#e2553f}
+#subj-dt .cmp.ok{color:#1f9d55}
+#dt-redo{background:#4a8cff}
+@media (max-height:600px){#dt-keys button{min-height:43px}#dt-keys .kr{margin-bottom:6px}#dt-game .card{padding:6px 10px;margin-bottom:8px}#dt-game .bar{margin-bottom:8px}#dt-built{min-height:50px;padding:2px;margin-bottom:8px}}
+/* dt css end */
 </style>
 </head>
 <body class="onhome">
@@ -274,6 +299,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj sst" data-subj="subj-ss"><span class="em">🗺️</span><span class="tx">Social Studies<small>Needs and Wants, Producer Distributor Consumer</small></span></button>
   <button class="subj sci" data-subj="subj-sc"><span class="em">🔬</span><span class="tx">Science<small>Sources of Light, Colours of a Rainbow</small></span></button>
   <button class="subj ie" data-subj="subj-ie"><span class="em">🌦️</span><span class="tx">Interactive English<small>Weather, Food, Clothing, I like / I don't like</small></span></button>
+  <button class="subj dt" data-subj="subj-dt"><span class="em">✏️</span><span class="tx">Dictation<small>ฟังแล้วเขียนคำอังกฤษ 60 คำ</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   <button class="subj tl" data-subj="subj-tl"><span class="em">📖</span><span class="tx">ภาษาไทย<small>คำนาม คำกริยา คำสรรพนาม ชนิดของประโยค</small></span></button>
   <button class="subj he" data-subj="subj-he"><span class="em">🍎</span><span class="tx">สุขศึกษา<small>สุขภาพที่ดี 3 ป. 3 ส. ดูแลตัวเอง ฉลากยา</small></span></button>
@@ -641,6 +667,58 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 
 </div>
 
+<!-- dt:start -->
+<div id="subj-dt" class="hidden">
+
+<div id="dt-home">
+  <div class="top"><button class="small" id="dt-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="dt-pupHome"></div>
+  <h1>Dictation</h1>
+  <p>ออกัส ฟังเสียง แล้วเขียนคำให้ถูกทุกตัวนะ! เลือกชุด ดูคำก่อน แล้วค่อยเริ่มเขียน</p>
+  <div id="dt-sets"></div>
+  <button class="mode" id="dt-hard" data-dm="hard">🔥 กองคำยาก<small id="dt-hardN"></small></button>
+  <button class="mode big" data-dm="mix">ซ้อมสอบรวม<small>สุ่ม 15 คำจากทุกชุด</small></button>
+  <p class="note">สำหรับคุณพ่อคุณแม่: 60 คำจากการ์ด 6 ชุด ได้ดาวเฉพาะคำที่เขียนถูกตั้งแต่ครั้งแรก คำที่ผิดจะวนกลับมาในรอบเดียวกัน และเก็บไว้ในกองคำยาก</p>
+</div>
+
+<div id="dt-game" class="hidden">
+  <div class="top"><button class="small" id="dt-home1">หน้าแรก</button><span class="score" id="dt-score">0 ดาว</span></div>
+  <div class="bar"><i id="dt-prog"></i></div>
+  <div class="card">
+    <div class="ask" id="dt-ask"></div>
+    <div class="word" id="dt-word"></div>
+    <button class="small" id="dt-say">🔊 ฟังคำ</button>
+    <button class="small" id="dt-slow-say">🐢 ฟังช้า ๆ</button>
+  </div>
+  <div class="built" id="dt-built"></div>
+  <div id="dt-keys"></div>
+  <div class="fb hidden" id="dt-fb"><div class="pupbox" id="dt-pupGame"></div><div class="msg" id="dt-msg"></div></div>
+  <button class="next hidden" id="dt-redo">จำได้แล้ว เขียนอีกครั้ง</button>
+  <button class="next hidden" id="dt-next">คำต่อไป</button>
+</div>
+
+<div id="dt-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="dt-pupEnd"></div>
+    <h1 id="dt-endTitle">เก่งมาก ออกัส!</h1>
+    <div class="stars" id="dt-stars"></div>
+    <p id="dt-endText"></p>
+  </div>
+  <button class="next" id="dt-again">เล่นอีกรอบ</button>
+  <button id="dt-home2">กลับหน้าแรก</button>
+</div>
+
+<div id="dt-sum" class="hidden">
+  <div class="top"><button class="small" id="dt-home3">หน้าแรก</button></div>
+  <h1 id="dt-sumTitle"></h1>
+  <p>แตะที่คำเพื่อฟังเสียง ตัวสีชมพูคือจุดที่พลาดง่าย จำให้ดีนะ</p>
+  <button class="next" id="dt-go1">พร้อมแล้ว เริ่มเขียน</button>
+  <div id="dt-sumBody"></div>
+  <button class="next" id="dt-go2">พร้อมแล้ว เริ่มเขียน</button>
+</div>
+
+</div>
+<!-- dt:end -->
 <div id="subj-soon" class="hidden">
   <div class="top"><button class="small" id="soon-back">← เลือกวิชา</button></div>
   <div class="card"><div class="pupbox" id="soon-pup"></div><h1 id="soon-title"></h1><p>วิชานี้กำลังเตรียมบทเรียนอยู่นะ ออกัส<br>เร็ว ๆ นี้จะมีเกมให้เล่นแน่นอน!</p></div>
@@ -978,7 +1056,7 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-he','subj-soon'],BG={'subj-he':'#dde6f2','subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-he','subj-dt','subj-soon'],BG={'subj-dt':'#f3e3d3','subj-he':'#dde6f2','subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
@@ -993,6 +1071,7 @@ function PUP(mood){
     if(id==='subj-ss'&&APP.ssHome)APP.ssHome();
     if(id==='subj-sc'&&APP.scHome)APP.scHome();
     if(id==='subj-ie'&&APP.ieHome)APP.ieHome();
+    if(id==='subj-dt'&&APP.dtHome)APP.dtHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
   document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
@@ -5604,11 +5683,180 @@ APP._heCur=function(){return cur;};
 </script>
 <script>
 (function(){
+/* ===== Dictation (dt) ===== */
+/* 60 คำจากการ์ด 6 ชุดที่คุณพ่อส่ง (25 ธ.ค. 2569)
+   แต่ละคำ: [แบ่งท่อนด้วย - และ [ ] = จุดที่พลาดง่าย, คำแปล]  ช่องว่าง = สองคำ
+   condition: การ์ดพิมพ์ใต้รูปผิดเป็น "ปัญหา" ที่ถูกคือ เงื่อนไข */
+var SETS=[
+ ['Interactive English','🌈',[
+  ['rain-b[ow]','สายรุ้ง'],['s[c]arf','ผ้าพันคอ'],['spin-a[ch]','ผักโขม'],['ox-[y]-gen','ออกซิเจน'],['fa-m[ou]s','มีชื่อเสียง โด่งดัง'],
+  ['yes-t[er]-day','เมื่อวานนี้'],['res-t[au]-rant','ร้านอาหาร'],['hun-gr[y]','หิว'],['[c]in-e-ma','โรงภาพยนตร์'],['w[ea]th-er','สภาพอากาศ']]],
+ ['Math','➗',[
+  ['frac-[tion]','เศษส่วน'],['c[y]l-in-der','ทรงกระบอก'],['h[ou]r hand','เข็มสั้น เข็มชั่วโมง'],['min-[ute]','นาที'],['sem-i-[c]ir-[cle]','ครึ่งวงกลม'],
+  ['ha[l]ves','ครึ่ง ๆ หลายอัน'],['mon-[ey]','เงิน'],['clo[ck]','นาฬิกา'],['q[ua]r-ter [c]ir-[cle]','หนึ่งในสี่ส่วนของวงกลม'],['s[ph]ere','ทรงกลม']]],
+ ['Science','🔬',[
+  ['ar-ti-fi-[cial] s[our]ce','แหล่งที่มนุษย์สร้างขึ้น'],['li[gh]t s[our]ce','แหล่งกำเนิดแสง'],['re-flec-[tion]','การสะท้อน'],['re-frac-[tion]','การหักเห'],['trans-p[a]r-ent','โปร่งใส'],
+  ['trans-lu-[c]ent','โปร่งแสง'],['str[aigh]t line','เส้นตรง'],['pu[sh]','ผลัก'],['s[quee]ze','บีบ'],['stre[tch]','ยืด']]],
+ ['Social Studies','🏠',[
+  ['e-[c]o-nom-i[cs]','เศรษฐศาสตร์'],['n[ee]d','ความจำเป็น'],['s[ur]-vive','รอดชีวิต'],['shel-t[er]','ที่อยู่อาศัย'],['pro-du[c]-er','ผู้ผลิต'],
+  ['dis-trib-u-t[or]','ผู้จัดจำหน่าย'],['con-s[u]m-er','ผู้บริโภค'],['bu[dg]-et','งบประมาณ'],['sav-ing','การออม'],['in-com[e]','รายได้']]],
+ ['Technology','🛠️',[
+  ['h[ou]se-hold [ch]ores','งานบ้าน'],['e-[qui]p-ment','อุปกรณ์ เครื่องมือ (ค้อน ไขควง)'],['vac-[uu]m','เครื่องดูดฝุ่น'],['dus[t]-pan','ที่ตักผง'],['ex-plor[e]','สำรวจ ค้นหา'],
+  ['in-[n]o-va-[tion]','นวัตกรรม'],['sat-e[l]-[l]ite','ดาวเทียม'],['co[n]-[n]ect','เชื่อมต่อ'],['sp[ee]d','ความเร็ว'],['for-w[ar]d','ไปข้างหน้า']]],
+ ['Computer Science','💻',[
+  ['s[y]m-bol','สัญลักษณ์'],['de-si[g]n','การออกแบบ'],['se-[que]nce','ลำดับขั้นตอน'],['dec-[o]-rate','ตกแต่ง'],['fold-[er]','โฟลเดอร์'],
+  ['pu[z]-[z]le','ปริศนา'],['in-for-ma-[tion]','ข้อมูล'],['de-vi[ce]','อุปกรณ์ (มือถือ แท็บเล็ต)'],['prob-l[e]m','ปัญหา'],['con-di-[tion]','เงื่อนไข']]]
+];
+function $(id){return document.getElementById('dt-'+id);}
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ดูตัวที่พลาดก่อน','เกือบแล้ว ดูตัวสีแดงนะ','ค่อย ๆ ดูนะ ออกัสทำได้!'];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---- words ---- */
+var ALL=[];
+(function(){for(var s=0;s<SETS.length;s++)for(var i=0;i<SETS[s][2].length;i++){var r=SETS[s][2][i];
+  ALL.push({set:s,w:r[0].replace(/[\-\[\]]/g,''),th:r[1],
+    syl:r[0].replace(/-/g,'<i>·</i>').replace(/\[/g,'<em>').replace(/\]/g,'</em>')});}})();
+
+/* ---- progress of each word: ok = last first try was right, need = right answers still needed to leave the hard pile ---- */
+var KEY='dtWord1',MEM={};
+function load(){try{var r=window.localStorage.getItem(KEY);if(r)MEM=JSON.parse(r)||{};}catch(e){}return MEM;}
+function record(w,right){var o=load(),r=o[w]||{ok:0,need:0};if(right){r.ok=1;if(r.need>0)r.need--;}else{r.ok=0;r.need=2;}
+  o[w]=r;MEM=o;try{window.localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function isOk(q){var r=load()[q.w];return !!(r&&r.ok);}
+function isHard(q){var r=load()[q.w];return !!(r&&r.need>0);}
+function only(f){var o=[],i;for(i=0;i<ALL.length;i++)if(f(ALL[i]))o.push(ALL[i]);return o;}
+
+/* ---- voices ---- */
+var EV=null,TV=null,SEQ=0;
+function pickEn(){try{var vs=window.speechSynthesis.getVoices()||[],i,j,pref=['Samantha','Alex','Ava','Allison','Susan','Karen','Daniel','Google US English','Microsoft Aria','Microsoft Zira'];
+  for(j=0;j<pref.length;j++){for(i=0;i<vs.length;i++){if(vs[i].name.indexOf(pref[j])===0&&/^en/i.test(vs[i].lang))return vs[i];}}
+  for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+/* list of [lang, text, rate], played one after another */
+function speak(list){try{window.speechSynthesis.cancel();var my=++SEQ,k=0;
+  function go(){if(my!==SEQ||k>=list.length)return;var p=list[k++],u=new SpeechSynthesisUtterance(p[1]),done=false;
+    if(p[0]==='en'){EV=EV||pickEn();u.lang=EV?EV.lang:'en-US';if(EV)u.voice=EV;u.rate=p[2]||0.8;}
+    else{TV=TV||pickTh();u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;}
+    u.onend=u.onerror=function(){if(done)return;done=true;setTimeout(go,150);};window.speechSynthesis.speak(u);}
+  go();}catch(e){}}
+function quiet(){try{SEQ++;window.speechSynthesis.cancel();}catch(e){}}
+
+/* ---- compare what August wrote with the word (longest common letters) ---- */
+function diff(a,b){var n=a.length,m=b.length,L=[],i,j,x='',y='';
+  for(i=n;i>=0;i--){L[i]=[];for(j=m;j>=0;j--)L[i][j]=(i===n||j===m)?0:(a.charAt(i)===b.charAt(j)?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]));}
+  function sp(c){return c===' '?'␣':c;}
+  i=0;j=0;while(i<n||j<m){
+    if(i<n&&j<m&&a.charAt(i)===b.charAt(j)){x+=a.charAt(i);y+=b.charAt(j);i++;j++;}
+    else if(j>=m||(i<n&&L[i+1][j]>=L[i][j+1])){x+='<s>'+sp(a.charAt(i))+'</s>';i++;}
+    else{y+='<em>'+sp(b.charAt(j))+'</em>';j++;}}
+  return {typed:x,word:y};}
+
+/* ---- rounds ---- */
+function build(m){
+  if(m==='hard')return shuffle(only(isHard)).slice(0,15);
+  if(m==='mix'){var a=shuffle(only(isHard)).slice(0,5),
+      b=shuffle(only(function(q){return !isHard(q)&&!isOk(q);})),c=shuffle(only(function(q){return !isHard(q)&&isOk(q);}));
+    return shuffle(a.concat(b,c).slice(0,15));}
+  return shuffle(only(function(q){return q.set===+m;}));}
+
+var mode,queue,idx,score,total,missed,cur,txt='',state='',fails=0,setNo=0;
+function show(id){var s=['home','game','end','sum'];for(var i=0;i<s.length;i++)hide($(s[i]),s[i]!==id);window.scrollTo(0,0);}
+function start(m){var qs=build(m),i;if(!qs.length){home();return;}
+  mode=m;queue=[];for(i=0;i<qs.length;i++)queue.push({q:qs[i],n:0});
+  total=queue.length;idx=0;score=0;missed=[];show('game');ask();}
+function draw(){$('built').innerHTML=(txt?txt.replace(/ /g,'<u>&nbsp;</u>'):'')+(state==='type'?'<b class="cur"></b>':'');}
+function hear(rate){speak([['en',cur.q.w,rate]]);}
+function typing(){state='type';txt='';hide($('keys'),false);hide($('fb'),true);hide($('next'),true);hide($('redo'),true);hide($('built'),false);draw();}
+function ask(){cur=queue[idx];fails=0;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';$('score').innerHTML=score+' ดาว';
+  $('ask').innerHTML=cur.n?'คำนี้กลับมาอีกครั้ง ฟังแล้วเขียน':'ฟังแล้วเขียนคำภาษาอังกฤษ';
+  $('word').innerHTML=cur.q.th+(cur.q.w.indexOf(' ')>0?'<small>มี 2 คำ อย่าลืมกดเว้นวรรค</small>':'');
+  typing();hear();}
+function key(k){if(state!=='type')return;
+  if(k==='del')txt=txt.slice(0,-1);
+  else if(k==='ok'){check();return;}
+  else if(k===' '){if(txt&&txt.charAt(txt.length-1)!==' ')txt+=' ';}
+  else if(txt.length<22)txt+=k;
+  draw();}
+function check(){var t=txt.replace(/\s+$/,''),q=cur.q,right=t===q.w,first=cur.n===0&&fails===0;
+  if(!t)return;
+  if(first){record(q.w,right);if(right)score++;}
+  hide($('keys'),true);hide($('fb'),false);$('score').innerHTML=score+' ดาว';
+  if(right){state='done';$('built').innerHTML='<span class="good">'+q.w+' ✓</span>';
+    var pr=rnd(PRAISE);$('pupGame').innerHTML=PUP('happy');
+    $('msg').innerHTML='<b>'+pr+'</b><br><span class="syl">'+q.syl+'</span><br>'+q.th;
+    hide($('next'),false);speak([['th',pr],['en',q.w]]);return;}
+  state='wrong';fails++;
+  if(fails===1){if(missed.indexOf(q)<0)missed.push(q);
+    if(cur.n<2)queue.splice(Math.min(idx+4,queue.length),0,{q:q,n:cur.n+1});}
+  var d=diff(t,q.w),o=rnd(OOPS);hide($('built'),true);
+  $('pupGame').innerHTML=PUP('sad');
+  $('msg').innerHTML='<b>'+o+'</b><br>ออกัสเขียน <span class="cmp">'+d.typed+'</span>คำที่ถูก <span class="cmp ok">'+d.word+'</span>แบ่งท่อน<br><span class="syl">'+q.syl+'</span>';
+  hide($('redo'),false);hide($('next'),fails<3);
+  speak([['th',o],['en',q.w],['en',q.w,0.5]]);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){quiet();
+  var p=score/total,n=p>=0.9?3:(p>=0.6?2:1),s='',i,h;
+  for(i=1;i<=3;i++)s+=i<=n?'★':'☆';$('stars').innerHTML=s;
+  var t=n===3?'สุดยอดไปเลย ออกัส!':(n===2?'เก่งมาก ออกัส!':'พยายามได้ดีมาก ออกัส!');
+  $('endTitle').innerHTML=t;
+  h='เขียนถูกตั้งแต่ครั้งแรก '+score+' จาก '+total+' คำ';
+  if(missed.length){h+='<br>คำที่ต้องฝึกอีก (เก็บไว้ในกองคำยากแล้ว)<br>';for(i=0;i<missed.length;i++)h+='<span class="kw">'+missed[i].w+'</span>';}
+  if(APP.addStars)h+=APP.addStars(score,'dt');
+  $('endText').innerHTML=h;$('pupEnd').innerHTML=PUP('happy');
+  hide($('again'),mode==='hard'&&!only(isHard).length);
+  show('end');speak([['th',t]]);}
+
+/* ---- pages ---- */
+function home(){quiet();state='';var h='',i,n=only(isHard).length;
+  for(i=0;i<SETS.length;i++){var k=0,j;for(j=0;j<ALL.length;j++)if(ALL[j].set===i&&isOk(ALL[j]))k++;
+    h+='<button class="mode" data-set="'+i+'">'+SETS[i][1]+' ชุด '+(i+1)+': '+SETS[i][0]+'<small>เขียนถูกแล้ว '+k+' จาก '+SETS[i][2].length+' คำ</small></button>';}
+  $('sets').innerHTML=h;$('hardN').innerHTML=n?'มี '+n+' คำ เขียนถูก 2 รอบ คำจะออกจากกอง':'ยังไม่มีคำยาก คำที่เขียนผิดจะมาอยู่ที่นี่';
+  $('hard').disabled=!n;$('hard').style.opacity=n?'':'.5';show('home');}
+function cards(s){setNo=s;var h='',i;$('sumTitle').innerHTML='ชุด '+(s+1)+': '+SETS[s][0];
+  for(i=0;i<ALL.length;i++)if(ALL[i].set===s)h+='<div class="rule pcard" data-i="'+i+'"><span class="syl">'+ALL[i].syl+'</span><br>🔊 '+ALL[i].th+'</div>';
+  $('sumBody').innerHTML=h;show('sum');}
+function on(id,f){$(id).addEventListener('click',f,false);}
+function btn(t,stop){while(t&&t!==stop){if(t.tagName==='BUTTON')return t;t=t.parentNode;}return null;}
+
+(function(){var R=['qwertyuiop','asdfghjkl','zxcvbnm'],h='',i,j;
+  for(i=0;i<3;i++){h+='<div class="kr">';for(j=0;j<R[i].length;j++)h+='<button data-k="'+R[i].charAt(j)+'">'+R[i].charAt(j)+'</button>';
+    if(i===2)h+='<button class="kd" data-k="del">ลบ</button>';h+='</div>';}
+  h+='<div class="kr"><button class="ks" data-k=" ">เว้นวรรค</button><button class="ko" data-k="ok">ตรวจ</button></div>';
+  $('keys').innerHTML=h;
+  /* touchstart = instant keys and no double-tap zoom on old iPhones; click = mouse */
+  var last=0;
+  $('keys').addEventListener('touchstart',function(e){var b=btn(e.target,this);if(!b)return;e.preventDefault();last=new Date().getTime();key(b.getAttribute('data-k'));},false);
+  $('keys').addEventListener('click',function(e){var b=btn(e.target,this);if(b&&new Date().getTime()-last>700)key(b.getAttribute('data-k'));},false);
+  document.addEventListener('keydown',function(e){if(state!=='type'||/hidden/.test(document.getElementById('subj-dt').className)||e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key||'';if(/^[a-z ]$/i.test(k))k=k.toLowerCase();else if(k==='Backspace')k='del';else if(k==='Enter')k='ok';else return;
+    e.preventDefault();key(k);},false);})();
+$('pupHome').innerHTML=PUP('happy');
+$('home').addEventListener('click',function(e){var b=btn(e.target,this);if(!b||b.disabled)return;
+  if(b.getAttribute('data-set'))cards(+b.getAttribute('data-set'));else if(b.getAttribute('data-dm'))start(b.getAttribute('data-dm'));},false);
+$('sumBody').addEventListener('click',function(e){var t=e.target;while(t&&t!==this){if(t.getAttribute('data-i')){var q=ALL[+t.getAttribute('data-i')];speak([['en',q.w],['en',q.w,0.5]]);return;}t=t.parentNode;}},false);
+on('back',function(){quiet();state='';APP.go('app-home');});
+on('home1',home);on('home2',home);on('home3',home);
+on('go1',function(){start(setNo);});on('go2',function(){start(setNo);});
+on('again',function(){start(mode);});on('next',next);
+on('redo',function(){typing();hear();});
+on('say',function(){hear();});on('slow-say',function(){hear(0.4);});
+APP.dtHome=home;
+APP._dt={ALL:ALL,SETS:SETS,build:build,diff:diff,cur:function(){return cur?{w:cur.q.w,n:cur.n,state:state}:null;}};
+/* ===== end Dictation ===== */
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
 var STK=['🐶','🐱','🐰','🐼','🦊','🐯','🦁','🐨','🐸','🐵','🐧','🐢','🐬','🐳','🦋','🐞','🦄','🐲','🦖','🚀','🏆','👑'];
-var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he'],NAMES={he:'สุขศึกษา',vt:'วิทยาศาสตร์',tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
+var SUBJ=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he','dt'],NAMES={dt:'Dictation',he:'สุขศึกษา',vt:'วิทยาศาสตร์',tl:'ภาษาไทย',en:'ภาษาอังกฤษ',hi:'ประวัติศาสตร์',zh:'ภาษาจีน',mt:'Math',kt:'คณิตศาสตร์',ss:'Social Studies',so:'สังคมศึกษา',sc:'Science',ie:'Interactive English'};
 var SUBJ1=['en','hi','zh','mt'];
 var DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function ds(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -5765,7 +6013,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he','dt'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
