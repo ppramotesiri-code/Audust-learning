@@ -307,6 +307,9 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #dt-parts .opts{overflow:hidden}
 #dt-parts .opts button{float:left;width:31.3%;margin:0 1% 12px;padding:6px 4px;min-height:98px;text-align:center;font-size:15px;line-height:1.25;border-width:2px;border-radius:14px;-webkit-box-shadow:0 3px 0 #2b2160;box-shadow:0 3px 0 #2b2160}
 #dt-parts .opts b,#dt-parts .opts small{display:block}#dt-parts .opts .on{background:#ffe27a}
+#dt-tryN{color:#ffe27a;font-size:16px;font-weight:bold;padding:8px 6px}
+#dt-ask{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(20,16,50,.7);padding:0 18px}#dt-ask.hidden{display:none}
+#dt-ask .rule{max-width:380px;margin:0 auto;position:relative;top:22%;text-align:center;font-size:19px}#dt-ask .mode{text-align:center;margin:10px 0 0}
 /* dt css end */
 </style>
 </head>
@@ -736,7 +739,8 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 
 <div id="dt-tune" class="hidden">
   <div class="top"><button class="small" id="dt-home4">หน้าแรก</button><span class="score" id="dt-nuts"></span></div>
-  <div id="dt-show"><div id="dt-stage"></div><button class="next hidden" id="dt-buy"></button></div>
+  <div id="dt-show"><div id="dt-stage"></div><div id="dt-tryN" class="hidden"></div><button class="next hidden" id="dt-buy"></button></div>
+  <div id="dt-ask" class="hidden"><div class="rule"><p id="dt-askT"></p><button class="next" id="dt-askNo">กลับไปซื้อ</button><button class="mode" id="dt-askGo">ออกจากอู่</button></div></div>
   <h2 class="grp">เลือกรถ</h2>
   <div id="dt-cars"></div>
   <div id="dt-parts"></div>
@@ -5749,7 +5753,7 @@ var SETS=[
 var CARS=[['รถแดง',0,'#e8343f'],['รถแท็กซี่',7,'#ffc928'],['รถบัส',7.5,'#19a7a0'],['รถจี๊ป',7.5,'#4f8a3c'],['รถบรรทุก',8,'#3b7dd8'],['รถพยาบาล',8,'#f4f6fb'],['รถตำรวจ',8.5,'#2b3a67'],['รถดับเพลิง',8.5,'#d3202b'],['รถแข่ง',9,'#ff7a1a']];
 var RKEY='dtRace1',RM=null,R=null;
 function rload(){if(!RM){try{RM=JSON.parse(window.localStorage.getItem(RKEY)||'null');}catch(e){}if(!RM||typeof RM.beat!=='number')RM={beat:0,car:0};}
-  if(!RM.t)RM.t={};if(!RM.own)RM.own={};if(!RM.got)RM.got={};if(!RM.nut)RM.nut=0;return RM;}
+  if(!RM.t)RM.t={};if(!RM.wish)RM.wish={};if(!RM.own)RM.own={};if(!RM.got)RM.got={};if(!RM.nut)RM.nut=0;return RM;}
 function rsave(){try{window.localStorage.setItem(RKEY,JSON.stringify(RM));}catch(e){}}
 function raceStart(qs,key){var n=qs.length,o=rload(),all=o.beat>=CARS.length-1,r=o.beat+1,i,w=[],s=0,e=0;
   if(all)do{r=1+Math.floor(Math.random()*(CARS.length-1));}while(r===o.car);
@@ -5775,8 +5779,9 @@ function garage(){var o=rload(),h='',i;
   for(i=0;i<CARS.length;i++)h+='<button data-car="'+i+'"'+(i>o.beat?' disabled':'')+' class="'+(i===o.car?'on':'')+'">'+pic(i,42,i>o.beat)+'</button>';
   $('cars').innerHTML=h;
   $('mine').innerHTML=spic(o.car,o.t,'190px');$('nutN').innerHTML='🔩 '+o.nut;
-  $('rival').innerHTML=o.beat<CARS.length-1?'คู่แข่งคันต่อไป: '+CARS[o.beat+1][0]+' แข่งชนะแล้วได้ขับเลย':'ได้รถครบทุกคันแล้ว สุดยอด!';}
-function pickCar(i){var o=rload();if(i<=o.beat){o.car=i;rsave();if(!TRY)TRY={on:{},last:''};tunePage();}}
+  $('rival').innerHTML=o.beat<CARS.length-1?'คู่แข่งคันต่อไป: '+CARS[o.beat+1][0]+' แข่งชนะแล้วได้ขับเลย':'ได้รถครบทุกคันแล้ว สุดยอด!';
+  i=wishes();if(i.n)$('rival').innerHTML+='<br>👀 ในอู่มีของที่ลองไว้ '+i.n+' ชิ้น ยังไม่ได้ซื้อ';}
+function pickCar(i){var o=rload();if(i<=o.beat){o.car=i;rsave();if(!TRY)TRY={on:o.wish,last:'',fresh:0};tunePage();}}
 
 /* ---- car tuning (parent, Dec 30: ออกัสชอบแต่งรถ) ----
    Winning a race of 10+ words pays nuts (🔩): step 1 = 1, step 2 = 2, step 3 = 3, mixed rounds = the average.
@@ -5907,12 +5912,17 @@ function stagePic(i,t){var v=mk(1020,600),c=v.getContext('2d'),S=side(i,t,3,1),B
 function copy(t){var o={},k;for(k in t)o[k]=t[k];return o;}
 function owned(k,v){return !v||!!rload().own[k+v];}
 /* garage page: tap a part to try it on, then buy it */
-function tune(){TRY={on:{},last:''};tunePage();show('tune');}
+/* parts being tried stay on the car in the garage (saved as wish), but only bought parts are ever in o.t, the car that races */
+function wishes(){var w=rload().wish,k,q,n=0,s=0;for(k in w){q=part(k);if(q&&q[2][w[k]]&&!owned(k,w[k])){n++;s+=q[2][w[k]][1];}else delete w[k];}return {n:n,sum:s};}
+/* leaving with something new on trial: say clearly that it is not bought yet */
+function leave(){var o=rload(),t=wishes();if(!TRY||!TRY.fresh||!t.n){home();return;}TRY.fresh=0;
+  $('askT').innerHTML='<b>ยังไม่ได้ซื้อ '+t.n+' ชิ้น</b><br>ตอนแข่งจะเห็นเฉพาะของที่ซื้อแล้ว<br>ของที่ลองใส่จะรออยู่ในอู่<br>'+(o.nut>=t.sum?'มี '+o.nut+' 🔩 ซื้อได้ครบเลย ('+t.sum+' 🔩)':'ทั้งหมด '+t.sum+' 🔩 ตอนนี้มี '+o.nut+' 🔩');hide($('ask'),false);}
+function tune(){wishes();TRY={on:rload().wish,last:'',fresh:0};TRY.last=anyTry();hide($('ask'),true);tunePage();show('tune');}
 function tunePage(){var o=rload(),t=copy(o.t),h='',i,j,p,q,u,k;for(k in TRY.on)t[k]=TRY.on[k];
   $('nuts').innerHTML='🔩 '+o.nut;
   $('stage').innerHTML='<img alt="" src="'+stagePic(o.car,t)+'">';
   if(TRY.last){k=TRY.last;q=part(k)[2][TRY.on[k]];var nm=(k==='paint'?'สี':(/glow|head|tail/.test(k)&&!/^ไฟ/.test(q[0])?part(k)[1]:''))+q[0];$('buy').innerHTML=o.nut>=q[1]?'ซื้อ'+nm+' '+q[1]+' 🔩':nm+' ขาดอีก '+(q[1]-o.nut)+' 🔩';$('buy').disabled=o.nut<q[1];}
-  hide($('buy'),!TRY.last);
+  hide($('buy'),!TRY.last);k=wishes();$('tryN').innerHTML='👀 ลองใส่อยู่ '+k.n+' ชิ้น ยังไม่ได้ซื้อ (รวม '+k.sum+' 🔩)';hide($('tryN'),!k.n);
   for(i=0;i<PARTS.length;i++){p=PARTS[i];h+='<h2 class="grp">'+p[1]+'</h2><div class="opts">';
     for(j=0;j<p[2].length;j++){u=copy(t);u[p[0]]=j;var on=(t[p[0]]||0)===j;
       h+='<button data-k="'+p[0]+'" data-v="'+j+'"'+(on?' class="on"':'')+'>'+'<img alt="" src="'+thumb(o.car,u,p[0])+'"><b>'+p[2][j][0]+'</b><small>'+(owned(p[0],j)?((o.t[p[0]]||0)===j?'✓ ใส่อยู่':'มีแล้ว'):p[2][j][1]+' 🔩'+(TRY.on[p[0]]===j?' ลองอยู่':''))+'</small></button>';}
@@ -5923,10 +5933,10 @@ function tunePage(){var o=rload(),t=copy(o.t),h='',i,j,p,q,u,k;for(k in TRY.on)t
 /* TRY.on = every part being tried (kind: number), so trying one never takes another off; TRY.last = the one the buy button is about */
 function anyTry(){for(var k in TRY.on)return k;return '';}
 function tryOn(k,v){var o=rload();if(owned(k,v)){o.t[k]=v;rsave();delete TRY.on[k];}
-  else if(TRY.on[k]===v)delete TRY.on[k];else{TRY.on[k]=v;TRY.last=k;}
-  if(!TRY.on[TRY.last])TRY.last=anyTry();tunePage();}
+  else if(TRY.on[k]===v)delete TRY.on[k];else{TRY.on[k]=v;TRY.last=k;TRY.fresh=1;}
+  if(!TRY.on[TRY.last])TRY.last=anyTry();rsave();tunePage();}
 function buy(){var o=rload(),k=TRY&&TRY.last,v,q;if(!k)return;v=TRY.on[k];if(!v||owned(k,v))return;q=part(k)[2][v];if(o.nut<q[1])return;
-  o.nut-=q[1];o.own[k+v]=1;o.t[k]=v;rsave();delete TRY.on[k];TRY.last=anyTry();beep([523,659,784,1046]);tunePage();}
+  o.nut-=q[1];o.own[k+v]=1;o.t[k]=v;delete TRY.on[k];rsave();TRY.last=anyTry();beep([523,659,784,1046]);tunePage();}
 
 /* ---- the evening scene (parent, Dec 30: make it look like a film) ----
    WebGL behind the 2D canvas. Four passes: mirror (sky and trees upside down, for water), mask (red = shade, green = tyre marks),
@@ -6474,7 +6484,7 @@ $('home').addEventListener('click',function(e){var b=btn(e.target,this);if(!b||b
 $('sumBody').addEventListener('click',function(e){var t=e.target;while(t&&t!==this){if(t.getAttribute('data-i')){var q=ALL[+t.getAttribute('data-i')];speak([['en',q.w],['en',q.w,0.5]]);return;}t=t.parentNode;}},false);
 on('back',function(){quiet();state='';APP.go('app-home');});
 on('home1',home);on('home2',home);on('home3',home);
-on('home4',home);on('buy',buy);on('gotune2',tune);
+on('home4',leave);on('askGo',home);on('askNo',function(){hide($('ask'),true);});on('buy',buy);on('gotune2',tune);
 on('cars',function(e){var b=btn(e.target,this);if(b&&!b.disabled)pickCar(+b.getAttribute('data-car'));});
 on('parts',function(e){var b=btn(e.target,this);if(b)tryOn(b.getAttribute('data-k'),+b.getAttribute('data-v'));});
 on('steps',function(e){var b=btn(e.target,this);if(b&&!b.disabled)start(String(setNo),+b.getAttribute('data-st'));});
