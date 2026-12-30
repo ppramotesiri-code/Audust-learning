@@ -740,7 +740,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h2 class="grp">เลือกรถ</h2>
   <div id="dt-cars"></div>
   <div id="dt-parts"></div>
-  <p class="note">แตะของแต่งเพื่อลองใส่ก่อนได้ แข่งชนะรอบ 10 คำขึ้นไปได้น็อต ขั้น 1 ได้ 1 ตัว ขั้น 2 ได้ 2 ตัว ขั้น 3 ได้ 3 ตัว ชุดและขั้นเดียวกันได้วันละครั้ง</p>
+  <p class="note">แตะของแต่งเพื่อลองใส่ได้หลายชิ้นพร้อมกัน แตะซ้ำเพื่อถอดออก ของที่ซื้อแล้วเท่านั้นที่ติดไปตอนแข่ง แข่งชนะรอบ 10 คำขึ้นไปได้น็อต ขั้น 1 ได้ 1 ตัว ขั้น 2 ได้ 2 ตัว ขั้น 3 ได้ 3 ตัว ชุดและขั้นเดียวกันได้วันละครั้ง</p>
 </div>
 
 <div id="dt-sum" class="hidden">
@@ -5776,7 +5776,7 @@ function garage(){var o=rload(),h='',i;
   $('cars').innerHTML=h;
   $('mine').innerHTML=spic(o.car,o.t,'190px');$('nutN').innerHTML='🔩 '+o.nut;
   $('rival').innerHTML=o.beat<CARS.length-1?'คู่แข่งคันต่อไป: '+CARS[o.beat+1][0]+' แข่งชนะแล้วได้ขับเลย':'ได้รถครบทุกคันแล้ว สุดยอด!';}
-function pickCar(i){var o=rload();if(i<=o.beat){o.car=i;rsave();if(TRY)TRY={k:'',v:0};tunePage();}}
+function pickCar(i){var o=rload();if(i<=o.beat){o.car=i;rsave();if(!TRY)TRY={on:{},last:''};tunePage();}}
 
 /* ---- car tuning (parent, Dec 30: ออกัสชอบแต่งรถ) ----
    Winning a race of 10+ words pays nuts (🔩): step 1 = 1, step 2 = 2, step 3 = 3, mixed rounds = the average.
@@ -5907,22 +5907,26 @@ function stagePic(i,t){var v=mk(1020,600),c=v.getContext('2d'),S=side(i,t,3,1),B
 function copy(t){var o={},k;for(k in t)o[k]=t[k];return o;}
 function owned(k,v){return !v||!!rload().own[k+v];}
 /* garage page: tap a part to try it on, then buy it */
-function tune(){TRY={k:'',v:0};tunePage();show('tune');}
-function tunePage(){var o=rload(),t=copy(o.t),h='',i,j,p,q,u,k;if(TRY.k)t[TRY.k]=TRY.v;
+function tune(){TRY={on:{},last:''};tunePage();show('tune');}
+function tunePage(){var o=rload(),t=copy(o.t),h='',i,j,p,q,u,k;for(k in TRY.on)t[k]=TRY.on[k];
   $('nuts').innerHTML='🔩 '+o.nut;
   $('stage').innerHTML='<img alt="" src="'+stagePic(o.car,t)+'">';
-  if(TRY.k){q=part(TRY.k)[2][TRY.v];$('buy').innerHTML=o.nut>=q[1]?'ซื้อ'+(TRY.k==='paint'?'สี':'')+q[0]+' '+q[1]+' 🔩':'ลองใส่อยู่ ขาดอีก '+(q[1]-o.nut)+' 🔩';$('buy').disabled=o.nut<q[1];}
-  hide($('buy'),!TRY.k);
+  if(TRY.last){k=TRY.last;q=part(k)[2][TRY.on[k]];var nm=(k==='paint'?'สี':(/glow|head|tail/.test(k)&&!/^ไฟ/.test(q[0])?part(k)[1]:''))+q[0];$('buy').innerHTML=o.nut>=q[1]?'ซื้อ'+nm+' '+q[1]+' 🔩':nm+' ขาดอีก '+(q[1]-o.nut)+' 🔩';$('buy').disabled=o.nut<q[1];}
+  hide($('buy'),!TRY.last);
   for(i=0;i<PARTS.length;i++){p=PARTS[i];h+='<h2 class="grp">'+p[1]+'</h2><div class="opts">';
-    for(j=0;j<p[2].length;j++){u=copy(o.t);u[p[0]]=j;var on=(TRY.k===p[0]?TRY.v:(o.t[p[0]]||0))===j;
-      h+='<button data-k="'+p[0]+'" data-v="'+j+'"'+(on?' class="on"':'')+'>'+'<img alt="" src="'+thumb(o.car,u,p[0])+'"><b>'+p[2][j][0]+'</b><small>'+(owned(p[0],j)?((o.t[p[0]]||0)===j?'✓ ใส่อยู่':'มีแล้ว'):p[2][j][1]+' 🔩')+'</small></button>';}
+    for(j=0;j<p[2].length;j++){u=copy(t);u[p[0]]=j;var on=(t[p[0]]||0)===j;
+      h+='<button data-k="'+p[0]+'" data-v="'+j+'"'+(on?' class="on"':'')+'>'+'<img alt="" src="'+thumb(o.car,u,p[0])+'"><b>'+p[2][j][0]+'</b><small>'+(owned(p[0],j)?((o.t[p[0]]||0)===j?'✓ ใส่อยู่':'มีแล้ว'):p[2][j][1]+' 🔩'+(TRY.on[p[0]]===j?' ลองอยู่':''))+'</small></button>';}
     h+='</div>';}
   $('parts').innerHTML=h;garage();
   /* old iPhones have little room for canvases: let the big car pictures go, the small ones are kept as text */
   for(k in SPR)if(/^[sb]\d/.test(k)){SPR[k].width=0;delete SPR[k];}}
-function tryOn(k,v){var o=rload();if(owned(k,v)){o.t[k]=v;rsave();TRY={k:'',v:0};}else TRY={k:k,v:v};tunePage();}
-function buy(){var o=rload(),q;if(!TRY||!TRY.k||owned(TRY.k,TRY.v))return;q=part(TRY.k)[2][TRY.v];if(o.nut<q[1])return;
-  o.nut-=q[1];o.own[TRY.k+TRY.v]=1;o.t[TRY.k]=TRY.v;rsave();TRY={k:'',v:0};beep([523,659,784,1046]);tunePage();}
+/* TRY.on = every part being tried (kind: number), so trying one never takes another off; TRY.last = the one the buy button is about */
+function anyTry(){for(var k in TRY.on)return k;return '';}
+function tryOn(k,v){var o=rload();if(owned(k,v)){o.t[k]=v;rsave();delete TRY.on[k];}
+  else if(TRY.on[k]===v)delete TRY.on[k];else{TRY.on[k]=v;TRY.last=k;}
+  if(!TRY.on[TRY.last])TRY.last=anyTry();tunePage();}
+function buy(){var o=rload(),k=TRY&&TRY.last,v,q;if(!k)return;v=TRY.on[k];if(!v||owned(k,v))return;q=part(k)[2][v];if(o.nut<q[1])return;
+  o.nut-=q[1];o.own[k+v]=1;o.t[k]=v;rsave();delete TRY.on[k];TRY.last=anyTry();beep([523,659,784,1046]);tunePage();}
 
 /* ---- the evening scene (parent, Dec 30: make it look like a film) ----
    WebGL behind the 2D canvas. Four passes: mirror (sky and trees upside down, for water), mask (red = shade, green = tyre marks),
@@ -6243,12 +6247,22 @@ function coin(c,V,k,gx,gy,q){var o=G.coins[k];if(!o||o.gone)return;var p=coinAt(
 function loop(ts){RAF=0;if(!G||/hidden/.test($('game').className))return;
   var dt=LAST?Math.min(0.05,(ts-LAST)/1000):0.016;SLOW=ts-LAST>30&&LAST?SLOW+1:Math.max(0,SLOW-1);LAST=ts;
   if(SLOW>40&&!LOCK){if(GL&&GS>0.75){GS=GS>1?1:0.75;SLOW=0;size();}else if(GL){GL=null;NOGL=1;GC.style.display='none';SLOW=0;}else if(CS>1){CS=1;SLOW=0;size();}}   /* old phone: fewer pixels, then the flat picture */
-  tick(dt);if(G&&!/hidden/.test($('game').className)){draw();RAF=window.requestAnimationFrame(loop);}}
+  tick(dt);if(G&&!/hidden/.test($('game').className)){draw();engine();RAF=window.requestAnimationFrame(loop);}}
 function run(){if(!CV){CV=$('road');CX=CV.getContext('2d');CS=Math.min(2,window.devicePixelRatio||1);window.addEventListener('resize',function(){if(G)size();},false);}
-  glInit();size();LAST=0;if(!RAF)RAF=window.requestAnimationFrame(loop);}
+  try{audio();}catch(e){}glInit();size();LAST=0;if(!RAF)RAF=window.requestAnimationFrame(loop);}
 /* short sounds, quiet so the word stays clear */
-var AC=null;
-function beep(list){try{var K=window.AudioContext||window.webkitAudioContext;if(!K)return;if(!AC)AC=new K();if(AC.resume&&AC.state==='suspended')AC.resume();
+var AC=null,EN=null;
+function audio(){var K=window.AudioContext||window.webkitAudioContext;if(!K)return null;if(!AC)AC=new K();if(AC.resume&&AC.state!=='running')AC.resume();return AC;}
+/* engine: a soft hum that follows the speed and almost stops while a word is read (parent, Dec 30: ขอเบาๆพอ).
+   Each call lets the sound die 0.3 s later, so it can never go on after the race, a phone call or a closed screen. */
+function engine(ts){try{if(!AC||!G)return;var t=AC.currentTime,i,o;if(EN&&t-EN.t<0.08&&t>=EN.t)return;
+  if(!EN){EN={o:[],g:AC.createGain(),f:AC.createBiquadFilter(),talk:-9};EN.f.type='lowpass';EN.f.Q.value=1.5;EN.g.gain.value=0;EN.f.connect(EN.g);EN.g.connect(AC.destination);
+    for(i=0;i<3;i++){o=AC.createOscillator();var m=AC.createGain();o.type=i===2?'triangle':'sawtooth';m.gain.value=[0.5,0.32,0.5][i];o.connect(m);m.connect(EN.f);o.start(0);EN.o.push(o);}}
+  EN.t=t;var S=window.speechSynthesis;if(S&&(S.speaking||S.pending))EN.talk=t;
+  var v=Math.min(1,G.sp/20),gear=(G.sp/8+G.t*0.12)%1,hz=62+v*88+(G.sp>5?gear*16:0)+Math.sin(G.t*31)*1.2,vol=(state==='spin'||state==='count'?0.018:0.022+v*0.016)*(t-EN.talk<0.45?0.15:1);
+  EN.vol=vol;for(i=0;i<3;i++)EN.o[i].frequency.setTargetAtTime(hz*[1,2.01,1.5][i],t,0.09);EN.f.frequency.setTargetAtTime(330+v*650,t,0.1);
+  EN.g.gain.cancelScheduledValues(t);EN.g.gain.setTargetAtTime(vol,t,0.07);EN.g.gain.setTargetAtTime(0,t+0.3,0.08);}catch(e){}}
+function beep(list){try{if(!audio())return;
   for(var i=0;i<list.length;i++){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*0.09;o.type='triangle';o.frequency.value=list[i];g.gain.setValueAtTime(0.09,t);g.gain.linearRampToValueAtTime(0.0001,t+0.12);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.13);}}catch(e){}}
 
 function $(id){return document.getElementById('dt-'+id);}
@@ -6351,7 +6365,7 @@ function hear(rate){if(cur)speak([['en',cur.q.w,rate]]);}
 function ask(){cur=queue[idx];fails=0;tries=0;bad={};begin(cur.st);hear();}
 function begin(st){now=st;txt='';got=[];slips=0;hide($('redo'),true);hide($('keys'),st<3);
   if(st<3){pz=puzzle(cur.q,st);coins();}else{state='type';word();}}
-function coins(){G.coins=lanes(now);G.cz=9;state='coin';word();}
+function coins(){G.coins=lanes(now);G.cz=9;G.ct=G.t;state='coin';word();}
 /* the sign: what is known so far */
 function word(){var h='<span class="wd">',i,j=0,n=at0(),x;
   if(now===3)h+=txt.replace(/ /g,'<u>&nbsp;</u>')+'<b class="cur"></b>';
@@ -6444,7 +6458,9 @@ function btn(t,stop){while(t&&t!==stop){if(t.tagName==='BUTTON')return t;t=t.par
   var last=0;
   $('keys').addEventListener('touchstart',function(e){var b=btn(e.target,this);if(!b)return;e.preventDefault();last=new Date().getTime();key(b.getAttribute('data-k'));},false);
   $('keys').addEventListener('click',function(e){var b=btn(e.target,this);if(b&&new Date().getTime()-last>700)key(b.getAttribute('data-k'));},false);
-  function lane(x){steer(Math.max(0,Math.min(2,Math.floor(x/window.innerWidth*3))));}
+  /* a tap takes the letter drawn nearest to the finger. The road bends, so the letters are not in fixed thirds of the screen.
+     The first 0.6 s of a new row is ignored: a second tap meant for the last letter must not pick from the new one. */
+  function lane(x){if(state!=='coin'||G.t-G.ct<0.6)return;var i,d,b=0,m=1e9;for(i=0;i<3;i++){d=Math.abs(where(i).x-x);if(d<m){m=d;b=i;}}steer(b);}
   $('road').addEventListener('touchstart',function(e){e.preventDefault();last=new Date().getTime();lane(e.changedTouches[0].clientX);},false);
   $('road').addEventListener('click',function(e){if(new Date().getTime()-last>700)lane(e.clientX);},false);
   $('game').addEventListener('touchmove',function(e){e.preventDefault();},false);
@@ -6468,7 +6484,7 @@ on('again',function(){start(mode,was&&stp===was?open(+mode):stp);});
 on('redo',function(){bad={};begin(2);hear();});
 on('say',function(){hear();});on('slow-say',function(){hear(0.4);});
 APP.dtHome=home;
-APP._dt={mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,
+APP._dt={where:function(l){var p=where(l);p.lane=G.lane;p.age=G.t-G.ct;return p;},snd:function(){return {ac:AC&&AC.state,vol:EN&&EN.vol,g:EN&&EN.g.gain.value};},mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,
   cur:function(){return cur?{w:cur.q.w,n:cur.n,st:now,state:state,coins:G?G.coins:[],want:now<3&&pz&&at()>=0?pz[at()].c:'',cz:G?G.cz:0}:{state:state};}};
 /* ===== end Dictation ===== */
 })();
