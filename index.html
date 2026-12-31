@@ -406,6 +406,13 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 #dt-mini #dt-dotR1,#dt-mini #dt-dotR2{width:13px;height:13px;margin-left:-6px;top:-3px;background:#ffd84d}#dt-mini #dt-dotR2{background:#5ff0a0}
 #dt-end .rank{overflow:hidden;margin:8px 0}#dt-end .rank span{float:left;width:24%;margin:0 .5%;padding:4px 0;border:1px solid #24407c;border-radius:9px;font-size:13px;line-height:1.3;-webkit-box-sizing:border-box;box-sizing:border-box;min-height:84px}#dt-end .rank span b{display:block;color:#7fe9ff}#dt-end .rank img{display:block;margin:2px auto}#dt-end .rank .me img{margin:10px auto 8px}#dt-end .rank .me{border-color:#ffb52e;background:rgba(255,181,46,.16)}
 /* dt css end */
+/* li css */
+.tiles4 .subj.li{background:#0f9d8a}.tiles4 .subj.li .ss{display:none}
+#subj-li .lib{margin:0 3px 8px}#subj-li .lie{font-size:34px;margin-right:12px;vertical-align:-3px}
+#subj-li .lid{display:inline-block;font-size:17px;font-weight:normal;margin-left:10px}
+#subj-li .lit{display:block;font-size:20px;font-weight:bold;color:#2f6fe0}#li-choices .choice{margin-bottom:12px;padding:6px 16px}
+#subj-li #li-game .card{padding:12px 10px 6px;margin-bottom:12px}#subj-li #li-lp{display:none}
+/* li css end */
 </style>
 </head>
 <body class="onhome">
@@ -430,6 +437,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button class="subj sci" data-subj="subj-sc"><span class="em">🔬</span><span class="tx">Science<small>Sources of Light, Colours of a Rainbow</small></span></button>
   <button class="subj ie" data-subj="subj-ie"><span class="em">🌦️</span><span class="tx">Interactive English<small>Weather, Food, Clothing, I like / I don't like</small></span></button>
   <button class="subj dt" data-subj="subj-dt"><span class="em">✏️</span><span class="tx">Dictation<small>ฟังแล้วเขียนคำอังกฤษ 60 คำ</small></span></button>
+  <button class="subj li" data-subj="subj-li"><span class="em">🎧</span><span class="tx">Listening<small>ฟังประโยคสั้น ๆ แล้วตอบ 20 ข้อ</small></span></button>
   <button class="subj so" data-subj="subj-so"><span class="em">🌏</span><span class="tx">สังคมศึกษา<small>ปัจจัยการผลิต อาชีพ เงินและการซื้อขาย</small></span></button>
   <button class="subj tl" data-subj="subj-tl"><span class="em">📖</span><span class="tx">ภาษาไทย<small>คำนาม คำกริยา คำสรรพนาม ชนิดของประโยค</small></span></button>
   <button class="subj he" data-subj="subj-he"><span class="em">🍎</span><span class="tx">สุขศึกษา<small>สุขภาพที่ดี 3 ป. 3 ส. ดูแลตัวเอง ฉลากยา</small></span></button>
@@ -872,6 +880,43 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
 
 </div>
 <!-- dt:end -->
+<!-- li:start -->
+<div id="subj-li" class="hidden">
+
+<div id="li-home">
+  <div class="top"><button class="small" id="li-back">← เลือกวิชา</button></div>
+  <div class="pupbox" id="li-pupHome"></div>
+  <h1>Listening</h1>
+  <p>ออกัส มาฝึกฟังกัน! ฟังประโยคสั้น ๆ แล้วเลือกคำตอบ</p>
+  <button class="mode big" id="li-start">เริ่มฟัง!<small>20 ข้อ</small></button>
+  <p class="rule hidden" id="li-nosound">เครื่องนี้เล่นเสียงอ่านไม่ได้ ลองเปิดด้วย Safari นะ</p>
+  <p class="note">ถ้าไม่ได้ยินเสียง ให้เพิ่มเสียงและปิดโหมดเงียบของ iPhone</p>
+</div>
+
+<div id="li-game" class="hidden">
+  <div class="top"><button class="small" id="li-home1">หน้าแรก</button><span class="score" id="li-score"></span></div>
+  <div class="bar"><i id="li-prog"></i></div>
+  <div class="card">
+    <button class="small lib" id="li-say">🔊 ฟังอีกครั้ง</button> <button class="small lib" id="li-slow">🐢 ฟังช้า ๆ</button>
+    <div class="word sent" id="li-word"></div>
+  </div>
+  <div id="li-choices"></div>
+  <div class="fb hidden" id="li-fb"><div class="pupbox" id="li-pupGame"></div><div class="msg" id="li-msg"></div></div>
+  <button class="next hidden" id="li-next">ข้อต่อไป</button>
+</div>
+
+<div id="li-end" class="hidden">
+  <div class="card">
+    <div class="pupbox" id="li-pupEnd"></div>
+    <h1 id="li-endTitle"></h1>
+    <p id="li-endText"></p>
+  </div>
+  <button class="next" id="li-again">ฟังอีกรอบ<br><small>คำตอบเปลี่ยนใหม่</small></button>
+  <button id="li-home2">กลับหน้าแรก</button>
+</div>
+
+</div>
+<!-- li:end -->
 <div id="subj-soon" class="hidden">
   <div class="top"><button class="small" id="soon-back">← เลือกวิชา</button></div>
   <div class="card"><div class="pupbox" id="soon-pup"></div><h1 id="soon-title"></h1><p>วิชานี้กำลังเตรียมบทเรียนอยู่นะ ออกัส<br>เร็ว ๆ นี้จะมีเกมให้เล่นแน่นอน!</p></div>
@@ -1209,7 +1254,7 @@ function PUP(mood){
 }
 
 (function(){
-  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-he','subj-dt','subj-soon'],BG={'subj-dt':'#06071a','subj-he':'#dde6f2','subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
+  var S=['app-home','subj-ie','subj-sc','subj-kt','subj-mt','subj-ss','subj-en','subj-hi','subj-zh','subj-so','subj-tl','subj-vt','subj-he','subj-dt','subj-li','subj-soon'],BG={'subj-li':'#c9f2ea','subj-dt':'#06071a','subj-he':'#dde6f2','subj-vt':'#d9f5c9','subj-ie':'#d6f0ff','subj-tl':'#ffe0c7','subj-sc':'#ffe9b8','subj-kt':'#c9e7ff','subj-so':'#c9eef2','app-home':'','subj-mt':'#bfeccf','subj-ss':'#dcd6ff','subj-en':'#ffd84d','subj-hi':'#ffc98f','subj-zh':'#ffb8ab','subj-soon':'#d9f2d0'};
   APP.go=function(id){for(var i=0;i<S.length;i++){var el=document.getElementById(S[i]);el.className=el.className.replace(/\s*hidden/g,'')+(S[i]===id?'':' hidden');}
     document.body.style.background=BG[id];
     if(id==='subj-en'&&APP.enHome)APP.enHome();
@@ -1225,6 +1270,7 @@ function PUP(mood){
     if(id==='subj-sc'&&APP.scHome)APP.scHome();
     if(id==='subj-ie'&&APP.ieHome)APP.ieHome();
     if(id==='subj-dt'&&APP.dtHome)APP.dtHome();
+    if(id==='subj-li'&&APP.liHome)APP.liHome();
     window.scrollTo(0,0);};
   document.getElementById('app-pup').innerHTML=PUP('happy');
   document.getElementById('app-home').addEventListener('click',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='app-home')t=t.parentNode;
@@ -7660,6 +7706,115 @@ APP._dt={G:function(){return G;},seen:function(){return seen();},pl:function(){r
 </script>
 <script>
 (function(){
+/* ===== Listening (li) ===== */
+var RATE=0.8;
+function $(id){return document.getElementById('li-'+id);}
+var PRAISE=['เก่งมาก!','ถูกต้อง!','สุดยอด!','เยี่ยมเลย!','ใช่แล้ว!','เก่งจริง ๆ!'];
+var OOPS=['ไม่เป็นไรนะ ลองอีกที!','เกือบแล้ว ลองใหม่นะ!','ค่อย ๆ คิดนะ ออกัสทำได้!'];
+function has(a,x){for(var i=0;i<a.length;i++){if(a[i]===x)return true;}return false;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hide(el,h){el.className=el.className.replace(/\s*hidden/g,'')+(h?' hidden':'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---- voices: English for questions, Thai for praise; sentences play one after another ---- */
+var EV=null,TV=null,SEQ=0;
+function pickEn(){try{var vs=window.speechSynthesis.getVoices()||[],i,j,pref=['Samantha','Alex','Ava','Allison','Susan','Karen','Daniel','Google US English','Microsoft Aria','Microsoft Zira'];
+  for(j=0;j<pref.length;j++){for(i=0;i<vs.length;i++){if(vs[i].name.indexOf(pref[j])===0&&/^en/i.test(vs[i].lang))return vs[i];}}
+  for(i=0;i<vs.length;i++){if(/^en[-_]US/i.test(vs[i].lang))return vs[i];}
+  for(i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+function pickTh(){try{var vs=window.speechSynthesis.getVoices()||[],i;
+  for(i=0;i<vs.length;i++){if(/^th/i.test(vs[i].lang))return vs[i];}}catch(e){}return null;}
+try{EV=pickEn();TV=pickTh();if(window.speechSynthesis){var prevVC=window.speechSynthesis.onvoiceschanged;window.speechSynthesis.onvoiceschanged=function(){if(prevVC)try{prevVC();}catch(e){}EV=pickEn();TV=pickTh();};}}catch(e){}
+function utt(t,lang){var u=new SpeechSynthesisUtterance(t);if(lang==='en'){if(!EV)EV=pickEn();u.lang=EV?EV.lang:'en-US';if(EV)u.voice=EV;u.rate=RATE;}else{if(!TV)TV=pickTh();u.lang='th-TH';if(TV)u.voice=TV;u.rate=0.9;}return u;}
+/* split into sentences and chain them, so a long story is read in short pieces */
+function speak(list){try{window.speechSynthesis.cancel();var my=++SEQ,parts=[],i,j,ss;
+  for(i=0;i<list.length;i++){if(!list[i][1])continue;ss=String(list[i][1]).match(/[^.?!]+[.?!]*/g)||[list[i][1]];
+    for(j=0;j<ss.length;j++){var t=ss[j].replace(/^\s+|\s+$/g,'');if(t)parts.push([list[i][0],t]);}}
+  var k=0;function go(){if(my!==SEQ||k>=parts.length)return;var u=utt(parts[k][1],parts[k][0]);k++;
+    var done=false;u.onend=u.onerror=function(){if(done)return;done=true;setTimeout(go,120);};window.speechSynthesis.speak(u);}
+  go();}catch(e){}}
+
+/* 20 ข้อ แต่ละข้อมี 3 แบบ (a = คำตอบ, b = อีกตัวที่อาจได้ยินด้วย) คำศัพท์จากใบงานที่ออกัสเรียนแล้ว
+   v: [คำที่พูด, รูป, คำแปล, ป้ายบนปุ่ม (ถ้าต่างจากคำที่พูด)]  {a} {b} = คำพูด  {A} {B} = คำแปล
+   lv: 1 ประโยคเดียว, 2 สองประโยค, 3 ได้ยิน 2 อย่าง ต้องเลือกให้ถูก */
+var ITEMS=[
+ {id:'pet',lv:1,en:'Tom has a {a}.',th:'ทอมมี{A} 1 ตัว',q:'What does Tom have?',qt:'ทอมมีอะไร',v:[['dog','🐶','หมา'],['cat','🐱','แมว'],['bird','🐦','นก']]},
+ {id:'wx',lv:1,en:'It is {a} today.',th:'วันนี้{A}',q:'What is the weather like?',qt:'อากาศเป็นยังไง',v:[['sunny','☀️','แดดออก'],['rainy','🌧️','ฝนตก'],['snowy','❄️','หิมะตก']]},
+ {id:'ate',lv:1,en:'Ben ate {a} at school yesterday.',th:'เมื่อวานเบ็นกิน{A}ที่โรงเรียน',q:'What did Ben eat?',qt:'เบ็นกินอะไร',v:[['rice','🍚','ข้าว'],['a hamburger','🍔','แฮมเบอร์เกอร์'],['noodles','🍜','ก๋วยเตี๋ยว']]},
+ {id:'car',lv:1,en:'Dad goes to work by {a}.',th:'พ่อไปทำงานด้วย{A}',q:'How does Dad go to work?',qt:'พ่อไปทำงานยังไง',v:[['car','🚗','รถยนต์'],['bus','🚌','รถเมล์'],['bike','🚲','จักรยาน']]},
+ {id:'buy',lv:1,en:'Jane bought a new {a} yesterday.',th:'เมื่อวานเจนซื้อ{A}ใหม่',q:'What did Jane buy?',qt:'เจนซื้ออะไร',v:[['dress','👗','ชุดกระโปรง'],['hat','👒','หมวก'],['shirt','👕','เสื้อ']]},
+ {id:'time',lv:1,en:"Tom gets up at {a} o'clock.",th:'ทอมตื่นนอน {A}',q:'What time does Tom get up?',qt:'ทอมตื่นกี่โมง',v:[['six','🕕','6 โมง',"6 o'clock"],['seven','🕖','7 โมง',"7 o'clock"],['eight','🕗','8 โมง',"8 o'clock"]]},
+ {id:'peng',lv:1,en:'There were {a} penguins in the zoo.',th:'ในสวนสัตว์มีเพนกวิน {A} ตัว',q:'How many penguins were there?',qt:'มีเพนกวินกี่ตัว',v:[['two','','2','2 🐧'],['five','','5','5 🐧'],['nine','','9','9 🐧']]},
+ {id:'cat',lv:2,en:"Where is my cat? Oh, it is {a}!",th:'แมวของฉันอยู่ไหน อ๋อ มันอยู่{A}!',q:'Where is the cat?',qt:'แมวอยู่ที่ไหน',v:[['in the box','📦','ในกล่อง'],['on the bed','🛏️','บนเตียง'],['in the car','🚗','ในรถ']]},
+ {id:'trip',lv:2,en:'Nancy went to the {a} on Sunday. She had fun!',th:'วันอาทิตย์แนนซี่ไป{A} เธอสนุกมาก!',q:'Where did Nancy go?',qt:'แนนซี่ไปไหน',v:[['zoo','🦁','สวนสัตว์'],['park','🌳','สวนสาธารณะ'],['museum','🏛️','พิพิธภัณฑ์']]},
+ {id:'bag',lv:2,en:'Jane has a new bag. It is {a}.',th:'เจนมีกระเป๋าใบใหม่ มันเป็น{A}',q:'What color is the bag?',qt:'กระเป๋าสีอะไร',v:[['red','❤️','สีแดง'],['blue','💙','สีน้ำเงิน'],['yellow','💛','สีเหลือง']]},
+ {id:'gift',lv:2,en:"It was Tom's birthday. He got a {a}.",th:'วันนั้นเป็นวันเกิดทอม เขาได้{A}',q:'What did Tom get?',qt:'ทอมได้อะไร',v:[['ball','⚽','ลูกบอล'],['book','📕','หนังสือ'],['bike','🚲','จักรยาน']]},
+ {id:'feel',lv:2,en:'Marco stayed at home yesterday. He was very {a}.',th:'เมื่อวานมาร์โคอยู่บ้าน เขา{A}มาก',q:'How did Marco feel?',qt:'มาร์โครู้สึกยังไง',v:[['happy','😀','มีความสุข'],['sad','😢','เศร้า'],['sleepy','😴','ง่วงนอน']]},
+ {id:'like',lv:3,en:"I like {a}. I don't like {b}.",th:'ฉันชอบ{A} ฉันไม่ชอบ{B}',q:'What do I like?',qt:'ฉันชอบอะไร',v:[['pizza','🍕','พิซซ่า'],['chicken','🍗','ไก่'],['ice cream','🍦','ไอศกรีม']]},
+ {id:'drink',lv:3,en:'Mom drank {b}. Dad drank {a}.',th:'แม่ดื่ม{B} พ่อดื่ม{A}',q:'What did Dad drink?',qt:'พ่อดื่มอะไร',v:[['milk','🥛','นม'],['water','💧','น้ำเปล่า'],['coffee','☕','กาแฟ']]},
+ {id:'zoo',lv:3,en:"There was {a} in the zoo. There wasn't {b}.",th:'ในสวนสัตว์มี{A} แต่ไม่มี{B}',q:'What was in the zoo?',qt:'ในสวนสัตว์มีตัวอะไร',v:[['a lion','🦁','สิงโต'],['a snake','🐍','งู'],['an elephant','🐘','ช้าง']]},
+ {id:'did',lv:3,en:'Ben {b}. Anna {a}.',th:'เบ็น{B} แอนนา{A}',q:'What did Anna do?',qt:'แอนนาทำอะไร',v:[['played football','⚽','เล่นฟุตบอล'],['rode a bike','🚲','ขี่จักรยาน'],['sang a song','🎤','ร้องเพลง']]},
+ {id:'who',lv:3,en:'{a} made a cake. {b} cooked noodles.',th:'{A}ทำเค้ก {B}ทำก๋วยเตี๋ยว',q:'Who made a cake?',qt:'ใครทำเค้ก',v:[['Mom','👩','แม่'],['Dad','👨','พ่อ'],['Grandma','👵','คุณยาย']]},
+ {id:'day',lv:3,en:'They play football on {a}. They ride bikes on {b}.',th:'พวกเขาเล่นฟุตบอล{A} และขี่จักรยาน{B}',q:'What day do they play football?',qt:'พวกเขาเล่นฟุตบอลวันไหน',v:[['Monday','','วันจันทร์'],['Saturday','','วันเสาร์'],['Sunday','','วันอาทิตย์']]},
+ {id:'first',lv:3,en:'First, Jane {a}. Then, she {b}.',th:'ตอนแรกเจน{A} แล้วค่อย{B}',q:'What did Jane do first?',qt:'เจนทำอะไรก่อน',v:[['drew a cat','🖍️','วาดรูปแมว'],['watched TV','📺','ดูทีวี'],['made a cake','🎂','ทำเค้ก']]},
+ {id:'apple',lv:3,en:'Tom has {b} apples. Anna has {a} apples.',th:'ทอมมีแอปเปิล {B} ลูก แอนนามีแอปเปิล {A} ลูก',q:'How many apples does Anna have?',qt:'แอนนามีแอปเปิลกี่ลูก',v:[['three','','3','3 🍎'],['six','','6','6 🍎'],['ten','','10','10 🍎']]}
+];
+/* ---- สร้างรอบ: ครบ 20 ข้อ ง่ายไปยาก สลับลำดับในแต่ละระดับ คำตอบไม่ซ้ำกับรอบที่แล้ว ---- */
+var LK='liLast1';
+function last(){try{return JSON.parse(localStorage.getItem(LK)||'{}')||{};}catch(e){return {};}}
+function fill(s,a,b){return s.replace('{a}',a[0]).replace('{b}',b[0]).replace('{A}',a[2]).replace('{B}',b[2]);}
+function make(t,ai,bi){var a=t.v[ai],b=t.v[bi],o=[],i;
+  for(i=0;i<3;i++){var x=t.v[i];o.push({k:x[0],h:(x[1]?'<span class="lie">'+x[1]+'</span>':'')+esc(x[3]||x[0])+(t.id==='day'?'<small class="lid">'+x[2]+'</small>':'')});}
+  return {id:t.id,lv:t.lv,text:fill(t.en,a,b),th:fill(t.th,a,b),q:t.q,qt:t.qt,ans:a[0],opts:o};}
+function build(){var L=last(),out=[],lv,i,g;
+  for(lv=1;lv<=3;lv++){g=[];for(i=0;i<ITEMS.length;i++)if(ITEMS[i].lv===lv)g.push(ITEMS[i]);
+    g=shuffle(g);for(i=0;i<g.length;i++){var c=[0,1,2],p=L[g[i].id];if(p===0||p===1||p===2)c.splice(p,1);
+      var a=rnd(c),b=rnd([0,1,2].filter(function(n){return n!==a;}));L[g[i].id]=a;out.push(make(g[i],a,b));}}
+  try{localStorage.setItem(LK,JSON.stringify(L));}catch(e){}
+  return out;}
+APP._li={build:build,make:make,ITEMS:ITEMS};
+
+var queue=[],idx=0,first=0,tries=0,locked=false,cur=null;
+function stop(){try{SEQ++;window.speechSynthesis.cancel();}catch(e){}}
+function show(id){var s=['home','game','end'],i;for(i=0;i<3;i++)hide($(s[i]),s[i]!==id);window.scrollTo(0,0);}
+function play(slow){RATE=slow?0.55:0.8;speak([['en',cur.text],['en',cur.q]]);}
+function start(){queue=build();idx=0;first=0;show('game');ask();}
+function ask(){cur=queue[idx];tries=0;locked=false;
+  $('prog').style.width=Math.round(idx/queue.length*100)+'%';$('score').innerHTML='ข้อ '+(idx+1)+' / '+queue.length;
+  hide($('fb'),true);hide($('next'),true);
+  $('word').innerHTML=esc(cur.q)+'<span class="cue">'+esc(cur.qt)+'</span>';
+  var o=shuffle(cur.opts),h='',i;for(i=0;i<o.length;i++)h+='<button class="choice" data-w="'+esc(o[i].k)+'">'+o[i].h+'</button>';
+  $('choices').innerHTML=h;window.scrollTo(0,0);play(false);}
+function msg(mood,head,body){$('pupGame').innerHTML=PUP(mood);$('msg').innerHTML='<b>'+head+'</b><br>'+body;hide($('fb'),false);}
+function answer(b){if(locked||b.disabled)return;
+  if(b.getAttribute('data-w')===cur.ans){locked=true;b.className+=' right';if(!tries)first++;
+    msg('happy',rnd(PRAISE),'<span class="lit">'+esc(cur.text)+'</span>'+esc(cur.th));
+    $('next').innerHTML=idx+1<queue.length?'ข้อต่อไป':'ดูผล';hide($('next'),false);
+    RATE=0.8;speak([['en',cur.text]]);
+    try{$('next').scrollIntoView(false);}catch(e){}return;}
+  tries++;b.className+=' wrong';b.disabled=true;
+  if(tries===1)msg('sad',rnd(OOPS),'ฟังอีกทีช้า ๆ นะ');
+  else msg('sad','อ่านไปด้วย ฟังไปด้วยนะ','<span class="lit">'+esc(cur.text)+'</span>');
+  play(true);}
+function next(){idx++;if(idx<queue.length)ask();else finish();}
+function finish(){stop();var n=queue.length;$('pupEnd').innerHTML=PUP('happy');
+  $('endTitle').innerHTML=first>=18?'หูดีมาก ออกัส!':(first>=12?'เก่งมาก ออกัส!':'ฟังครบแล้ว เก่งมาก ออกัส!');
+  $('endText').innerHTML='ฟังถูกตั้งแต่ครั้งแรก <b>'+first+'</b> จาก '+n+' ข้อ';show('end');}
+function on(id,f){$(id).addEventListener('click',f,false);}
+function goHome(){stop();show('home');}
+$('pupHome').innerHTML=PUP('happy');
+if(!window.speechSynthesis)hide($('nosound'),false);
+on('start',start);on('again',start);on('home1',goHome);on('home2',goHome);on('next',next);
+on('back',function(){stop();if(APP.go)APP.go('app-home');});
+on('say',function(){play(false);});on('slow',function(){play(true);});
+on('choices',function(e){var t=e.target;while(t&&t.tagName!=='BUTTON'&&t.id!=='li-choices')t=t.parentNode;if(t&&t.tagName==='BUTTON')answer(t);});
+APP.liHome=function(){show('home');};
+/* ===== end Listening ===== */
+})();
+</script>
+<script>
+(function(){
 /* ===== ระบบสะสมดาว (ทุกวิชา) + รหัสย้ายดาวข้ามเครื่อง + แลกเวลาเล่นเกม ===== */
 var KEY='augStars1',PKEY='augPin1',MEM=null,PMEM='',STEP=30;
 var RATE=20,MINS=5,CAP=60,BONUS=15;   /* 20 ดาว = 5 นาที, แลกได้เสาร์-อาทิตย์ ไม่เกิน 60 นาที/วัน, ฝึกครบ จ-ศ ได้โบนัส 15 นาที */
@@ -7821,7 +7976,7 @@ home();
 <script>
 (function(){
 /* ===== เสียงทีละครั้ง + กันกดเร็ว + โหมด Listening test (ทุกวิชา) ===== */
-var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he','dt'],LISTEN={en:1,zh:1,mt:1};
+var SUBS=['en','hi','zh','mt','kt','ss','so','sc','tl','ie','vt','he','dt','li'],LISTEN={en:1,zh:1,mt:1};
 var Q=0,COOL=1500,NEXTW=900,unlock={},nextAt={},spokeAt=0,needHear=false,heardWait=false;
 APP.listen='';
 function el(id){return document.getElementById(id);}
