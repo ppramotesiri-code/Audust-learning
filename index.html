@@ -865,7 +865,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <div id="dt-tabs"></div>
   <div id="dt-cars"></div>
   <div id="dt-parts"></div>
-  <p class="note">แตะของแต่งเพื่อลองใส่ได้หลายชิ้นพร้อมกัน แตะซ้ำเพื่อถอดออก ของที่ซื้อแล้วเท่านั้นที่ติดไปตอนแข่ง แข่งรอบ 10 คำขึ้นไป เข้าที่ 1 ได้น็อต ขั้น 1 ได้ 2 ตัว ขั้น 2 ได้ 3 ตัว ขั้น 3 ได้ 4 ตัว เข้าที่ 2 ได้ 1 ตัว ชุดและขั้นเดียวกันได้วันละครั้ง</p>
+  <p class="note">แตะของแต่งเพื่อลองใส่ได้หลายชิ้นพร้อมกัน แตะซ้ำเพื่อถอดออก ของที่ซื้อแล้วเท่านั้นที่ติดไปตอนแข่ง แข่งรอบ 10 คำขึ้นไป เข้าที่ 1 ได้น็อต ขั้น 1 ได้ 4 ตัว ขั้น 2 ได้ 6 ตัว ขั้น 3 ได้ 8 ตัว เข้าที่ 2 ได้ 2 ตัว เข้าที่ 3 ได้ 1 ตัว ชุดและขั้นเดียวกันได้วันละครั้ง</p>
 </div>
 
 <div id="dt-sum" class="nx hidden">
@@ -5929,7 +5929,7 @@ function raceStart(qs,key){var n=qs.length,m=key.split('-')[0],i,w=[],s=0,e=0,r;
   var v=V1-1+e/n,f=[r],c;while(f.length<3){c=1+Math.floor(Math.random()*8);if(f.indexOf(c)<0)f.push(c);}
   for(i=0;i<n;i++){w[i]=0.6+Math.random()*0.8;s+=w[i];}
   for(i=0;i<n;i++)w[i]=w[i]/s*n/10;
-  R={n:n,riv:r,v:v*n/10,w:w,k:0,me:0,ri:0,foe:f.map(function(c,j){return {car:c,v:v-j,ri:0};}),combo:0,back:{},prize:m!=='hard'&&!has(r)&&n>=10,stage:m!=='hard',key:key,pay:1+Math.max(1,Math.round(3-2*e/n))};}
+  R={n:n,riv:r,v:v*n/10,w:w,k:0,me:0,ri:0,foe:f.map(function(c,j){return {car:c,v:v-j,ri:0};}),combo:0,back:{},prize:m!=='hard'&&!has(r)&&n>=10,stage:m!=='hard',key:key,pay:2+2*Math.max(1,Math.round(3-2*e/n))};}
 /* called once when a word is finished; first = no mistake this time */
 function raceWord(c,first){streak(c.q,first,c.n>0);
   if(c.n===0){var q=R.w[R.k++];R.foe.forEach(function(f){f.ri+=q*f.v;});R.ri=R.foe[0].ri;if(first){R.me+=1;R.combo++;}else{R.combo=0;R.me+=0.25;}}
@@ -5943,7 +5943,7 @@ function raceEnd(){var o=rload(),p=place(),win=p===1,c=CARS[R.riv],h,i,j=0,k,q,f
   if(win){if(R.prize){o.cars[R.riv]=1;rsave();h+='ได้'+c[0]+'มาขับแล้ว '+pic(R.riv,46);}
     else if(R.stage&&!has(R.riv))h+='รอบสั้น ๆ เป็นสนามซ้อม แข่งให้ครบ 10 คำจะได้รถใหม่นะ';}
   else{q=R.foe[p-2];k=Math.max(1,Math.ceil((q.ri-R.me)*2-1e-6));h+='รอบหน้าถูกครั้งแรกเพิ่มอีก '+k+' คำ แซง'+CARS[q.car][0]+'ได้เลย!';}
-  if(p<3)h+=payNuts(p);
+  if(p<4)h+=payNuts(p);
   return {win:win,place:p,html:h+fs+'<br>'};}
 function garage(){var o=rload(),h='',i;
   for(i=0;i<CARS.length;i++)h+='<button data-car="'+i+'"'+(has(i)?'':' disabled')+' class="'+(i===o.car?'on':'')+'">'+pic(i,42,!has(i))+'</button>';
@@ -5957,7 +5957,7 @@ function pickCar(i){var o=rload();if(has(i)){o.car=i;rsave();if(!TRY)TRY={on:o.w
 /* the stage car on a home button: dark shape until it is won */
 function badge(r){return '<span class="scar">'+pic(r,54,!has(r))+'<i>'+(has(r)?'✓ ได้แล้ว':'🔒 '+CARS[r][0])+'</i></span>';}
 /* ---- car tuning (parent, Dec 30: ออกัสชอบแต่งรถ) ----
-   First place in a race of 10+ words pays nuts (🔩): step 1 = 2, step 2 = 3, step 3 = 4, mixed rounds = the average (1 more than before: parent, Dec 30 "ให้น็อตได้ง่ายกว่านี้อีกนิดนึง"). Second place pays 1.
+   First place in a race of 10+ words pays nuts (🔩): step 1 = 4, step 2 = 6, step 3 = 8, mixed rounds = the average (card "เพิ่ม 2 เท่า", parent, Jan 2 "ได้น็อตง่ายขึ้นอีก"). Second place pays 2, third 1.
    The same set and step pays once a day, so repeating the easy one all day gives nothing more.
    Parts cost 144 nuts in all. They fit every car and are only for looks: no stars, no Robux points, no extra speed. */
 var PARTS=[
@@ -5979,9 +5979,11 @@ function tkey(t){var k=['paint','rim','wing','low','camber','turbo','size','glow
 /* nuts for a win; returns the text for the end page */
 function payNuts(p){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
   if(R.n<10)return '';if(o.day!==day){o.day=day;o.got={};}
-  /* second place pays 1 nut and no box; first place later that day pays the rest */
-  if(p===2){if(o.got[R.key]===2)return '<br><small>วันนี้ได้น็อตของที่ 2 ไปแล้ว ถ้าได้ที่ 1 จะได้น็อตเพิ่มอีกนะ</small>';if(o.got[R.key])return '<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';o.got[R.key]=2;o.nut++;rsave();return '<br><b>ได้น็อต 🔩 +1</b> มีทั้งหมด '+o.nut+' ตัว ได้ที่ 1 ถึงจะได้รถและนับกล่องนะ';}
-  var had=o.got[R.key]===2?1:0;if(o.got[R.key]===1)return '<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';
+  /* 2nd place pays 2 nuts, 3rd pays 1, no box; a better place later that day pays the rest. got: 1, 2, 3 = best place paid today */
+  var g=o.got[R.key]||4,had=g===2?2:(g===3?1:0);
+  if(g===1)return '<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';
+  if(g<=p)return '<br><small>วันนี้ได้น็อตของที่ '+g+' ไปแล้ว ถ้าได้'+(g===3?'ที่ 2 หรือ':'')+'ที่ 1 จะได้น็อตเพิ่มอีกนะ</small>';
+  if(p>1){o.got[R.key]=p;had=4-p-had;o.nut+=had;rsave();return '<br><b>ได้น็อต 🔩 +'+had+'</b> มีทั้งหมด '+o.nut+' ตัว ได้ที่ 1 ถึงจะได้รถและนับกล่องนะ';}
   o.got[R.key]=1;had=R.pay-had;o.nut+=had;var bx=boxWin();rsave();return (had?'<br><b>ได้น็อต 🔩 +'+had+'</b> มีทั้งหมด '+o.nut+' ตัว เอาไปแต่งรถได้':'')+bx;}
 /* ---- pictures for the garage ---- */
 function lin(c,y,h,a){var g=c.createLinearGradient(0,y,0,y+h),i;for(i=0;i<a.length;i+=2)g.addColorStop(a[i],a[i+1]);return g;}
