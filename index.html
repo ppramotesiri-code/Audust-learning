@@ -855,7 +855,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <h2 class="grp">กล่องของแต่ละด่าน</h2>
   <div id="dt-odds"></div>
   <p class="note">เข้าที่ 1 ในด่านเดียวกันครบ 3 รอบ ได้กล่องของด่านนั้น 1 กล่อง เล่นขั้นเดิมซ้ำก็นับ ได้ด่านละไม่เกิน 1 กล่องต่อวัน รถเทพของด่านไหนอยู่ในกล่องด่านนั้นเท่านั้น เปิดแล้วได้ของใหม่เสมอ ไม่ซ้ำ ถ้ากลุ่มไหนได้ครบแล้ว โอกาสจะไปรวมกับกลุ่มที่เหลือ ด่านที่ได้รถเทพครบ 2 คันแล้ว กล่องจะมีแต่ของแต่ง ในกล่องไม่มีดาว น็อต หรือแต้ม Robux และซื้อกล่องไม่ได้ โหมดผสมและกองคำยากไม่นับกล่อง</p>
-  <p class="note">รถในตำนาน: คันที่ 1 สุ่มจากกล่อง คันที่ 2 ถูกครั้งแรกติดกัน 10 คำได้ลุ้น 1 ครั้ง โอกาส 5 ใน 100 และครั้งที่ 30 ได้แน่นอน (คำเดิมในขั้นเดิมนับวันละครั้ง ผิดเมื่อไหร่เริ่มนับใหม่) คันที่ 3 สะสมเกล็ดมังกร 40 ชิ้น จากการเปิดกล่องและการลุ้นรวมกัน</p>
+  <p class="note">รถในตำนาน: คันที่ 1 สุ่มจากกล่อง คันที่ 2 ถูกครั้งแรกติดกัน 10 คำได้ลุ้น 1 ครั้ง โอกาส 5 ใน 100 และครั้งที่ 30 ได้แน่นอน (เล่นคำเดิมซ้ำก็นับ ไม่จำกัดจำนวนครั้งต่อวัน ผิดเมื่อไหร่เริ่มนับใหม่) คันที่ 3 สะสมเกล็ดมังกร 40 ชิ้น จากการเปิดกล่องและการลุ้นรวมกัน</p>
 </div>
 
 <div id="dt-tune" class="nx hidden">
@@ -5936,7 +5936,7 @@ function raceWord(c,first){streak({w:c.q.w,st:c.st},first,c.n>0);
 /* 1 to 4; level with a rival counts as ahead of it */
 function place(){var p=1;R.foe.forEach(function(f){if(R.me<f.ri-1e-6)p++;});return p;}
 function raceWin(){return place()===1;}
-function raceEnd(){var o=rload(),p=place(),win=p===1,c=CARS[R.riv],h,i,j=0,k,q,fs=R.sp?'<br><b class="upg">🔥 ถูกติดกัน '+STREAK+' คำ ได้ลุ้นรถในตำนาน '+R.sp+' ครั้ง!</b>':'<br>🔥 ถูกติดกัน '+(o.sk||0)+' จาก '+STREAK+' คำ'+(R.dup?'<br><small>'+(FREP?'วันนี้ได้ลุ้น F1 ครบ '+DAYSP+' ครั้งแล้ว พรุ่งนี้นับต่อนะ':'วันนี้นับ 🔥 คำชุดนี้ไปแล้ว ลองด่านอื่นหรือขั้นอื่น จะได้นับต่อนะ')+'</small>':'');
+function raceEnd(){var o=rload(),p=place(),win=p===1,c=CARS[R.riv],h,i,j=0,k,q,fs=R.sp?'<br><b class="upg">🔥 ถูกติดกัน '+STREAK+' คำ ได้ลุ้นรถในตำนาน '+R.sp+' ครั้ง!</b>':'<br>🔥 ถูกติดกัน '+(o.sk||0)+' จาก '+STREAK+' คำ'+(R.dup?'<br><small>'+'วันนี้นับ 🔥 คำชุดนี้ไปแล้ว ลองด่านอื่นหรือขั้นอื่น จะได้นับต่อนะ'+'</small>':'');
   h=spic(o.car,o.t,'190px')+'<br><b class="'+(p<4?'upg':'lose')+'">'+['🏆 ออกัสเข้าเส้นชัยที่ 1!','🥈 ออกัสได้ที่ 2! แซงได้ 2 คัน','🥉 ออกัสได้ที่ 3! แซงได้ 1 คัน','ออกัสได้ที่ 4 รอบหน้าเอาใหม่!'][p-1]+'</b><div class="rank">';
   for(i=1;i<5;i++){q=i===p?null:R.foe[j++];h+='<span'+(q?'':' class="me"')+'><b>'+i+'</b>'+(q?pic(q.car,52):spic(o.car,o.t,'60px'))+(q?CARS[q.car][0].replace('รถ',''):'ออกัส')+'</span>';}h+='</div>';
   if(win){if(R.prize){o.cars[R.riv]=1;rsave();h+='ได้'+c[0]+'มาขับแล้ว '+pic(R.riv,46);}
@@ -5977,7 +5977,7 @@ function color(i,t){return i>8?SPC[i-9][2]:t.paint?part('paint')[2][t.paint][2]:
 function tkey(t){var k=['paint','rim','wing','low','camber','turbo','size','glow','head','tail','skin','stick','roof','flag','pipe','wl','tint','plate','trail','rack','spot','shield','bar','hand'],h='',i;for(i=0;i<k.length;i++)h+=(t[k[i]]||0).toString(36);return h;}
 /* nuts for a win; returns the text for the end page */
 function payNuts(p){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-  if(R.n<10)return '<br><small>รอบนี้มี '+R.n+' คำ ต้องมี 10 คำขึ้นไปถึงจะได้น็อต</small>';if(o.day!==day){o.day=day;o.got={};o.bd={};}
+  if(R.n<10)return '<br><small>รอบนี้มี '+R.n+' คำ ต้องมี 10 คำขึ้นไปถึงจะได้น็อต</small>';if(o.day!==day){o.day=day;o.got={};o.bd={};}if(NREP)o.got={};
   /* 2nd place pays 2 nuts, 3rd pays 1, no box; a better place later that day pays the rest. got: 1, 2, 3 = best place paid today */
   var g=o.got[R.key]||4,had=g===2?2:(g===3?1:0),h;
   if(g===1){h='<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';if(p===1&&REPEAT){h+=boxWin();rsave();}else if(p===1&&/^\d/.test(R.key))h+='<br><small>🎁 วันนี้นับกล่องจากขั้นนี้ไปแล้ว ลองขั้นอื่นหรือด่านอื่น จะได้นับต่อนะ</small>';return h;}
@@ -7120,13 +7120,14 @@ function openBox(){var o=rload(),x,s=nextBox();if(s<0||(LOT&&LOT.busy))return;x=
    A spin: 5 of 100 for the F1, and the 30th spin wins it for sure. Every opened box and every spin also gives 1 dragon scale; 40 scales = the dragon. */
 /* parent, Jan 2 ("ถูก 10 ครั้งติดต่อกันต้องหลายรอบแล้วไม่เห็นมีขึ้นคะแนนเลย", "ได้ที่หนึ่งในด่านเดียวกัน 3 ครั้งต้องหลายรอบแล้วนะ"):
    1 = playing the same stage and step again on the same day counts for boxes too, but at most 1 box per stage a day (6, as much as the old rule could give). 0 = only once a day per step. */
-/* FREP: the same for the F1 count, at most DAYSP spins a day; 0 = a word at a step counts once a day */
-var REPEAT=1,FREP=0,DAYSP=6;
+/* FREP: the same for the F1 count; 0 = a word at a step counts once a day. Parent, Jan 2: "ไม่ต้องมาจำกัดวันละครั้งหรอก", so no daily limit there.
+   BCAP 1 = at most 1 box a stage a day, 0 = no limit. NREP 1 = nuts for every race, 0 = once a day per set and step */
+var REPEAT=1,FREP=1,BCAP=1,NREP=0;
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function bfull(s){var o=rload();return REPEAT&&o.day===today()&&!!(o.bd&&o.bd[s]);}
+function bfull(s){var o=rload();return REPEAT&&BCAP&&o.day===today()&&!!(o.bd&&o.bd[s]);}
 var STREAK=10,F1P=5,F1MAX=30,SHARDS=40;
 function streak(q,first,again){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),k=q.w+q.st;if(!first){R.hot=0;if(o.sk){o.sk=0;rsave();}return;}if(again)return;
-  if(o.swd!==day){o.swd=day;o.sw={};o.sd=0;}if(FREP?(o.sd||0)>=DAYSP:o.sw[k]){R.hot=0;R.dup=1;return;}o.sw[k]=1;o.sk=(o.sk||0)+1;if(o.sk>=STREAK){o.sk=0;o.sd=(o.sd||0)+1;o.sp=(o.sp||0)+1;R.sp=(R.sp||0)+1;R.hot=1;}else R.hot=0;rsave();}
+  if(o.swd!==day){o.swd=day;o.sw={};}if(!FREP&&o.sw[k]){R.hot=0;R.dup=1;return;}o.sw[k]=1;o.sk=(o.sk||0)+1;if(o.sk>=STREAK){o.sk=0;o.sp=(o.sp||0)+1;R.sp=(R.sp||0)+1;R.hot=1;}else R.hot=0;rsave();}
 /* one more scale; true when it completes the dragon */
 function shard(){var o=rload();if(has(23))return false;o.sh=Math.min(SHARDS,(o.sh||0)+1);if(o.sh>=SHARDS){o.cars[23]=1;return true;}return false;}
 function spin1(){var o=rload();if(has(22))return false;o.sf=(o.sf||0)+1;return o.sf>=F1MAX||Math.random()*100<F1P;}
@@ -7752,7 +7753,7 @@ on('again',function(){start(mode,was&&stp===was?open(+mode):stp);});
 on('redo',function(){bad={};begin(2);hear();});
 on('say',function(){hear();});on('slow-say',function(){hear(0.4);});
 APP.dtHome=home;
-APP._dt={rep:function(v,f){REPEAT=v;FREP=f===undefined?v:f;},G:function(){return G;},seen:function(){return seen();},pl:function(){return place();},C3:C3,LV:LV,DR:DR,c3Draw:c3Draw,c3Look:c3Look,c3New:c3New,STUDIO:STUDIO,NEONENV:NEONENV,dstep:function(s){for(var i=0;i<s*30;i++)driveDraw(1/30);},cz:function(){return [CZ,G.dx,G.rol];},rdraw:function(){draw();},c3:function(){return [C3.cv,G.c3,C3];},tab:function(n){TAB=n;},U:{live:live,draw:liveDraw},SPC:SPC,cname:cname,LOOT:LOOT,draw1:draw1,boxWin:boxWin,setR:function(k){R={key:k};},boxes:boxes,streak:streak,spin1:spin1,shard:shard,supers:supers,special:special,where:function(l){var p=where(l);p.lane=G.lane;p.age=G.t-G.ct;return p;},snd:function(){return {ac:AC&&AC.state,vol:EN&&EN.vol,g:EN&&EN.g.gain.value};},mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,STAGE:STAGE,has:has,won:won,
+APP._dt={rep:function(v,f,b,n){REPEAT=v;FREP=f===undefined?v:f;BCAP=b===undefined?1:b;NREP=n||0;},G:function(){return G;},seen:function(){return seen();},pl:function(){return place();},C3:C3,LV:LV,DR:DR,c3Draw:c3Draw,c3Look:c3Look,c3New:c3New,STUDIO:STUDIO,NEONENV:NEONENV,dstep:function(s){for(var i=0;i<s*30;i++)driveDraw(1/30);},cz:function(){return [CZ,G.dx,G.rol];},rdraw:function(){draw();},c3:function(){return [C3.cv,G.c3,C3];},tab:function(n){TAB=n;},U:{live:live,draw:liveDraw},SPC:SPC,cname:cname,LOOT:LOOT,draw1:draw1,boxWin:boxWin,setR:function(k){R={key:k};},boxes:boxes,streak:streak,spin1:spin1,shard:shard,supers:supers,special:special,where:function(l){var p=where(l);p.lane=G.lane;p.age=G.t-G.ct;return p;},snd:function(){return {ac:AC&&AC.state,vol:EN&&EN.vol,g:EN&&EN.g.gain.value};},mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,STAGE:STAGE,has:has,won:won,
   cur:function(){return cur?{c:cur,w:cur.q.w,n:cur.n,st:now,state:state,coins:G?G.coins:[],want:now<3&&pz&&at()>=0?pz[at()].c:'',cz:G?G.cz:0}:{state:state};}};
 /* ===== end Dictation ===== */
 })();
