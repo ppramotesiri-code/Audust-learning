@@ -854,7 +854,7 @@ h2.hd{font-size:23px;margin:10px 0 10px;text-align:center}
   <button id="dt-gotune3">🔧 ไปอู่แต่งรถ</button>
   <h2 class="grp">กล่องของแต่ละด่าน</h2>
   <div id="dt-odds"></div>
-  <p class="note">เข้าที่ 1 ในด่านเดียวกันครบ 3 รอบ ได้กล่องของด่านนั้น 1 กล่อง (ขั้นละ 1 รอบต่อวัน) รถเทพของด่านไหนอยู่ในกล่องด่านนั้นเท่านั้น เปิดแล้วได้ของใหม่เสมอ ไม่ซ้ำ ถ้ากลุ่มไหนได้ครบแล้ว โอกาสจะไปรวมกับกลุ่มที่เหลือ ด่านที่ได้รถเทพครบ 2 คันแล้ว กล่องจะมีแต่ของแต่ง ในกล่องไม่มีดาว น็อต หรือแต้ม Robux และซื้อกล่องไม่ได้ โหมดผสมและกองคำยากไม่นับกล่อง</p>
+  <p class="note">เข้าที่ 1 ในด่านเดียวกันครบ 3 รอบ ได้กล่องของด่านนั้น 1 กล่อง เล่นขั้นเดิมซ้ำก็นับ ได้ด่านละไม่เกิน 1 กล่องต่อวัน รถเทพของด่านไหนอยู่ในกล่องด่านนั้นเท่านั้น เปิดแล้วได้ของใหม่เสมอ ไม่ซ้ำ ถ้ากลุ่มไหนได้ครบแล้ว โอกาสจะไปรวมกับกลุ่มที่เหลือ ด่านที่ได้รถเทพครบ 2 คันแล้ว กล่องจะมีแต่ของแต่ง ในกล่องไม่มีดาว น็อต หรือแต้ม Robux และซื้อกล่องไม่ได้ โหมดผสมและกองคำยากไม่นับกล่อง</p>
   <p class="note">รถในตำนาน: คันที่ 1 สุ่มจากกล่อง คันที่ 2 ถูกครั้งแรกติดกัน 10 คำได้ลุ้น 1 ครั้ง โอกาส 5 ใน 100 และครั้งที่ 30 ได้แน่นอน (คำเดิมในขั้นเดิมนับวันละครั้ง ผิดเมื่อไหร่เริ่มนับใหม่) คันที่ 3 สะสมเกล็ดมังกร 40 ชิ้น จากการเปิดกล่องและการลุ้นรวมกัน</p>
 </div>
 
@@ -5907,7 +5907,7 @@ var SETS=[
   ['pu[z]-[z]le','ปริศนา'],['in-for-ma-[tion]','ข้อมูล'],['de-vi[ce]','อุปกรณ์ (มือถือ แท็บเล็ต)'],['prob-l[e]m','ปัญหา'],['con-di-[tion]','เงื่อนไข']]]
 ];
 /* ---- race rules (Dec 30: ออกัสเริ่มเบื่อ คุณพ่อเลือก "แข่งรถ" แล้วขอภาพเต็มจอมุมมองกำลังแข่ง) ----
-   A word right on the first try = 1 step. Missed, then fixed = 1/4, and right when it comes back = 1/4 more.
+   A word right on the first try = 1 step. Missed, then fixed = 1/2 (since Jan 2; before, half of it came only when the returning word was right, so 8 right words could still end as 2nd).
    Three rivals since Dec 30 (parent: "ให้แข่งกันหลายคันหน่อย ออกัสบอกแพ้ตลอดเลย"): fast, middle, slow. They drive V1, V1-1, V1-2 steps per 10 words (0.5 less in step 2, 1 less in step 3), by word and not by time, so there is no hurry.
    Place 1 / 2 / 3 needs 8 / 6 / 4 words of 10 right on the first try in step 1, 7 / 5 / 3 in step 2, 6 / 4 / 2 in step 3. The same in every stage and when a stage is raced again.
    Each stage has its own car (parent, Dec 30: รถประจำด่าน): first place there in a round of 10+ words wins that car, at any step.
@@ -5929,15 +5929,14 @@ function raceStart(qs,key){var n=qs.length,m=key.split('-')[0],i,w=[],s=0,e=0,r;
   var v=V1-1+e/n,f=[r],c;while(f.length<3){c=1+Math.floor(Math.random()*8);if(f.indexOf(c)<0)f.push(c);}
   for(i=0;i<n;i++){w[i]=0.6+Math.random()*0.8;s+=w[i];}
   for(i=0;i<n;i++)w[i]=w[i]/s*n/10;
-  R={n:n,riv:r,v:v*n/10,w:w,k:0,me:0,ri:0,foe:f.map(function(c,j){return {car:c,v:v-j,ri:0};}),combo:0,back:{},prize:m!=='hard'&&!has(r)&&n>=10,stage:m!=='hard',key:key,pay:2+2*Math.max(1,Math.round(3-2*e/n))};}
+  R={n:n,riv:r,v:v*n/10,w:w,k:0,me:0,ri:0,foe:f.map(function(c,j){return {car:c,v:v-j,ri:0};}),combo:0,prize:m!=='hard'&&!has(r)&&n>=10,stage:m!=='hard',key:key,pay:2+2*Math.max(1,Math.round(3-2*e/n))};}
 /* called once when a word is finished; first = no mistake this time */
-function raceWord(c,first){streak(c.q,first,c.n>0);
-  if(c.n===0){var q=R.w[R.k++];R.foe.forEach(function(f){f.ri+=q*f.v;});R.ri=R.foe[0].ri;if(first){R.me+=1;R.combo++;}else{R.combo=0;R.me+=0.25;}}
-  else if(first&&!R.back[c.q.w]){R.back[c.q.w]=1;R.me+=0.25;}}
+function raceWord(c,first){streak({w:c.q.w,st:c.st},first,c.n>0);
+  if(c.n===0){var q=R.w[R.k++];R.foe.forEach(function(f){f.ri+=q*f.v;});R.ri=R.foe[0].ri;if(first){R.me+=1;R.combo++;}else{R.combo=0;R.me+=0.5;}}}
 /* 1 to 4; level with a rival counts as ahead of it */
 function place(){var p=1;R.foe.forEach(function(f){if(R.me<f.ri-1e-6)p++;});return p;}
 function raceWin(){return place()===1;}
-function raceEnd(){var o=rload(),p=place(),win=p===1,c=CARS[R.riv],h,i,j=0,k,q,fs=R.sp?'<br><b class="upg">🔥 ถูกติดกัน '+STREAK+' คำ ได้ลุ้นรถในตำนาน '+R.sp+' ครั้ง!</b>':'<br>🔥 ถูกติดกัน '+(o.sk||0)+' จาก '+STREAK+' คำ';
+function raceEnd(){var o=rload(),p=place(),win=p===1,c=CARS[R.riv],h,i,j=0,k,q,fs=R.sp?'<br><b class="upg">🔥 ถูกติดกัน '+STREAK+' คำ ได้ลุ้นรถในตำนาน '+R.sp+' ครั้ง!</b>':'<br>🔥 ถูกติดกัน '+(o.sk||0)+' จาก '+STREAK+' คำ'+(R.dup?'<br><small>'+(FREP?'วันนี้ได้ลุ้น F1 ครบ '+DAYSP+' ครั้งแล้ว พรุ่งนี้นับต่อนะ':'วันนี้นับ 🔥 คำชุดนี้ไปแล้ว ลองด่านอื่นหรือขั้นอื่น จะได้นับต่อนะ')+'</small>':'');
   h=spic(o.car,o.t,'190px')+'<br><b class="'+(p<4?'upg':'lose')+'">'+['🏆 ออกัสเข้าเส้นชัยที่ 1!','🥈 ออกัสได้ที่ 2! แซงได้ 2 คัน','🥉 ออกัสได้ที่ 3! แซงได้ 1 คัน','ออกัสได้ที่ 4 รอบหน้าเอาใหม่!'][p-1]+'</b><div class="rank">';
   for(i=1;i<5;i++){q=i===p?null:R.foe[j++];h+='<span'+(q?'':' class="me"')+'><b>'+i+'</b>'+(q?pic(q.car,52):spic(o.car,o.t,'60px'))+(q?CARS[q.car][0].replace('รถ',''):'ออกัส')+'</span>';}h+='</div>';
   if(win){if(R.prize){o.cars[R.riv]=1;rsave();h+='ได้'+c[0]+'มาขับแล้ว '+pic(R.riv,46);}
@@ -5978,13 +5977,13 @@ function color(i,t){return i>8?SPC[i-9][2]:t.paint?part('paint')[2][t.paint][2]:
 function tkey(t){var k=['paint','rim','wing','low','camber','turbo','size','glow','head','tail','skin','stick','roof','flag','pipe','wl','tint','plate','trail','rack','spot','shield','bar','hand'],h='',i;for(i=0;i<k.length;i++)h+=(t[k[i]]||0).toString(36);return h;}
 /* nuts for a win; returns the text for the end page */
 function payNuts(p){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-  if(R.n<10)return '';if(o.day!==day){o.day=day;o.got={};}
+  if(R.n<10)return '<br><small>รอบนี้มี '+R.n+' คำ ต้องมี 10 คำขึ้นไปถึงจะได้น็อต</small>';if(o.day!==day){o.day=day;o.got={};o.bd={};}
   /* 2nd place pays 2 nuts, 3rd pays 1, no box; a better place later that day pays the rest. got: 1, 2, 3 = best place paid today */
-  var g=o.got[R.key]||4,had=g===2?2:(g===3?1:0);
-  if(g===1)return '<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';
+  var g=o.got[R.key]||4,had=g===2?2:(g===3?1:0),h;
+  if(g===1){h='<br><small>วันนี้ได้น็อตจากรอบแบบนี้แล้ว ลองชุดอื่นหรือขั้นอื่นนะ</small>';if(p===1&&REPEAT){h+=boxWin();rsave();}else if(p===1&&/^\d/.test(R.key))h+='<br><small>🎁 วันนี้นับกล่องจากขั้นนี้ไปแล้ว ลองขั้นอื่นหรือด่านอื่น จะได้นับต่อนะ</small>';return h;}
   if(g<=p)return '<br><small>วันนี้ได้น็อตของที่ '+g+' ไปแล้ว ถ้าได้'+(g===3?'ที่ 2 หรือ':'')+'ที่ 1 จะได้น็อตเพิ่มอีกนะ</small>';
   if(p>1){o.got[R.key]=p;had=4-p-had;o.nut+=had;rsave();return '<br><b>ได้น็อต 🔩 +'+had+'</b> มีทั้งหมด '+o.nut+' ตัว ได้ที่ 1 ถึงจะได้รถและนับกล่องนะ';}
-  o.got[R.key]=1;had=R.pay-had;o.nut+=had;var bx=boxWin();rsave();return (had?'<br><b>ได้น็อต 🔩 +'+had+'</b> มีทั้งหมด '+o.nut+' ตัว เอาไปแต่งรถได้':'')+bx;}
+  o.got[R.key]=1;had=R.pay-had;o.nut+=had;var bx=boxWin();if(!R.stage||/^mix/.test(R.key))bx='<br><small>'+(R.stage?'ด่านรวม':'กองคำยาก')+'ได้น็อต แต่ไม่นับกล่อง กล่องได้จากด่าน 1-6</small>';rsave();return (had?'<br><b>ได้น็อต 🔩 +'+had+'</b> มีทั้งหมด '+o.nut+' ตัว เอาไปแต่งรถได้':'')+bx;}
 /* ---- pictures for the garage ---- */
 function lin(c,y,h,a){var g=c.createLinearGradient(0,y,0,y+h),i;for(i=0;i<a.length;i+=2)g.addColorStop(a[i],a[i+1]);return g;}
 function halo(c,x,y,r,rgb,a){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.35,'rgba('+rgb+','+a*0.35+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
@@ -7069,8 +7068,8 @@ function boxes(){var i,n=0,o=rload();for(i=0;i<6;i++)n+=o.bx[i]||0;return n;}
 /* can every waiting box still give something new, with L looks left and one more (d) or fewer boxes in stage s? */
 function room4(s,d,L){var i,n=0,o=rload();for(i=0;i<6;i++)n+=Math.max(0,(o.bx[i]||0)+(i===s?d:0)-left(i));return n<=L;}
 /* called for each win that pays nuts */
-function boxWin(){var o=rload(),s=/^\d/.test(R.key)?+R.key.charAt(0):-1;if(s<0||!room4(s,1,shared()))return '';o.bs[s]=(o.bs[s]||0)+1;
-  if(o.bs[s]>=BOXWIN){o.bs[s]=0;o.bx[s]=(o.bx[s]||0)+1;return '<br><b class="upg">🎁 ได้ที่ 1 ด่านนี้ครบ '+BOXWIN+' รอบ ได้กล่องด่าน '+(s+1)+'!</b>';}
+function boxWin(){var o=rload(),s=/^\d/.test(R.key)?+R.key.charAt(0):-1;if(s<0||!room4(s,1,shared()))return '';if(bfull(s))return '<br>🎁 วันนี้ได้กล่องด่าน '+(s+1)+' แล้ว พรุ่งนี้เก็บต่อ หรือไปเก็บกล่องด่านอื่นนะ';o.bs[s]=(o.bs[s]||0)+1;
+  if(o.bs[s]>=BOXWIN){o.bs[s]=0;o.bx[s]=(o.bx[s]||0)+1;if(!o.bd)o.bd={};o.bd[s]=1;return '<br><b class="upg">🎁 ได้ที่ 1 ด่านนี้ครบ '+BOXWIN+' รอบ ได้กล่องด่าน '+(s+1)+'!</b>';}
   return '<br>🎁 ได้ที่ 1 ด่านนี้อีก '+(BOXWIN-o.bs[s])+' รอบ ได้กล่องด่าน '+(s+1);}
 function draw1(s){var o=rload(),g=[[],[],[],[],[],[]],i,m=0,r;if(room4(s,-1,shared()-1)){if(!has(21))g[5].push(['car',21,SPC[12][0],5]);for(i=0;i<LOOT.length;i++)if(!o.own[LOOT[i][0]+LOOT[i][1]])g[LOOT[i][3]].push(LOOT[i]);}
   for(i=9+s*2;i<11+s*2;i++)if(!has(i))g[2+SPC[i-9][5]].push(['car',i,SPC[i-9][0],2+SPC[i-9][5]]);
@@ -7078,7 +7077,7 @@ function draw1(s){var o=rload(),g=[[],[],[],[],[],[]],i,m=0,r;if(room4(s,-1,shar
 function boxText(){var n=boxes();return n?'🎁 มีกล่องรอเปิด '+n+' กล่อง':'🎁 กล่องสุ่มรถเทพ';}
 /* the two super vehicles of a stage, dark until won, and how far the next box is */
 function duo(s,w){return pic(9+s*2,w,!has(9+s*2))+' '+pic(10+s*2,w,!has(10+s*2));}
-function boxRow(s){var o=rload(),n=o.bx[s]||0;return (n?'<b>🎁 กล่องรอเปิด '+n+' กล่อง</b>':(room4(s,1,shared())?'🎁 ชนะแล้ว '+(o.bs[s]||0)+' จาก '+BOXWIN+' รอบ':'✓ ได้ครบแล้ว'));}
+function boxRow(s){var o=rload(),n=o.bx[s]||0;return (n?'<b>🎁 กล่องรอเปิด '+n+' กล่อง</b>':(room4(s,1,shared())?bfull(s)?'🎁 วันนี้ได้กล่องแล้ว':'🎁 ชนะแล้ว '+(o.bs[s]||0)+' จาก '+BOXWIN+' รอบ':'✓ ได้ครบแล้ว'));}
 /* ---- pictures of the special looks: 640 x 220, nose to the right ---- */
 function skinTex(n){var K='tx'+n;if(SPR[K])return SPR[K];var v=mk(640,220),c=v.getContext('2d'),i,j,x,y,sd=7;function R0(){sd=(sd*16807)%2147483647;return sd/2147483647;}
   if(n===1){c.fillStyle='rgba(250,244,236,.95)';c.fillRect(0,78,640,20);c.fillRect(0,106,640,8);}
@@ -7112,16 +7111,22 @@ function openBtn(){var n=nextBox();hide($('open'),n<0);if(n>=0)$('open').innerHT
 function boxPage(){LOT=null;$('boxImg').innerHTML='<img alt="" src="'+crate(0)+'">';$('boxImg').className='';$('boxT').innerHTML=(boxes()?boxText():'ได้ที่ 1 ด่านไหนครบ '+BOXWIN+' รอบ ได้กล่องของด่านนั้น')+'<br><small>รถเทพ '+supers()+' จาก 12 คัน ของแต่ง '+special()+' จาก '+LOOT.length+' ชิ้น</small>';
   openBtn();hide($('wear'),true);$('odds').innerHTML=odds();show('box');}
 /* the prize is chosen and saved at the tap, so leaving or reloading cannot change it */
-function openBox(){var o=rload(),x,s=nextBox();if(s<0||(LOT&&LOT.busy))return;x=draw1(s);if(!x)return;x=x.slice();x.busy=1;BST=s;o.bx[s]--;if(x[0]==='car')o.cars[x[1]]=1;else o.own[x[0]+x[1]]=1;x.dr=shard();rsave();LOT=x;hide($('spin'),true);hide($('open'),true);hide($('wear'),true);$('boxT').innerHTML='ลุ้น...';$('boxImg').innerHTML='<img alt="" src="'+crate(0)+'">';$('boxImg').className='shake';beep([330,392,440,523,587]);window.scrollTo(0,0);
+function openBox(){var o=rload(),x,s=nextBox();if(s<0||(LOT&&LOT.busy))return;x=draw1(s);if(!x)return;x=x.slice();x.busy=1;BST=s;o.bx[s]--;if(x[0]==='car')o.cars[x[1]]=1;else o.own[x[0]+x[1]]=1;x.h3=has(23);x.dr=shard();rsave();LOT=x;hide($('spin'),true);hide($('open'),true);hide($('wear'),true);$('boxT').innerHTML='ลุ้น...';$('boxImg').innerHTML='<img alt="" src="'+crate(0)+'">';$('boxImg').className='shake';beep([330,392,440,523,587]);window.scrollTo(0,0);
   setTimeout(function(){if(LOT!==x)return;$('boxImg').innerHTML='<img alt="" src="'+crate(1)+'">';$('boxImg').className='flash';beep([523,659,784,1046,1318]);
     setTimeout(function(){if(LOT!==x)return;x.busy=0;var t=copy(o.t),c=o.car,v=x[0]==='car';if(v)c=x[1];else{t[x[0]]=x[1];if(x[0]==='skin'&&c>8)c=0;}stagePut($('boxImg'),c,t);$('boxImg').className='flash';$('boxT').innerHTML=(v?'<b style="color:'+RARE[x[3]][2]+'">'+RARE[x[3]][0]+'!</b> ได้'+lname(x):'ได้'+lname(x)+'! <small style="color:'+RARE[x[3]][2]+'">ของแต่ง'+RARE[x[3]][0]+'</small>');$('wear').innerHTML=v?(shp(c)===SHP.prop||shp(c)===SHP.jet||shp(c)===SHP.nova?'ขับลำนี้เลย!':'ขับคันนี้เลย!'):'ใส่เลย!';hide($('wear'),false);
-      if(v)beep([784,988,1175,1568]);if(x.dr)$('boxT').innerHTML+='<br><b class="upg">🐲 เกล็ดมังกรครบ '+SHARDS+' ชิ้น ได้'+SPC[14][0]+'!</b>';openBtn();$('odds').innerHTML=odds();},900);},1100);}
+      if(v)beep([784,988,1175,1568]);if(!x.dr&&!x.h3)$('boxT').innerHTML+='<br><small>🐲 เกล็ดมังกร +1 มี '+o.sh+' จาก '+SHARDS+'</small>';if(x.dr)$('boxT').innerHTML+='<br><b class="upg">🐲 เกล็ดมังกรครบ '+SHARDS+' ชิ้น ได้'+SPC[14][0]+'!</b>';openBtn();$('odds').innerHTML=odds();},900);},1100);}
 /* ---- legends 2 and 3 (parent: คัน 2 สุ่มจากการเล่นถูกต่อเนื่อง, คัน 3 สะสมรวมกันถึงได้) ----
    10 words in a row right on the first try = 1 spin. The same word at the same step counts once a day; any miss puts the count back to 0.
    A spin: 5 of 100 for the F1, and the 30th spin wins it for sure. Every opened box and every spin also gives 1 dragon scale; 40 scales = the dragon. */
+/* parent, Jan 2 ("ถูก 10 ครั้งติดต่อกันต้องหลายรอบแล้วไม่เห็นมีขึ้นคะแนนเลย", "ได้ที่หนึ่งในด่านเดียวกัน 3 ครั้งต้องหลายรอบแล้วนะ"):
+   1 = playing the same stage and step again on the same day counts for boxes too, but at most 1 box per stage a day (6, as much as the old rule could give). 0 = only once a day per step. */
+/* FREP: the same for the F1 count, at most DAYSP spins a day; 0 = a word at a step counts once a day */
+var REPEAT=1,FREP=0,DAYSP=6;
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function bfull(s){var o=rload();return REPEAT&&o.day===today()&&!!(o.bd&&o.bd[s]);}
 var STREAK=10,F1P=5,F1MAX=30,SHARDS=40;
-function streak(q,first,again){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),k=q.w+q.st;if(!first){if(o.sk){o.sk=0;rsave();}return;}if(again)return;
-  if(o.swd!==day){o.swd=day;o.sw={};}if(o.sw[k])return;o.sw[k]=1;o.sk=(o.sk||0)+1;if(o.sk>=STREAK){o.sk=0;o.sp=(o.sp||0)+1;R.sp=(R.sp||0)+1;}rsave();}
+function streak(q,first,again){var o=rload(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),k=q.w+q.st;if(!first){R.hot=0;if(o.sk){o.sk=0;rsave();}return;}if(again)return;
+  if(o.swd!==day){o.swd=day;o.sw={};o.sd=0;}if(FREP?(o.sd||0)>=DAYSP:o.sw[k]){R.hot=0;R.dup=1;return;}o.sw[k]=1;o.sk=(o.sk||0)+1;if(o.sk>=STREAK){o.sk=0;o.sd=(o.sd||0)+1;o.sp=(o.sp||0)+1;R.sp=(R.sp||0)+1;R.hot=1;}else R.hot=0;rsave();}
 /* one more scale; true when it completes the dragon */
 function shard(){var o=rload();if(has(23))return false;o.sh=Math.min(SHARDS,(o.sh||0)+1);if(o.sh>=SHARDS){o.cars[23]=1;return true;}return false;}
 function spin1(){var o=rload();if(has(22))return false;o.sf=(o.sf||0)+1;return o.sf>=F1MAX||Math.random()*100<F1P;}
@@ -7617,7 +7622,7 @@ function start(m,st){var qs=build(m,st);if(!qs.length){home();return;}
   speak([['en','Ready? Go!']]);after(2000,ask);}
 function sign(big,small){$('big').innerHTML=big;$('small').innerHTML=small||'';}
 function pop(t){var p=$('pop');p.innerHTML=t;p.className='';void p.offsetWidth;p.className='go';}
-function hud(){for(var j=1;j<3;j++)$('dotR'+j).style.left=Math.min(100,R.foe[j].ri/R.n*100)+'%';$('pos').innerHTML='ที่ '+(state==='fin'?place():seen())+(rload().sk?' 🔥'+rload().sk:'');$('dotMe').style.left=Math.min(100,R.me/R.n*100)+'%';$('dotRi').style.left=Math.min(100,R.ri/R.n*100)+'%';}
+function hud(){for(var j=1;j<3;j++)$('dotR'+j).style.left=Math.min(100,R.foe[j].ri/R.n*100)+'%';$('pos').innerHTML='ที่ '+(state==='fin'?place():seen())+(R.hot?' 🔥ครบ '+STREAK+'!':(rload().sk?' 🔥'+rload().sk+'/'+STREAK:''));$('dotMe').style.left=Math.min(100,R.me/R.n*100)+'%';$('dotRi').style.left=Math.min(100,R.ri/R.n*100)+'%';}
 function hear(rate){if(cur)speak([['en',cur.q.w,rate]]);}
 function ask(){cur=queue[idx];fails=0;tries=0;bad={};begin(cur.st);hear();}
 function begin(st){now=st;txt='';got=[];slips=0;hide($('redo'),true);hide($('keys'),st<3);
@@ -7657,7 +7662,7 @@ function done(){var q=cur.q,ok=!fails,i,h='';state='cheer';hide($('keys'),true);
   for(i=0;i<q.w.length;i++)h+=bad[i]?'<em>'+q.w.charAt(i)+'</em>':q.w.charAt(i);
   sign('<span class="wd ok">'+h+'</span>',q.th);
   G.boost=ok?1.5:0.6;
-  pop(ok?(R.combo>=3&&!cur.n?'🔥 ติดกัน '+R.combo+' คำ!':rnd(PRAISE)):'ได้แล้ว! จำตัวสีเหลืองนะ');
+  pop(ok&&R.hot===1&&!cur.n?'🔥 ครบ '+STREAK+'! ลุ้น F1':ok?(R.combo>=3&&!cur.n?'🔥 ติดกัน '+R.combo+' คำ!':rnd(PRAISE)):'ได้แล้ว! จำตัวสีเหลืองนะ');if(R.hot)R.hot=2;
   beep(ok?[523,659,784,1046]:[523,659]);speak([['en',q.w]]);after(ok?1900:3200,next);}
 function key(k){if(state!=='type')return;
   if(k==='del')txt=txt.slice(0,-1);
@@ -7689,15 +7694,16 @@ function finish(){quiet();
   $('again').innerHTML=up?'ไปขั้น '+open(+mode)+' เลย':'แข่งอีกรอบ';
   $('endText').innerHTML=h;$('pupEnd').innerHTML=PUP('happy');
   hide($('again'),mode==='hard'&&!only(isHard).length);
-  hide($('gobox2'),!boxes()&&!rload().sp);show('end');speak([['th',(rc.win?'ออกัสแข่งชนะแล้ว ':(rc.place<4?'ออกัสได้ที่ '+rc.place+' ':''))+t+(up?' เปิดขั้นใหม่แล้ว':'')]]);}
+  hide($('gobox2'),!boxes()&&!rload().sp);$('gobox2').innerHTML=goTxt();show('end');speak([['th',(rc.win?'ออกัสแข่งชนะแล้ว ':(rc.place<4?'ออกัสได้ที่ '+rc.place+' ':''))+t+(up?' เปิดขั้นใหม่แล้ว':'')]]);}
 
 /* ---- pages ---- */
+function goTxt(){var b=boxes(),n=rload().sp||0;return (b?'🎁 เปิดกล่อง ('+b+')':'')+(b&&n?' ':'')+(n?'🔥 ลุ้น F1 ('+n+')':'');}
 function home(){quiet();state='';G=null;cur=null;var h='',i,n=only(isHard).length;
   for(i=0;i<SETS.length;i++){var u=open(i);
 var j,b='',o=rload(),w=STAGE[i],nb=o.bx[i]||0,ds='';for(j=1;j<4;j++)b+='<i><u style="width:'+count(i,j)*10+'%"></u></i>';for(j=0;j<BOXWIN;j++)ds+=j<(o.bs[i]||0)?'◆':'◇';
-    h+='<div class="sw"><button class="stg2 g'+i+'" data-set="'+i+'"><i class="no">0'+(i+1)+'</i><span class="em3">'+SETS[i][1]+'</span><span class="cr">'+pic(w,86,!has(w))+'</span><span class="nm">'+SETS[i][0]+'</span><small>ขั้น '+u+' '+['','เติมตัว','เรียงตัว','เขียนเอง'][u]+' '+count(i,u)+'/10</small><span class="br">'+b+'</span><small'+(has(w)?' class="gt">✓ ได้':'>🔒 ')+CARS[w][0]+(has(w)?'แล้ว':'')+'</small><small'+(nb?' class="rd">🎁 กล่องรอเปิด '+nb:(room4(i,1,shared())?'>🎁 '+ds+' ชนะ '+(o.bs[i]||0)+'/'+BOXWIN:' class="gt">🎁 ได้ครบแล้ว'))+'</small></button></div>';}
+    h+='<div class="sw"><button class="stg2 g'+i+'" data-set="'+i+'"><i class="no">0'+(i+1)+'</i><span class="em3">'+SETS[i][1]+'</span><span class="cr">'+pic(w,86,!has(w))+'</span><span class="nm">'+SETS[i][0]+'</span><small>ขั้น '+u+' '+['','เติมตัว','เรียงตัว','เขียนเอง'][u]+' '+count(i,u)+'/10</small><span class="br">'+b+'</span><small'+(has(w)?' class="gt">✓ ได้':'>🔒 ')+CARS[w][0]+(has(w)?'แล้ว':'')+'</small><small'+(nb?' class="rd">🎁 กล่องรอเปิด '+nb:(room4(i,1,shared())?bfull(i)?' class="gt">🎁 วันนี้ได้แล้ว':'>🎁 '+ds+' ชนะ '+(o.bs[i]||0)+'/'+BOXWIN:' class="gt">🎁 ได้ครบแล้ว'))+'</small></button></div>';}
   $('sets').innerHTML=h;$('hardN').innerHTML=n?'มี '+n+' คำ ทำถูก 2 รอบ คำจะออกจากกอง':'ยังไม่มีคำยาก คำที่ผิดจะมาอยู่ที่นี่';
-  $('hard').disabled=!n;$('hard').style.opacity=n?'':'.5';garage();$('gobox').innerHTML=boxes()?'🎁 เปิดกล่อง ('+boxes()+')':'🎁 กล่องสุ่ม';$('skN').innerHTML='🔥 '+(rload().sk||0)+'/'+STREAK+'<small>ถูกติดกัน</small>';$('shN').innerHTML='🐲 '+(rload().sh||0)+'/'+SHARDS+'<small>เกล็ดมังกร</small>';$('mixCar').innerHTML=badge(has(BOSS[0])?BOSS[1]:BOSS[0]);show('home');
+  $('hard').disabled=!n;$('hard').style.opacity=n?'':'.5';garage();$('gobox').innerHTML=boxes()||rload().sp?goTxt():'🎁 กล่องสุ่ม';$('skN').innerHTML='🔥 '+(rload().sk||0)+'/'+STREAK+'<small>'+(rload().sp?'ลุ้น F1 x'+rload().sp:'ถูกติดกัน')+'</small>';$('shN').innerHTML='🐲 '+(rload().sh||0)+'/'+SHARDS+'<small>เกล็ดมังกร</small>';$('mixCar').innerHTML=badge(has(BOSS[0])?BOSS[1]:BOSS[0]);show('home');
   /* the very first time the 3D engine needs a moment: show the page first */
   if(!NOGL&&!C3.ok){$('mine').innerHTML='';$('mine').appendChild(driveBg());driveBg().style.cssText='display:block;width:100%;height:100%';setTimeout(function(){if($('home').offsetParent)homeCars();},50);}else homeCars();}
 function homeCars(){drive($('mine'),rload().car,rload().t);ultShow(UN);}
@@ -7746,8 +7752,8 @@ on('again',function(){start(mode,was&&stp===was?open(+mode):stp);});
 on('redo',function(){bad={};begin(2);hear();});
 on('say',function(){hear();});on('slow-say',function(){hear(0.4);});
 APP.dtHome=home;
-APP._dt={G:function(){return G;},seen:function(){return seen();},pl:function(){return place();},C3:C3,LV:LV,DR:DR,c3Draw:c3Draw,c3Look:c3Look,c3New:c3New,STUDIO:STUDIO,NEONENV:NEONENV,dstep:function(s){for(var i=0;i<s*30;i++)driveDraw(1/30);},cz:function(){return [CZ,G.dx,G.rol];},rdraw:function(){draw();},c3:function(){return [C3.cv,G.c3,C3];},tab:function(n){TAB=n;},U:{live:live,draw:liveDraw},SPC:SPC,cname:cname,LOOT:LOOT,draw1:draw1,boxWin:boxWin,setR:function(k){R={key:k};},boxes:boxes,streak:streak,spin1:spin1,shard:shard,supers:supers,special:special,where:function(l){var p=where(l);p.lane=G.lane;p.age=G.t-G.ct;return p;},snd:function(){return {ac:AC&&AC.state,vol:EN&&EN.vol,g:EN&&EN.g.gain.value};},mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,STAGE:STAGE,has:has,won:won,
-  cur:function(){return cur?{w:cur.q.w,n:cur.n,st:now,state:state,coins:G?G.coins:[],want:now<3&&pz&&at()>=0?pz[at()].c:'',cz:G?G.cz:0}:{state:state};}};
+APP._dt={rep:function(v,f){REPEAT=v;FREP=f===undefined?v:f;},G:function(){return G;},seen:function(){return seen();},pl:function(){return place();},C3:C3,LV:LV,DR:DR,c3Draw:c3Draw,c3Look:c3Look,c3New:c3New,STUDIO:STUDIO,NEONENV:NEONENV,dstep:function(s){for(var i=0;i<s*30;i++)driveDraw(1/30);},cz:function(){return [CZ,G.dx,G.rol];},rdraw:function(){draw();},c3:function(){return [C3.cv,G.c3,C3];},tab:function(n){TAB=n;},U:{live:live,draw:liveDraw},SPC:SPC,cname:cname,LOOT:LOOT,draw1:draw1,boxWin:boxWin,setR:function(k){R={key:k};},boxes:boxes,streak:streak,spin1:spin1,shard:shard,supers:supers,special:special,where:function(l){var p=where(l);p.lane=G.lane;p.age=G.t-G.ct;return p;},snd:function(){return {ac:AC&&AC.state,vol:EN&&EN.vol,g:EN&&EN.g.gain.value};},mudn:function(){var n=0,i;for(i=0;i<G.parts.length;i++)if(G.parts[i].m)n++;return n;},gfx:function(l){LOCK=1;if(l)GS=l;return !!GL;},ALL:ALL,SETS:SETS,build:build,diff:diff,puzzle:puzzle,open:open,start:start,steer:steer,key:key,tick:function(d){if(G)tick(d);},race:function(){return R;},garage:rload,PARTS:PARTS,CARS:CARS,STAGE:STAGE,has:has,won:won,
+  cur:function(){return cur?{c:cur,w:cur.q.w,n:cur.n,st:now,state:state,coins:G?G.coins:[],want:now<3&&pz&&at()>=0?pz[at()].c:'',cz:G?G.cz:0}:{state:state};}};
 /* ===== end Dictation ===== */
 })();
 </script>
